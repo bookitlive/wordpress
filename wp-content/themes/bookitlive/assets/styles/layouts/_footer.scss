@@ -1,0 +1,91 @@
+.content-info {
+  background: $gray-lightest;
+  padding: 0 0 130px;
+  font-size: 12px;
+  color: $gray-medium;
+
+  .container {
+    padding-top: 64px;
+    background: url('../images/logomark.svg') no-repeat top 40px right 65px;
+    position: relative;
+  }
+
+  a {
+    color: $gray-medium;
+  }
+
+  .nav {
+    a {
+      display: block;
+      padding: 4px 0;
+    }
+  }
+}
+
+.nav--ft-two {
+  column-count: 2;
+}
+
+.copyright {
+  width: span(10 of 12);
+  margin-left: span(1 of 12) + gutter();
+  margin-bottom: 45px;
+}
+
+.footer-menus {
+  overflow: hidden;
+
+  h4 {
+    font-size: 14px;
+    margin-top: 16px;
+  }
+}
+
+@mixin gradient-border {
+  &::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: $primary-color;
+    background-image: linear-gradient(to right, #ee4995 0%, $primary-color 95%);
+  }
+}
+
+.footer-menu {
+  &__top-level {
+    float: left;
+    width: span(2 of 12);
+    margin-left: span(1) + gutter();
+    margin-right: gutter();
+    @include gradient-border;
+
+    .nav:first-of-type {
+      font-size: 14px;
+      margin-top: 10px;
+
+      a {
+        padding: 6px 0;
+      }
+    }
+  }
+
+  &__features {
+    float: left;
+    width: span(4 of 12);
+    margin-right: gutter();
+    @include gradient-border;
+  }
+
+  &__industries {
+    float: left;
+    width: span(2 of 12);
+    @include gradient-border;
+  }
+}
+
+.social {
+  li {
+    display: inline-block;
+  }
+}

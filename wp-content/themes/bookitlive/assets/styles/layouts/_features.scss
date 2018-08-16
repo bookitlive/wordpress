@@ -1,0 +1,42 @@
+.page-template-features {
+  .main {
+    position: relative;
+    z-index: 1;
+
+    &::before {
+      content: '';
+      display: block;
+      position: absolute;
+      top: 55%;
+      left: 50%;
+      width: 1440px;
+      height: 430px;
+      margin-left: -640px;
+      background: url('../images/flourish-rectangle.svg') no-repeat right 0;
+      z-index: -1;
+    }
+  }
+
+  .intro-block + .layout-third-twothird {
+    .container {
+      position: relative;
+
+      &::before {
+        content: '';
+        display: block;
+        position: absolute;
+        z-index: 1;
+        width: 430px;
+        height: 430px;
+        margin-left: -150px;
+        margin-top: -20px;
+        background: url('../images/flourish-rectangle.svg') no-repeat 0 0;
+      }
+    }
+
+    .content-block__bd {
+      position: relative;
+      z-index: 2;
+    }
+  }
+}

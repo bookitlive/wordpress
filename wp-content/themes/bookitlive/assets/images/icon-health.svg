@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <polygon id="b" points="0 32 32 0 64 32 32 64"/>
+    <filter id="a" width="137.5%" height="137.5%" x="-18.8%" y="-18.8%" filterUnits="objectBoundingBox">
+      <feOffset in="SourceAlpha" result="shadowOffsetOuter1"/>
+      <feGaussianBlur stdDeviation="4" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+      <feColorMatrix values="0 0 0 0 0.696641156 0 0 0 0 0.696641156 0 0 0 0 0.696641156 0 0 0 0.5 0" in="shadowBlurOuter1"/>
+    </filter>
+    <linearGradient id="c" x1="0%" x2="95.958%" y1="0%" y2="100%">
+      <stop stop-color="#EF4123" offset="0%"/>
+      <stop stop-color="#DA1C5C" offset="100%"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" fill-rule="evenodd">
+    <use fill="black" filter="url(#a)" xlink:href="#b"/>
+    <use fill="#FFFFFF" xlink:href="#b"/>
+    <g fill="url(#c)" fill-rule="nonzero" transform="translate(21 22)">
+      <path d="M6.3125,0.230769231 L6.3125,3.33333333 L0.1125,3.33333333 L0.1125,19.7692308 L21.8875,19.7692308 L21.8875,3.33333333 L15.1875,3.33333333 L15.1875,0.256410256 L6.3125,0.230769231 Z M7.8125,1.76923077 L13.6875,1.76923077 L13.6875,3.30769231 L7.8125,3.30769231 L7.8125,1.76923077 Z M20.3875,18.2307692 L1.6125,18.2307692 L1.6125,4.87179487 L20.3875,4.87179487 L20.3875,18.2307692 Z"/>
+      <polygon points="10.25 15.669 11.75 15.669 11.75 12.313 15.02 12.313 15.02 10.774 11.75 10.774 11.75 7.421 10.25 7.421 10.25 10.774 6.98 10.774 6.98 12.313 10.25 12.313"/>
+    </g>
+  </g>
+</svg>

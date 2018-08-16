@@ -1,0 +1,174 @@
+.brand-logos {
+  margin: 24px 0;
+
+  ul {
+    display: flex;
+  }
+
+  li {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+.hm-features {
+  background: $gray-lightest;
+  position: relative;
+  z-index: 10;
+
+  &::before {
+    content: '';
+    position: absolute;
+    background: url('../images/devices.png') no-repeat 0 0;
+    display: block;
+    width: 1440px;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    margin-left: -959px;
+  }
+
+  .container {
+    padding-top: 120px;
+    padding-bottom: 120px;
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -180px;
+      left: 280px;
+      display: block;
+      width: 430px;
+      height: 430px;
+      background: url('../images/flourish-rectangle.svg') no-repeat 0 0;
+    }
+  }
+
+  &__bd {
+    width: span(5 of 12);
+    margin-left: span(6 wide);
+    font-size: 14px;
+
+    h2 {
+      font-size: 40px;
+      color: $green;
+      line-height: 48px;
+      font-weight: 300;
+    }
+  }
+}
+
+.hm-who-uses {
+  position: relative;
+
+  &::before {
+    content: '';
+    display: block;
+    background: url('../images/barber-tools.jpg') no-repeat 0 0;
+    position: absolute;
+    z-index: 1;
+    width: span(7 of 12);
+    top: 0;
+    bottom: 0;
+    right: 0;
+    background-size: cover;
+  }
+
+  &__bd {
+    width: span(6 of 12);
+    margin-left: span(1 wide);
+    font-size: 14px;
+    position: relative;
+    z-index: 3;
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+}
+
+.hm-categories {
+  margin-top: 50px;
+  margin-bottom: 50px;
+  position: relative;
+
+  &::before {
+    content: '';
+    display: block;
+    width: 1600px;
+    height: 1600px;
+    transform: rotate(-45deg);
+    background: $gray-lightest;
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    margin-left: -1580px;
+    z-index: 2;
+  }
+
+  .container {
+    position: relative;
+    z-index: 3;
+  }
+}
+
+.hm-case-studies {
+  position: relative;
+  z-index: 3;
+
+  &__hd {
+    background-image: linear-gradient(-136deg, #ef4123 0%, #da1c5c 100%);
+    color: #fff;
+    text-align: center;
+    padding: 70px 0;
+
+    h2 {
+      font-size: 40px;
+      line-height: 56px;
+      margin: 0 span(2 of 12 wide);
+    }
+  }
+}
+
+.hm-news {
+  position: relative;
+  z-index: 3;
+  background: #fff;
+
+  .container {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  h2 {
+    color: $green;
+    font-weight: 300;
+    font-size: 24px;
+    line-height: 40px;
+    margin-bottom: 50px;
+  }
+}
+
+.latest-news {
+  display: flex;
+
+  > article {
+    flex: 0 1 span(4 of 12);
+
+    &:not(:nth-child(3n)) {
+      margin-right: gutter();
+    }
+
+    .entry-title {
+      &, a {
+        color: darken($gray-medium, 10);
+        font-size: 16px;
+        line-height: 32px;
+      }
+    }
+
+    .entry-summary {
+      color: $gray-medium;
+    }
+  }
+}

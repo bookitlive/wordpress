@@ -1,0 +1,87 @@
+.trial-cta-form {
+  position: relative;
+  background: #f1fdfd;
+
+  ::-webkit-input-placeholder { /* Chrome/Opera/Safari */
+    color: white;
+    opacity: 1;
+  }
+  ::-moz-placeholder { /* Firefox 19+ */
+    color: white;
+    opacity: 1;
+  }
+  :-ms-input-placeholder { /* IE 10+ */
+    color: white;
+    opacity: 1;
+  }
+  :-moz-placeholder { /* Firefox 18- */
+    color: white;
+    opacity: 1;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    right: 50%;
+    background-image: linear-gradient(to bottom right, #ef4123 0%, #da1c5c 100%);
+    display: block;
+  }
+
+  .container {
+    display: flex;
+    background: #f1fdfd url('../images/cta-computer.png') no-repeat right 10px;
+  }
+
+  &__bd {
+    color: #fff;
+    padding: 100px 0;
+    position: relative;
+    z-index: 3;
+    flex: 0 1 span(4 of 12);
+    margin-left: span(1 wide);
+    text-align: center;
+    font-size: 18px;
+
+    form {
+      text-align: left;
+      font-size: 14px;
+      margin-top: 50px;
+    }
+  }
+
+  &__heading {
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 48px;
+  }
+
+  input,
+  select,
+  textarea {
+    border-color: #fff;
+    color: #fff;
+
+    &:hover,
+    &:focus {
+      background-color: transparent;
+      border-color: #fff;
+      outline: none;
+    }
+  }
+
+  .btn.white {
+    max-width: 120px;
+    display: block;
+    margin: 0 auto;
+    color: $primary-color;
+
+    &:hover,
+    &:focus {
+      color: $text;
+      opacity: 1;
+    }
+  }
+}

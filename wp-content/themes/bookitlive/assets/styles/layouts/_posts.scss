@@ -1,0 +1,42 @@
+.updated {
+  @include subhead;
+  border-bottom: 1px solid #d8d8d8;
+  display: block;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.hentry {
+
+}
+
+.entry-title {
+  color: $primary-color;
+  font-size: 18px;
+  font-weight: 300;
+}
+
+.entry-summary,
+.entry-content {
+  font-size: 14px;
+  line-height: 24px;
+  color: #171717;
+}
+
+.entry-feature {
+  margin-bottom: 24px;
+  margin-top: 24px;
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+.single {
+  .entry-title {
+    font-size: 32px;
+    line-height: 48px;
+    color: $primary-color;
+  }
+}

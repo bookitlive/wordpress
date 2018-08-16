@@ -1,0 +1,50 @@
+.category-slider {
+  padding-bottom: 50px;
+  overflow: hidden;
+
+  .swiper-wrapper {
+  }
+
+  .swiper-slide {
+    width: span(4 of 12);
+  }
+}
+
+.card {
+  background: #fff;
+  padding: 35px 26px;
+
+  &__heading {
+    @include subhead;
+    border-bottom: 1px solid #ececec;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+
+  &__hd {
+    padding-top: 20px;
+  }
+
+  &__bd {
+    font-size: 14px;
+  }
+
+  ul {
+    margin: 0;
+
+    li {
+      display: block;
+      padding: 8px 0;
+
+      a {
+        color: $gray-medium;
+      }
+
+      &:first-child {
+        a {
+          color: $text;
+        }
+      }
+    }
+  }
+}

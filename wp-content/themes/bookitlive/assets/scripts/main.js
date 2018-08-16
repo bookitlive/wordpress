@@ -1,0 +1,175 @@
+/* ========================================================================
+ * DOM-based Routing
+ * Based on http://goo.gl/EUTi53 by Paul Irish
+ *
+ * Only fires on body classes that match. If a body class contains a dash,
+ * replace the dash with an underscore when adding it to the object below.
+ *
+ * .noConflict()
+ * The routing is enclosed within an anonymous function so that you can
+ * always reference jQuery with $, even when in .noConflict() mode.
+ * ======================================================================== */
+
+(function($) {
+
+  // Use this variable to set up the common and page specific functions. If you
+  // rename this variable, you will also need to rename the namespace below.
+  var Bookitlive = {
+    // All pages
+    'common': {
+      init: function() {
+
+        /* ========================================================================
+         *  Back to top button
+         * ======================================================================== */
+
+        function backToTop() {
+          var toTopBtn = '<button class="btn-to-top"><span>Back to Top</span></button>';
+
+          // Append to footer
+          $(toTopBtn).appendTo($('.content-info .container'));
+
+          $('.btn-to-top').on('click', function() {
+            $('body, html').stop().animate({'scrollTop': 0}, 500);
+          });
+        }
+
+        backToTop();
+
+        /* ========================================================================
+         *  Mobile menu toggle
+         * ======================================================================== */
+
+        function mobileToggle() {
+          var button = '<button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-primary"><span class="sr-only">Toggle Menu</span></button>';
+          var menu = $('.nav-primary');
+
+          menu.attr('aria-hidden', true);
+
+          if (!$('#menu-toggle').length) {
+            $('.banner .container').prepend(button);
+          }
+
+          $('#menu-toggle').on('click', function () {
+            var state = $(this).attr('aria-expanded') === 'false' ? true : false;
+            $(this).attr('aria-expanded', state);
+            menu.attr('aria-hidden', !state);
+            $('body').toggleClass('menu-open', state);
+          });
+        }
+
+        mobileToggle();
+
+
+        /* ========================================================================
+         *  Mobile sub menu
+         * ======================================================================== */
+
+        function subMenuToggle() {
+          var subMenuParent = $('.nav-primary > .nav > .menu-item-has-children');
+
+          subMenuParent.each(function () {
+            var $this = $(this);
+            var subMenu = $this.children('.mega-wrap');
+            var id = 'sub-menu-' + $this.index();
+            var subMenuBtn = '<button class="sub-menu-toggle" aria-expanded="false" aria-controls="' + id + '"><span class="sr-only">toggle sub menu</span></button>';
+
+            if (!$('.sub-menu-toggle').length) {
+              $this.prepend(subMenuBtn);
+            }
+            subMenu.attr({'id': id, 'aria-hidden': true});
+
+            $('.sub-menu-toggle').on('click', function () {
+              var state = $(this).attr('aria-expanded') === 'false' ? true : false;
+              $(this).attr('aria-expanded', state);
+              subMenu.attr('aria-hidden', !state);
+            });
+
+          });
+        }
+
+        var resizeTimer;
+
+        $(window).on('resize', function() {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function() {
+            if (window.matchMedia("(max-width: 680px)").matches) {
+              mobileToggle();
+              subMenuToggle();
+            } else {
+              if ($('#menu-toggle').length || $('.sub-menu-toggle').length) {
+                $('#menu-toggle').unbind().remove();
+                $('.sub-menu-toggle').unbind().remove();
+              }
+            }
+          }, 250);
+        });
+
+        subMenuToggle();
+      },
+      finalize: function () {
+        // JavaScript to be fired on all pages, after page specific JS is fired
+      }
+    },
+    // Home page
+    'home': {
+      init: function () {
+        /* ========================================================================
+         *  Category slider
+         * ======================================================================== */
+
+        var swiper = new Swiper('.category-slider', {
+          slidesPerView: 4,
+          spaceBetween: 24,
+          pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+          },
+        });
+      },
+      finalize: function () {
+        // JavaScript to be fired on the home page, after the init JS
+      }
+    },
+    // About us page, note the change from about-us to about_us.
+    'about_us': {
+      init: function () {
+        // JavaScript to be fired on the about us page
+      }
+    }
+  };
+
+// The routing fires all common scripts, followed by the page specific scripts.
+// Add additional events for more control over timing e.g. a finalize event
+var UTIL = {
+fire: function(func, funcname, args) {
+var fire;
+var namespace = Bookitlive;
+funcname = (funcname === undefined) ? 'init' : funcname;
+fire = func !== '';
+fire = fire && namespace[func];
+fire = fire && typeof namespace[func][funcname] === 'function';
+
+if (fire) {
+namespace[func][funcname](args);
+}
+},
+loadEvents: function() {
+// Fire common init JS
+UTIL.fire('common');
+
+// Fire page-specific init JS, and then finalize JS
+$.each(document.body.className.replace(/-/g, '_').split(/\s+/), function(i, classnm) {
+UTIL.fire(classnm);
+UTIL.fire(classnm, 'finalize');
+});
+
+// Fire common finalize JS
+UTIL.fire('common', 'finalize');
+}
+};
+
+// Load Events
+$(document).ready(UTIL.loadEvents);
+
+})(jQuery); // Fully reference jQuery after this point.

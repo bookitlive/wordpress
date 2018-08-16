@@ -1,0 +1,90 @@
+$susy: (
+  'columns': susy-repeat(12),
+  'gutters': 0.266666667,
+  'spread': 'narrow',
+  'container-spread': 'narrow',
+);
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: 48px;
+  padding-right: 48px;
+}
+
+.main .container {
+  max-width: 1440px;
+}
+
+.layout-third-twothird,
+.layout-twothird-third {
+  .layout-row {
+    width: span(10 of 12);
+    margin-left: span(1 wide);
+    display: flex;
+    align-items: center;
+  }
+}
+
+.layout-third-twothird {
+  .layout-column {
+    float: left;
+    width: span(4 of 10);
+    margin-right: gutter();
+    flex: 0 1 span(4 of 10);
+
+    + .layout-column {
+      float: right;
+      width: span(5 of 10);
+      margin-right: 0;
+      flex: 0 1 span(5 of 10);
+      margin-left: auto;
+    }
+  }
+}
+
+.layout-twothird-third {
+  .layout-column {
+    float: right;
+    width: span(4 of 10);
+    margin-right: 0;
+    flex: 0 1 span(4 of 10);
+    margin-left: auto;
+    order: 2;
+
+    + .layout-column {
+      float: left;
+      width: span(6 of 10);
+      margin-right: gutter();
+      flex: 0 1 span(6 of 10);
+      order: 1;
+    }
+  }
+}
+
+.layout-content-full {
+  .layout-row {
+    width: span(8 of 12);
+    margin-left: span(2 wide);
+  }
+}
+
+
+.sidebar-primary {
+  .content.container {
+    max-width: 1440px;
+    overflow: hidden;
+  }
+
+  .main {
+    margin-left: span(1 wide);
+    width: span(7 of 12);
+    margin-right: gutter();
+    float: left;
+  }
+
+  .sidebar {
+    float: left;
+    width: span(3 of 12);
+  }
+}

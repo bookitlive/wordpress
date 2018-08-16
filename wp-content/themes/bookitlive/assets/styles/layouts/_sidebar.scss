@@ -1,0 +1,20 @@
+.sidebar {
+  .widget {
+    font-size: 18px;
+    margin-bottom: 40px;
+
+    h3 {
+      color: #767676;
+      font-size: 18px;
+      font-weight: 300;
+      border-bottom: 1px solid #d8d8d8;
+      padding-bottom: 9px;
+    }
+
+    li > a {
+      font-size: 12px;
+      color: #18979B;
+      font-weight: 800;
+    }
+  }
+}

@@ -1,0 +1,112 @@
+body,
+html {
+  height: auto;
+  min-height: 100%;
+}
+
+.wrap {
+  background: $page;
+  //max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-top: 0;
+}
+
+p {
+  margin-bottom: 1.5rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tick-list {
+  margin-bottom: 24px;
+  text-align: left;
+
+  li {
+    background: url('../images/icon-tick.svg') no-repeat 0 center;
+    font-size: 14px;
+    padding: 12px 0 12px 48px;
+    display: block;
+
+    + li {
+      border-top: 1px solid #d8d8d8;
+    }
+  }
+
+  &--split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    li {
+      flex: 0 1 49%;
+      line-height: 1.3;
+      border-bottom: 1px solid #d8d8d8;
+      display: flex;
+      align-items: center;
+      align-self: stretch;
+
+      &:nth-child(2n) {
+        margin-left: 2%;
+      }
+
+      + li {
+        border-width: 0 0 1px;
+      }
+    }
+  }
+}
+
+@mixin subhead {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: $primary-color;
+  line-height: 24px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.subhead {
+  @include subhead;
+}
+
+.btn-to-top {
+  position: absolute;
+  right: 70px;
+  padding: 0;
+  margin: 0;
+  background: url('../images/icon-back-to-top.svg') no-repeat center;
+  border: transparent;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+
+  span {
+    @extend .sr-only;
+  }
+}
+
+.lead {
+  color: $green;
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 300;
+}

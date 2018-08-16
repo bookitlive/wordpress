@@ -1,0 +1,77 @@
+.hero {
+  background-color: $primary-color;
+
+  &--has-bg-image,
+  &--has-full-image {
+    background-size: cover;
+    background-position: 0 0;
+    background-repeat: no-repeat;
+  }
+
+  &__bd {
+    background: transparent url('../images/banner-graphic.png') no-repeat center -70px;
+    color: #fff;
+    //margin-left: -45px;
+    //margin-right: -45px;
+    padding: 80px 0;
+    //display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 460px;
+    background-size: 690px 564px;
+
+    .hero--left-aligned & {
+      text-align: left;
+      align-items: start;
+      background-size: auto;
+      background-position: center -200px;
+    }
+
+    .hero--has-full-image & {
+      background: none;
+    }
+  }
+
+  &__content {
+    width: span(8 of 12);
+    font-size: 18px;
+    line-height: 1.77;
+
+    .hero--left-aligned & {
+      width: span(5 of 12);
+      margin-left: span(1 wide);
+    }
+  }
+
+  &__subhead {
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  &__main-heading {
+    font-size: 48px;
+    font-weight: 300;
+    line-height: 64px;
+
+    .hero--left-aligned & {
+      font-size: 32px;
+      line-height: 48px;
+    }
+  }
+
+  &__icon {
+    margin-bottom: 5px;
+  }
+
+  & + .intro-block {
+    margin-top: -70px;
+  }
+
+  & + .intro-block--has-icon {
+    margin-top: -35px;
+  }
+}

@@ -1,0 +1,67 @@
+<?php
+/**
+ * Add custom style to the admin WYSIWYG editor
+ *
+ * @param $buttons
+ *
+ * @return mixed
+ */
+
+Use Roots\Sage\Setup;
+
+function custom_tinymce_buttons( $buttons ) {
+  array_unshift( $buttons, 'styleselect' );
+  return $buttons;
+}
+add_filter( 'mce_buttons', 'custom_tinymce_buttons' );
+
+
+/**
+ * Array of formats for TinyMCE
+ *
+ * @param $settings
+ *
+ * @return mixed
+ */
+function tiny_mce_before_init( $settings ) {
+  $style_formats = array(
+    array(
+      'title' => 'Button',
+      'selector' => 'a',
+      'classes' => 'btn'
+    ),
+    array(
+      'title' => 'Button primary',
+      'selector' => 'a',
+      'classes' => 'btn btn-primary'
+    ),
+    array(
+      'title' => 'Styled tick list',
+      'selector' => 'ul',
+      'classes' => 'tick-list'
+    )
+  );
+  $settings['style_formats'] = json_encode( $style_formats );
+  return $settings;
+}
+add_filter( 'tiny_mce_before_init', 'tiny_mce_before_init' );
+
+// Disable WP metabox style to speed up admin rendering
+add_filter('acf/settings/remove_wp_meta_box', '__return_true');
+
+
+/**
+ * Function to group pages/templates and use a custom base wrapper
+ * template
+ *
+ * @param $templates
+ *
+ * @return mixed
+ */
+function wrap_base_templates($templates) {
+  if (Setup\container_page()) {
+    array_unshift($templates, 'base-container.php');
+  }
+  return $templates;
+}
+add_filter('sage/wrap_base', 'wrap_base_templates');
