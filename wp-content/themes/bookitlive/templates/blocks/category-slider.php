@@ -11,6 +11,7 @@
     <div class="swiper-slide">
       <div class="card">
         <header class="card__hd">
+          <span class="card__icon"><?php echo file_get_contents(get_template_directory_uri() . '/dist/images/icon-trainer.svg'); ?></span>
           <h4 class="card__heading">Health &amp; Well Being</h4>
         </header>
         <div class="card__bd">
@@ -94,5 +95,5 @@
       </div>
     </div>
   </div>
-  <div class="swiper-pagination"></div>
+  <div class="category-swiper-pagination swiper-pagination"></div>
 </div>

@@ -1,0 +1,33 @@
+.business-category-lists {
+  background: $gray-lightest;
+
+  &__hd {
+    padding-top: 75px;
+    padding-bottom: 65px;
+    text-align: center;
+  }
+
+  &__content {
+    background: #fff;
+    padding-bottom: 75px;
+    padding-top: 5px;
+    position: relative;
+  }
+
+  .category-nav {
+    text-align: center;
+
+    li {
+      display: inline-block;
+    }
+  }
+
+  .category-lists {
+    overflow: hidden;
+
+  }
+
+  .category-list {
+
+  }
+}

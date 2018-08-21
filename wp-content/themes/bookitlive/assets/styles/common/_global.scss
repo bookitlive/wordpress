@@ -21,8 +21,21 @@ p {
   margin-top: 0;
 }
 
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 300;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 40px;
+}
+
 p {
   margin-bottom: 1.5rem;
+}
+
+.bold, b, strong {
+  font-weight: 800;
 }
 
 .sr-only {
@@ -109,4 +122,10 @@ p {
   font-size: 20px;
   line-height: 32px;
   font-weight: 300;
+}
+
+.lead--lg {
+  @extend .lead;
+  font-size: 24px;
+  line-height: 40px;
 }

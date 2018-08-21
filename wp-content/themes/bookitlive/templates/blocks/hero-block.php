@@ -44,7 +44,7 @@
 
       if ($main_heading):
       ?>
-        <div class="hero<?php echo ' ' . join(' ', $variation_classes); ?>" <?php if($bg_image) echo ' style="background-image: url(' . $bg_image['url'] . ')"'; ?>>
+        <div class="hero<?php echo ' ' . join(' ', $variation_classes); ?>" <?php if($bg_image) echo ' style="background-image: url(' . $bg_image['sizes']['hero'] . ')"'; ?>>
           <div class="hero__bd">
             <div class="container">
               <div class="hero__content">

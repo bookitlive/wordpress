@@ -1,0 +1,253 @@
+.bk-pricing-bd {
+  @media only screen and (min-width: $phablet-handheld) {
+    width: span(9 of 12);
+    margin-left: span(1.5 wide);
+  }
+}
+
+.bk-pricing-list > li.bk-popular {
+  border-width: 1px 0;
+  position: relative;
+  z-index: 10;
+
+  .bk-pricing-body {
+    box-shadow: 0 2px 20px rgba(178, 178, 178, 0.5);
+  }
+
+  .bk-pricing-header {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+.bk-pricing-note {
+  font-size: 12px;
+  text-align: center;
+  margin: 20px 0 0;
+}
+
+.bk-pricing-container {
+  margin: 80px auto 40px;
+}
+
+.bk-pricing-list {
+  margin: 2em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bk-pricing-list > li {
+  position: relative;
+  margin-bottom: 1em;
+  background-color: #fff;
+  border: 1px solid #d8d8d8;
+
+  & + li {
+    .bk-pricing-header {
+      background-image: linear-gradient(to right, #ef4123 0%, #da1c5c 100%);
+    }
+  }
+
+  &:last-child {
+    .bk-pricing-header {
+      background: #d9235c;
+    }
+  }
+}
+
+@media only screen and (min-width: $phablet-handheld) {
+  .bk-pricing-list {
+    text-align: center;
+    display: flex;
+
+    > li {
+      text-align: left;
+      display: inline-block;
+      flex: 1;
+    }
+  }
+}
+
+@media only screen and (min-width: $tablet) {
+  .bk-pricing-list {
+    margin: 3em 0 0;
+    text-align: left;
+  }
+
+  .bk-pricing-list > li,
+  .bk-pricing-list > li.bk-popular {
+    background: #fff;
+  }
+
+  .bk-has-margins .bk-pricing-list > li {
+    margin-right: 1.5%;
+  }
+
+  .bk-has-margins .bk-pricing-list > li:last-of-type {
+    margin-right: 0;
+  }
+}
+
+.bk-pricing-header {
+  position: relative;
+  z-index: 1;
+  padding: 1em;
+  pointer-events: none;
+  font-size: 14px;
+  line-height: 24px;
+  color: #fff;
+  background: #eb3b2c;
+  margin: -1px -1px 0;
+}
+
+.bk-pricing-header h2 {
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.bk-price {
+  margin-bottom: 5px;
+}
+
+.bk-currency,
+.bk-value {
+  font-size: 37px;
+  font-weight: 300;
+}
+
+// Fade blue colour
+//@for $i from 3 through 5 {
+//  $c: lighten($primary-color, ($i - 2) * 8);
+//
+//  .bk-pricing-list > li:nth-last-child(#{$i}) {
+//    .bk-pricing-header h2 {
+//      color: $c;
+//    }
+//
+//    .bk-value,
+//    .bk-currency {
+//      color: $c;
+//    }
+//  }
+//
+//  .bk-plans li:nth-last-child(#{$i}) {
+//    color: $c;
+//  }
+//}
+
+@media only screen and (min-width: $phablet-handheld) {
+  .bk-pricing-header {
+    height: auto;
+    padding: 50px 35px 25px;
+    pointer-events: auto;
+    min-height: 140px;
+  }
+
+  .bk-pricing-header h2 {
+    font-size: 12px;
+  }
+}
+
+.bk-duration {
+  font-size: 12px;
+  max-width: 60px;
+  display: inline-block;
+  text-align: left;
+  line-height: 1.2;
+
+  &.bk-no-value {
+    display: block;
+    max-width: none;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+}
+
+@media only screen and (min-width: $phablet-handheld) {
+  .bk-value {
+    font-weight: 300;
+    font-size: 60px;
+    line-height: 1.3;
+  }
+
+  .bk-currency {
+    display: inline-block;
+    margin-top: 10px;
+    vertical-align: top;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .bk-duration {
+    font-size: 14px;
+  }
+}
+
+.bk-pricing-body {
+  padding: 15px 15px 10px;
+}
+
+@media only screen and (min-width: $phablet-handheld) {
+  .bk-pricing-body {
+    min-height: 160px;
+  }
+}
+
+.bk-pricing-features {
+  list-style-type: disc;
+  padding: 0 0 0 10px;
+}
+
+.bk-pricing-features li {
+  font-size: 12px;
+  line-height: 32px;
+  color: #000;
+
+  em {
+    color: $primary-color;
+    font-style: normal;
+  }
+}
+
+@media only screen and (min-width: $phablet-handheld) {
+  .bk-popular .bk-pricing-features li {
+    margin: 0 3px;
+  }
+
+  .bk-pricing-features em {
+    display: inline-block;
+    margin-bottom: 0;
+  }
+
+  .bk-has-margins .bk-popular .bk-pricing-features li {
+    margin: 0;
+  }
+}
+
+.bk-select {
+  display: block;
+  max-width: 120px;
+  margin-bottom: -40px;
+}
+
+//.bk-select {
+//  display: block;
+//  padding: 6px 24px;
+//  color: #fff;
+//  border-radius: 2px;
+//  background-color: $green;
+//  font-size: 14px;
+//  text-transform: uppercase;
+//  font-weight: 600;
+//
+//  &:hover {
+//    color: #fff;
+//  }
+//}
+
+//@media only screen and (min-width: $phablet-handheld) {
+//  .bk-select {
+//    display: inline-block;
+//  }
+//}

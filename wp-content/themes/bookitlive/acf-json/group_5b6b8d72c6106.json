@@ -243,7 +243,7 @@
                     "min_width": "",
                     "min_height": "",
                     "min_size": "",
-                    "max_width": 1440,
+                    "max_width": "",
                     "max_height": "",
                     "max_size": "",
                     "mime_types": ""
@@ -299,5 +299,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1533787665
+    "modified": 1534465703
 }

@@ -118,11 +118,18 @@
          *  Category slider
          * ======================================================================== */
 
-        var swiper = new Swiper('.category-slider', {
+        var categorySlider = new Swiper('.category-slider', {
           slidesPerView: 4,
           spaceBetween: 24,
           pagination: {
-            el: '.swiper-pagination',
+            el: '.category-swiper-pagination',
+            clickable: true,
+          },
+        });
+
+        var caseSlider = new Swiper('.case-study-slider', {
+          pagination: {
+            el: '.case-swiper-pagination',
             clickable: true,
           },
         });
@@ -132,9 +139,29 @@
       }
     },
     // About us page, note the change from about-us to about_us.
-    'about_us': {
+    'about': {
       init: function () {
-        // JavaScript to be fired on the about us page
+        var caseSlider = new Swiper('.case-study-slider', {
+          pagination: {
+            el: '.case-swiper-pagination',
+            clickable: true,
+          },
+        });
+      }
+    },
+    'industries': {
+      init: function () {
+        var businessSlider = new Swiper('.category-lists', {
+          slidesPerView: 4,
+          spaceBetween: 24,
+          pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+            renderBullet: function (index, className) {
+              return '<span class="' + className + '">' + (index + 1) + '</span>';
+            },
+          },
+        });
       }
     }
   };

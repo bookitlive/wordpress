@@ -1,8 +1,57 @@
+.home {
+  .hero__bd {
+    min-height: 560px;
+    background-position: center -130px;
+  }
+}
+
+.hm-hero-nav {
+  background: $gray-lightest;
+
+  ol {
+    display: flex;
+    margin: 0;
+    justify-content: space-between;
+    counter-reset: hero-nav;
+  }
+
+  li {
+    font-size: 18px;
+    color: #bfbfbf;
+    font-weight: 300;
+    padding: 20px 0;
+    flex-basis: span(3.5 of 12);
+    border-bottom: 3px solid #d8d8d8;
+
+    &::before {
+      content: counter(hero-nav);
+      counter-increment: hero-nav;
+      display: inline-block;
+      margin-right: 16px;
+    }
+
+    &:nth-child(-n+9)::before {
+      content: '0'counter(hero-nav);
+    }
+
+    &.active {
+      color: $primary-color;
+      border-bottom-color: $primary-color;
+
+      &::before {
+        color: $primary-color;
+      }
+    }
+  }
+}
+
 .brand-logos {
-  margin: 24px 0;
+  margin: 12px 0;
+  overflow: hidden;
 
   ul {
     display: flex;
+    align-items: center;
   }
 
   li {
@@ -84,6 +133,7 @@
     z-index: 3;
     padding-top: 75px;
     padding-bottom: 75px;
+    padding-right: 30px;
   }
 }
 
@@ -100,7 +150,7 @@
     transform: rotate(-45deg);
     background: $gray-lightest;
     position: absolute;
-    bottom: -30px;
+    bottom: 10px;
     left: 50%;
     margin-left: -1580px;
     z-index: 2;
@@ -112,7 +162,7 @@
   }
 }
 
-.hm-case-studies {
+.case-studies {
   position: relative;
   z-index: 3;
 
@@ -126,7 +176,26 @@
       font-size: 40px;
       line-height: 56px;
       margin: 0 span(2 of 12 wide);
+      font-weight: 300;
     }
+  }
+
+  &__bd {
+    background: url('../images/tailor.jpg') no-repeat center;
+    background-size: cover;
+    min-height: 600px;
+  }
+
+  .case-study-content {
+    background: #fff;
+    width: span(5 of 12);
+    padding: 80px 45px 45px;
+    margin-left: 65px;
+    position: relative;
+  }
+
+  .case-study-slider {
+    overflow: hidden;
   }
 }
 

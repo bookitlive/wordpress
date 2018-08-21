@@ -75,15 +75,26 @@
   &__content {
     padding: 34px;
     font-size: 14px;
+    color: #171717;
+    line-height: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 
     h3 {
       color: $primary-color;
       font-size: 18px;
     }
+
+    p:last-child {
+      margin-top: auto;
+    }
   }
 
   article {
     flex: 0 1 33%;
+    display: flex;
+    flex-direction: column;
 
     img {
       max-width: 100%;
@@ -96,6 +107,9 @@
   font-size: 14px;
 
   li {
+    position: relative;
+    padding-left: 88px;
+
     &:not(:last-child) {
       border-bottom: 1px solid $gray-light;
       padding-bottom: 24px;
@@ -107,11 +121,81 @@
     }
   }
 
+  &__icon {
+    position: absolute;
+    top: -8px;
+    left: 0;
+  }
+
   h3 {
     font-size: 16px;
     font-weight: 800;
     color: $green;
     line-height: 32px;
     margin-bottom: 0;
+  }
+}
+
+.icon-feature-list--stacked {
+  display: flex;
+  flex-wrap: wrap;
+
+  li {
+    flex: 0 1 span(5 of 10);
+
+    &:nth-child(2n-1) {
+      margin-right: gutter();
+    }
+
+    &:nth-last-child(2) {
+      border-bottom: none;
+    }
+  }
+}
+
+.block-content-image-callout {
+  display: flex;
+
+  .content-image-callout {
+    flex: 0 1 span(6 of 12);
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.content-image-callout {
+  position: relative;
+
+  &__image {
+    img {
+      display: block;
+      max-width: 100%;
+    }
+  }
+
+  &__copy {
+    text-align: left;
+    background: #fff;
+    padding: 45px 32px 32px;
+    margin-bottom: -30px;
+    font-size: 14px;
+    line-height: 24px;
+    font-weight: 400;
+    position: absolute;
+    bottom: 0;
+    left: 70px;
+    right: 70px;
+    min-height: 220px;
+
+    & > *:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__heading {
+    color: $primary-color;
+    font-size: 22px;
+    margin-bottom: 13px;
+    font-weight: 300;
   }
 }

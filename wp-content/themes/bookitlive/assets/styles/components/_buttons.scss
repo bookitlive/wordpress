@@ -2,7 +2,9 @@
   font-size: 14px;
 
   &:hover,
-  &:focus {
+  &.solid:hover,
+  &:focus,
+  &.solid:focus {
     opacity: 1;
   }
 

@@ -4,7 +4,7 @@
   <div class="hm-hero-nav">
     <div class="container">
       <ol>
-        <li>bookit appointments</li>
+        <li class="active">bookit appointments</li>
         <li>bookit Classes and Courses</li>
         <li>bookit Events and Activities</li>
       </ol>
@@ -14,10 +14,10 @@
   <section class="brand-logos">
     <div class="container">
       <ul>
-        <li>EDF</li>
-        <li>Nike</li>
-        <li>Twitter</li>
-        <li>Orange</li>
+        <li><img src="<?php echo get_template_directory_uri(); ?>/dist/images/logo-edf.png" alt="" title="EDF"></li>
+        <li><img src="<?php echo get_template_directory_uri(); ?>/dist/images/logo-nike.png" alt="" title="Nike"></li>
+        <li><img src="<?php echo get_template_directory_uri(); ?>/dist/images/logo-twitter.png" alt="" title="Twitter"></li>
+        <li><img src="<?php echo get_template_directory_uri(); ?>/dist/images/logo-orange.png" alt="" title="Orange"></li>
         <li>EDF</li>
         <li>Nike</li>
       </ul>
@@ -37,18 +37,30 @@
 
         <ul class="icon-feature-list">
           <li>
+            <span class="icon-feature-list__icon">
+              <?php echo file_get_contents(get_template_directory_uri() . '/dist/images/icon-bell.svg'); ?>
+            </span>
             <h3>Appointment Reminders</h3>
             <p>Automate reminders and reduce costly cancellations. </p>
           </li>
           <li>
+            <span class="icon-feature-list__icon">
+              <?php echo file_get_contents(get_template_directory_uri() . '/dist/images/icon-people.svg'); ?>
+            </span>
             <h3>Individual or group bookings</h3>
             <p>Allows individual or multiple clients to book and expand your revenue. </p>
           </li>
           <li>
+            <span class="icon-feature-list__icon">
+              <?php echo file_get_contents(get_template_directory_uri() . '/dist/images/icon-rocket.svg'); ?>
+            </span>
             <h3>Set up</h3>
             <p>Have no time to do it yourself. Pay a once-off set up fee and we’ll get BookitLive ready to go.</p>
           </li>
           <li>
+            <span class="icon-feature-list__icon">
+              <?php echo file_get_contents(get_template_directory_uri() . '/dist/images/icon-person-phone.svg'); ?>
+            </span>
             <h3>Support &amp; Training </h3>
             <p>Get priority support and staff training specific to your complex needs.</p>
           </li>
@@ -81,15 +93,34 @@
     </div>
   </section>
 
-  <section class="hm-case-studies">
-    <header class="hm-case-studies__hd">
+  <section class="case-studies">
+    <header class="case-studies__hd">
       <div class="container">
         <h2>Take the time back in your day and concentrate<br>on what you do best</h2>
       </div>
     </header>
-    <div class="hm-case-studies__bd">
+    <div class="case-studies__bd">
       <div class="container">
-        <h3 class="subhead">Case Studies</h3>
+        <div class="case-study-content">
+          <div class="case-study-slider">
+            <div class="swiper-wrapper">
+              <!-- Slides -->
+              <div class="swiper-slide">
+                <h3 class="subhead">Case Studies</h3>
+                <p class="lead">Read about our clients who have used BookitLive
+                  to get time back in their day and made their customer
+                  relations simple. </p>
+              </div>
+              <div class="swiper-slide">
+                <h3 class="subhead">Case Studies</h3>
+                <p class="lead">Read about our clients who have used BookitLive
+                  to get time back in their day and made their customer
+                  relations simple. </p>
+              </div>
+            </div>
+            <div class="case-swiper-pagination swiper-pagination"></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>

@@ -36,7 +36,9 @@ function setup() {
   // http://codex.wordpress.org/Function_Reference/add_image_size
   add_theme_support('post-thumbnails');
   add_image_size( 'summary-feature', 432, 231 );
+  add_image_size( 'category-feature', 480, 256 );
   add_image_size( 'full-feature', 774, 412 );
+  add_image_size( 'hero', 1440 );
 
   // Enable post formats
   // http://codex.wordpress.org/Post_Formats
@@ -101,6 +103,8 @@ function display_global_cta() {
   isset($display) || $display = !in_array(true, [
     is_home(),
     is_single(),
+    is_page_template('standard-page.php'),
+    is_page_template('industries-landing.php'),
   ]);
 
   return apply_filters('sage/display_global_cta', $display);

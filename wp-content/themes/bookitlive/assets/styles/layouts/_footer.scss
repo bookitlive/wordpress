@@ -12,6 +12,11 @@
 
   a {
     color: $gray-medium;
+
+    &:hover,
+    &:focus {
+      color: $primary-color;
+    }
   }
 
   .nav {

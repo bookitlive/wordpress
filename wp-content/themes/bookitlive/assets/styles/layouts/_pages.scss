@@ -1,8 +1,154 @@
-
+// Blog
+// -------------------------------------------------------------
 .blog,
 .single {
   .content {
     margin-top: 90px;
     margin-bottom: 90px;
+  }
+}
+
+// Standard page
+// -------------------------------------------------------------
+.page-template-standard-page {
+  .content-block {
+    width: span(6 of 12);
+    margin-left: span(3 of 12 wide);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 24px;
+  }
+}
+
+// Featured landing
+// -------------------------------------------------------------
+
+.featured-solutions {
+  margin: 70px 0;
+
+  h2 {
+    @include subhead;
+  }
+
+  &__bd {
+    width: span(10 of 12);
+    margin-left: span(1 wide);
+  }
+}
+
+.featured-bookings {
+  margin: 120px 0;
+  position: relative;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    margin-left: -720px;
+    width: 1440px;
+    height: 430px;
+    background: url('../images/flourish-rectangle.svg') no-repeat 0 0;
+  }
+
+  &::before {
+    background-position: right 0;
+    top: -90px;
+    margin-left: -687px;
+  }
+
+  &::after {
+    bottom: -230px;
+    margin-left: -760px;
+  }
+
+  h2 {
+    @include subhead;
+  }
+
+  &__bd {
+    text-align: center;
+    width: span(10 of 12);
+    margin-left: span(1 wide);
+    position: relative;
+    z-index: 2;
+  }
+
+  .block-content-image-callout {
+    padding-left: gutter(10) / 2;
+    margin-top: 32px;
+  }
+}
+
+.featured-specialised-features {
+
+  h2 {
+    @include subhead;
+  }
+
+  &__bd {
+    text-align: center;
+    width: span(10 of 12);
+    margin-left: span(1 wide);
+  }
+
+  &__articles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 48px 0 48px span(1 wide);
+    width: span(10 of 12);
+
+    article {
+      flex: 0 1 span(3 of 10);
+      text-align: center;
+      font-size: 14px;
+      line-height: 24px;
+      margin-bottom: 48px;
+      display: flex;
+      flex-direction: column;
+
+      & > *:last-child {
+        margin-bottom: 0;
+      }
+
+      h3 {
+        color: $primary-color;
+        font-size: 18px;
+      }
+
+      .btn {
+        &:hover,
+        &:focus {
+          background: $green;
+          border-color: $green;
+        }
+      }
+    }
+  }
+
+  &__icon {
+    margin-top: auto;
+  }
+}
+
+// Pricing
+// -------------------------------------------------------------
+.pricing-plan-features {
+  background: $gray-lightest;
+  padding: 70px 0;
+
+  h2 {
+    @include subhead;
+  }
+
+  &__bd {
+    width: span(10 of 12);
+    margin-left: span(1 wide);
+
+    > *:last-child {
+      margin-bottom: 0;
+    }
   }
 }
