@@ -108,6 +108,7 @@
       margin-bottom: 48px;
       display: flex;
       flex-direction: column;
+      color: $text-dark;
 
       & > *:last-child {
         margin-bottom: 0;
@@ -130,6 +131,11 @@
 
   &__icon {
     margin-top: auto;
+
+    svg {
+      width: 110px;
+      height: 110px;
+    }
   }
 }
 
@@ -149,6 +155,36 @@
 
     > *:last-child {
       margin-bottom: 0;
+    }
+  }
+}
+
+// About
+// -------------------------------------------------------------
+.page-template-about {
+  .hero + .intro-block {
+    margin-top: 50px;
+  }
+
+  .intro-block {
+    margin: 70px 0;
+  }
+
+  .intro-block__bd {
+    box-shadow: none;
+    width: span(6 of 12);
+    padding: 0;
+    margin-left: span(3 wide of 12);
+    font-size: 16px;
+    line-height: 32px;
+
+    h2,
+    h3 {
+      text-transform: none;
+      color: $green;
+      font-size: 24px;
+      line-height: 40px;
+      font-weight: 300;
     }
   }
 }

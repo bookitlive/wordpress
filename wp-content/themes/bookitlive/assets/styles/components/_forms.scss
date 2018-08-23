@@ -1,10 +1,102 @@
-input,
+::placeholder {
+  color: #cacaca;
+  opacity: 1;
+  font-size: 14px;
+}
+
+input:not([type="submit"]),
 select,
 textarea {
   border-width: 0 0 1px;
   border-color: #d8d8d8;
+  font-size: 14px;
+  color: #171717;
+  transition: all 0.3s ease;
+
+  &:hover,
+  &:focus {
+    border-color: $primary-color;
+
+    &::placeholder {
+      color: #171717;
+    }
+  }
+}
+
+.gform_button {
+  @extend .btn;
+  @extend .solid;
+  @extend .btn-primary;
 }
 
 .form-group {
   margin-bottom: 30px;
+}
+
+.form-wrap {
+  position: relative;
+  padding-bottom: 5px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 5%;
+    background-color: $green-light;
+  }
+}
+
+.form-wrap__bd {
+  background: #fff;
+  box-shadow: 0 0 16px rgba(178, 178, 178, 0.5);
+  padding: 70px 138px;
+  position: relative;
+  z-index: 2;
+
+  .subhead {
+    margin-bottom: 44px;
+    text-align: center;
+  }
+
+  > .gform_wrapper {
+    margin: 0;
+
+    .gfield {
+      margin-bottom: 12px;
+    }
+  }
+
+  .gfield_label {
+    @include sr-only;
+  }
+
+  @media (min-width: $phablet-handheld) {
+    width: span(8 wider of 12);
+    margin-left: span(2 of 12);
+
+    .gform_wrapper .top_label input.medium,
+    .gform_wrapper .top_label textarea.medium,
+    .gform_wrapper .top_label select.medium {
+      width: 100%;
+    }
+
+    #field_1_1,
+    #field_1_2 {
+      width: calc(50% - 12px);
+      float: left;
+    }
+
+    #field_1_1 {
+      margin-right: 24px;
+    }
+  }
+}
+
+.gfield_description.validation_message,
+.validation_error {
+  color: $red;
+  font-size: 14px;
 }

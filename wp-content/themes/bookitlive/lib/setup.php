@@ -27,7 +27,11 @@ function setup() {
   // Register wp_nav_menu() menus
   // http://codex.wordpress.org/Function_Reference/register_nav_menus
   register_nav_menus([
-    'primary_navigation' => __('Primary Navigation', 'sage')
+    'primary_navigation' => __('Primary Navigation', 'sage'),
+    'footer_one_navigation' => __('Footer first', 'sage'),
+    'footer_two_navigation' => __('Footer second', 'sage'),
+    'footer_three_navigation' => __('Footer third', 'sage'),
+    'footer_four_navigation' => __('Footer fourth', 'sage'),
   ]);
 
   // Enable post thumbnails

@@ -2,4 +2,13 @@ body#tinymce {
   margin: 12px !important;
   background: #fff;
   width: auto;
+
+  ul {
+    padding: 0 0 0 40px;
+    margin-left: 1em;
+  }
+
+  li {
+    list-style: inherit;
+  }
 }

@@ -39,6 +39,21 @@ function tiny_mce_before_init( $settings ) {
       'title' => 'Styled tick list',
       'selector' => 'ul',
       'classes' => 'tick-list'
+    ),
+    array(
+      'title' => 'Split Styled tick list',
+      'selector' => 'ul',
+      'classes' => 'tick-list--split'
+    ),
+    array(
+      'title' => 'Lead Paragraph',
+      'selector' => 'p',
+      'classes' => 'lead'
+    ),
+    array(
+      'title' => 'Lead LG Paragraph',
+      'selector' => 'p',
+      'classes' => 'lead--lg'
     )
   );
   $settings['style_formats'] = json_encode( $style_formats );
@@ -65,3 +80,9 @@ function wrap_base_templates($templates) {
   return $templates;
 }
 add_filter('sage/wrap_base', 'wrap_base_templates');
+
+
+/**
+ * Defer Gravity form scripts to footer for non AJAX forms
+ */
+add_filter( 'gform_init_scripts_footer', '__return_true' );

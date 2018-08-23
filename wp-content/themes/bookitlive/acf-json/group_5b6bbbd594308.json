@@ -105,9 +105,9 @@
                 "value": "standard-page.php"
             },
             {
-                "param": "page_template",
+                "param": "page",
                 "operator": "!=",
-                "value": "about.php"
+                "value": "139"
             }
         ]
     ],
@@ -119,5 +119,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1534813571
+    "modified": 1534982138
 }

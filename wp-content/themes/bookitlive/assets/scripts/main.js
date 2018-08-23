@@ -19,6 +19,7 @@
     'common': {
       init: function() {
 
+
         /* ========================================================================
          *  Back to top button
          * ======================================================================== */
@@ -117,6 +118,19 @@
         /* ========================================================================
          *  Category slider
          * ======================================================================== */
+
+        var heroTitle = $('.hero').data('title');
+
+        var hero = new Swiper('.hero-slider', {
+          effect: 'fade',
+          pagination: {
+            el: '.hero-pagination',
+            clickable: true,
+            renderBullet: function (index, className) {
+              return '<li class="' + className + '"><span>0' + (index + 1) + '</span>' + heroTitle + '</li>';
+            },
+          },
+        });
 
         var categorySlider = new Swiper('.category-slider', {
           slidesPerView: 4,

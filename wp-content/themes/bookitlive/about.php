@@ -6,6 +6,7 @@
 
 <?php while (have_posts()) : the_post(); ?>
   <?php echo get_template_part('templates/blocks/hero-block'); ?>
+  <?php echo get_template_part('templates/blocks/content-intro'); ?>
   <?php
   while ( the_flexible_field('content_blocks') ) {
     get_template_part( 'templates/blocks/'. get_row_layout() );

@@ -27,10 +27,6 @@
   }
 }
 
-.nav--ft-two {
-  column-count: 2;
-}
-
 .copyright {
   width: span(10 of 12);
   margin-left: span(1 of 12) + gutter();
@@ -43,6 +39,20 @@
   h4 {
     font-size: 14px;
     margin-top: 16px;
+  }
+}
+
+#menu-footer-third,
+#menu-footer-fourth {
+  > li > a {
+    font-size: 14px;
+    margin-top: 16px;
+    padding-top: 0;
+  }
+
+  .sub-menu {
+    margin-top: 0;
+    column-count: 2;
   }
 }
 

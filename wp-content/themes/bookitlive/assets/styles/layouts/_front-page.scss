@@ -8,6 +8,15 @@
 .hm-hero-nav {
   background: $gray-lightest;
 
+  .swiper-pagination-bullet {
+    width: auto;
+    height: auto;
+    background: none;
+    color: inherit;
+    opacity: 1;
+    border-radius: unset;
+  }
+
   ol {
     display: flex;
     margin: 0;
@@ -23,24 +32,28 @@
     flex-basis: span(3.5 of 12);
     border-bottom: 3px solid #d8d8d8;
 
-    &::before {
-      content: counter(hero-nav);
-      counter-increment: hero-nav;
+    > span {
       display: inline-block;
       margin-right: 16px;
     }
+    //&::before {
+    //  content: counter(hero-nav);
+    //  counter-increment: hero-nav;
+    //  display: inline-block;
+    //  margin-right: 16px;
+    //}
+    //
+    //&:nth-child(-n+9)::before {
+    //  content: '0'counter(hero-nav);
+    //}
 
-    &:nth-child(-n+9)::before {
-      content: '0'counter(hero-nav);
-    }
-
-    &.active {
+    &.swiper-pagination-bullet-active {
       color: $primary-color;
       border-bottom-color: $primary-color;
 
-      &::before {
-        color: $primary-color;
-      }
+      //&::before {
+      //  color: $primary-color;
+      //}
     }
   }
 }

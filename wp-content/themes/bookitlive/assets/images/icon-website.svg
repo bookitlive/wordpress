@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <polygon id="b" points="0 32 32 0 64 32 32 64"/>
+    <filter id="a" width="137.5%" height="137.5%" x="-18.8%" y="-18.8%" filterUnits="objectBoundingBox">
+      <feOffset in="SourceAlpha" result="shadowOffsetOuter1"/>
+      <feGaussianBlur stdDeviation="4" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+      <feColorMatrix values="0 0 0 0 0.696641156 0 0 0 0 0.696641156 0 0 0 0 0.696641156 0 0 0 0.5 0" in="shadowBlurOuter1"/>
+    </filter>
+    <linearGradient id="c" x1="0%" x2="95.958%" y1="0%" y2="100%">
+      <stop stop-color="#EF4123" offset="0%"/>
+      <stop stop-color="#DA1C5C" offset="100%"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" fill-rule="evenodd">
+    <use fill="black" filter="url(#a)" xlink:href="#b"/>
+    <use fill="#FFFFFF" xlink:href="#b"/>
+    <g fill="url(#c)" fill-rule="nonzero" transform="translate(18 18)">
+      <rect width="1" height="1" x="1.806" y="2.71"/>
+      <rect width="1" height="1" x="3.613" y="2.71"/>
+      <rect width="1" height="1" x="5.419" y="2.71"/>
+      <polygon points="27.097 26.194 15.355 26.194 15.355 27.097 28 27.097 28 6.323 27.097 6.323"/>
+      <path d="M13.5483871,0.903225806 L0,0.903225806 L0,5.41935484 L13.5483871,5.41935484 L13.5483871,8.58064516 L1.80645161,8.58064516 L1.80645161,22.1290323 L13.5483871,22.1290323 L13.5483871,26.1935484 L0.903225806,26.1935484 L0.903225806,6.32258065 L0,6.32258065 L0,27.0967742 L13.5483871,27.0967742 L13.5483871,28 L14.4516129,28 L14.4516129,0 L13.5483871,0 L13.5483871,0.903225806 Z M12.0065806,14.4516129 L13.5483871,15.9934194 L13.5483871,19.4193548 L5.94141935,19.4193548 L10.1450323,14.4516129 L12.0065806,14.4516129 Z M12.3805161,13.5483871 L11.3309677,13.5483871 C11.522,12.4161935 12.4161935,11.5224516 13.5483871,11.3309677 L13.5483871,14.7162581 L12.3805161,13.5483871 Z M0.903225806,4.51612903 L0.903225806,1.80645161 L13.5483871,1.80645161 L13.5483871,4.51612903 L0.903225806,4.51612903 Z M2.70967742,21.2258065 L2.70967742,9.48387097 L13.5483871,9.48387097 L13.5483871,10.4182581 C11.9171613,10.6228387 10.6232903,11.9171613 10.4182581,13.5483871 L9.72593548,13.5483871 L4.75819355,19.4193548 L3.61290323,19.4193548 L3.61290323,20.3225806 L13.5483871,20.3225806 L13.5483871,21.2258065 L2.70967742,21.2258065 Z"/>
+      <polygon points="15.355 .903 15.355 1.806 27.097 1.806 27.097 4.516 15.355 4.516 15.355 5.419 28 5.419 28 .903"/>
+      <rect width="1" height="1" x="15.355" y="8.581"/>
+      <rect width="4.065" height="1" x="17.161" y="8.581"/>
+      <rect width="2.258" height="1" x="22.129" y="8.581"/>
+      <rect width="1" height="1" x="25.29" y="8.581"/>
+      <rect width="1.806" height="1" x="15.355" y="10.387"/>
+      <rect width="2.258" height="1" x="18.065" y="10.387"/>
+      <rect width="2.258" height="1" x="21.226" y="10.387"/>
+      <rect width="1.806" height="1" x="24.387" y="10.387"/>
+      <rect width="9.032" height="1" x="15.355" y="12.194"/>
+      <rect width="1" height="1" x="25.29" y="12.194"/>
+      <rect width="2.71" height="1" x="23.484" y="14"/>
+      <rect width="1" height="1" x="21.677" y="14"/>
+      <rect width="1" height="1" x="19.871" y="14"/>
+      <rect width="1.806" height="1" x="17.161" y="14"/>
+      <rect width="1" height="1" x="15.355" y="14"/>
+      <rect width="3.613" height="1" x="15.355" y="15.806"/>
+      <rect width="1.806" height="1" x="19.871" y="15.806"/>
+      <rect width="1.806" height="1" x="22.581" y="15.806"/>
+      <rect width="1" height="1" x="25.29" y="15.806"/>
+      <rect width="2.71" height="1" x="15.355" y="17.613"/>
+      <rect width="1" height="1" x="18.968" y="17.613"/>
+      <rect width="1.806" height="1" x="20.774" y="17.613"/>
+      <rect width="2.71" height="1" x="23.484" y="17.613"/>
+      <rect width="5.419" height="1" x="15.355" y="19.419"/>
+      <rect width="1.806" height="1" x="21.677" y="19.419"/>
+      <rect width="1.806" height="1" x="24.387" y="19.419"/>
+      <rect width="1" height="1" x="15.355" y="21.226"/>
+      <rect width="1.806" height="1" x="17.161" y="21.226"/>
+      <rect width="1.806" height="1" x="19.871" y="21.226"/>
+      <rect width="1.806" height="1" x="22.581" y="21.226"/>
+      <rect width="1" height="1" x="25.29" y="21.226"/>
+    </g>
+  </g>
+</svg>

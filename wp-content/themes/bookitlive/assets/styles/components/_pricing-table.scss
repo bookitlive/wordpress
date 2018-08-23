@@ -53,6 +53,18 @@
       background: #d9235c;
     }
   }
+
+  &:nth-child(1) .bk-pricing-header::before {
+    background-image: url('../images/icon-lite.svg');
+  }
+
+  &:nth-child(2) .bk-pricing-header::before {
+    background-image: url('../images/icon-regular.svg');
+  }
+
+  &:nth-child(3) .bk-pricing-header::before {
+    background-image: url('../images/icon-premium.svg');
+  }
 }
 
 @media only screen and (min-width: $phablet-handheld) {
@@ -98,6 +110,20 @@
   color: #fff;
   background: #eb3b2c;
   margin: -1px -1px 0;
+
+  &::before {
+    content: '';
+    width: 64px;
+    height: 64px;
+    display: block;
+    position: absolute;
+    z-index: 2;
+    top: -32px;
+    left: 5px;
+    background-size: 76px 76px;
+    background-repeat: no-repeat;
+    background-position: -8px -8px;
+  }
 }
 
 .bk-pricing-header h2 {
@@ -115,26 +141,6 @@
   font-size: 37px;
   font-weight: 300;
 }
-
-// Fade blue colour
-//@for $i from 3 through 5 {
-//  $c: lighten($primary-color, ($i - 2) * 8);
-//
-//  .bk-pricing-list > li:nth-last-child(#{$i}) {
-//    .bk-pricing-header h2 {
-//      color: $c;
-//    }
-//
-//    .bk-value,
-//    .bk-currency {
-//      color: $c;
-//    }
-//  }
-//
-//  .bk-plans li:nth-last-child(#{$i}) {
-//    color: $c;
-//  }
-//}
 
 @media only screen and (min-width: $phablet-handheld) {
   .bk-pricing-header {

@@ -30,4 +30,16 @@
     background-image: linear-gradient(160deg, #ef4123 0%, #da1c5c 100%);
     color: #fff;
   }
+
+  &.solid {
+    border-color: darken($primary-color, 5);
+    background-color: darken($primary-color, 5);
+    background-image: linear-gradient(160deg, #ef4123 0%, #da1c5c 100%);
+    color: #fff;
+
+    &:hover,
+    &:focus {
+      background: $primary-color;
+    }
+  }
 }

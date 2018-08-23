@@ -94,6 +94,84 @@
                     "min": "",
                     "max": ""
                 },
+                "layout_5b7e136eaafda": {
+                    "key": "layout_5b7e136eaafda",
+                    "name": "content_diamond_image_block",
+                    "label": "Diamond Image \/ content",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_5b7e136eaafdb",
+                            "label": "Layout",
+                            "name": "content_diamond_image_block_layout",
+                            "type": "select",
+                            "instructions": "Choose the layout of this block, either Image first or Image last",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "img_first": "Image \/ Content",
+                                "img_last": "Content \/ Image"
+                            },
+                            "default_value": [],
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0,
+                            "return_format": "value",
+                            "ajax": 0,
+                            "placeholder": ""
+                        },
+                        {
+                            "key": "field_5b7e136eaafdc",
+                            "label": "Image",
+                            "name": "content_diamond_image_block_image",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array",
+                            "preview_size": "thumbnail",
+                            "library": "all",
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": ""
+                        },
+                        {
+                            "key": "field_5b7e136eaafdd",
+                            "label": "Content",
+                            "name": "content_diamond_image_block_content",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "tabs": "all",
+                            "toolbar": "full",
+                            "media_upload": 1,
+                            "delay": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
                 "layout_5b6bd5df666ee": {
                     "key": "layout_5b6bd5df666ee",
                     "name": "content_block",
@@ -110,6 +188,73 @@
                             "conditional_logic": 0,
                             "wrapper": {
                                 "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "tabs": "all",
+                            "toolbar": "full",
+                            "media_upload": 1,
+                            "delay": 0
+                        }
+                    ],
+                    "min": "",
+                    "max": ""
+                },
+                "layout_5b7cdf1872306": {
+                    "key": "layout_5b7cdf1872306",
+                    "name": "three_column_content_block",
+                    "label": "3 column content",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_5b7cdf1872307",
+                            "label": "First",
+                            "name": "first_content_block",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "tabs": "all",
+                            "toolbar": "full",
+                            "media_upload": 1,
+                            "delay": 0
+                        },
+                        {
+                            "key": "field_5b7cdf4b72308",
+                            "label": "Second",
+                            "name": "second_content_block",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "tabs": "all",
+                            "toolbar": "full",
+                            "media_upload": 1,
+                            "delay": 0
+                        },
+                        {
+                            "key": "field_5b7cdf5872309",
+                            "label": "Third",
+                            "name": "third_content_block",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "33",
                                 "class": "",
                                 "id": ""
                             },
@@ -197,5 +342,5 @@
     ],
     "active": 1,
     "description": "",
-    "modified": 1534463820
+    "modified": 1534989257
 }
