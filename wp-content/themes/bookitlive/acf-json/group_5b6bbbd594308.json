@@ -108,6 +108,11 @@
                 "param": "page",
                 "operator": "!=",
                 "value": "139"
+            },
+            {
+                "param": "page",
+                "operator": "!=",
+                "value": "189"
             }
         ]
     ],
@@ -119,5 +124,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1534982138
+    "modified": 1535594929
 }

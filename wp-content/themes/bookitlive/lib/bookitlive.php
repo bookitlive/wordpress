@@ -86,3 +86,34 @@ add_filter('sage/wrap_base', 'wrap_base_templates');
  * Defer Gravity form scripts to footer for non AJAX forms
  */
 add_filter( 'gform_init_scripts_footer', '__return_true' );
+
+if( function_exists('acf_add_options_page') ) {
+
+  acf_add_options_page(array(
+    'page_title' 	=> 'Theme Options',
+    'parent_slug' => 'themes.php',
+  ));
+
+}
+
+/**
+ * Render SVG icons inline
+ *
+ * @param $icon
+ *
+ * @return bool|string
+ */
+function inline_svg( $icon ) {
+  // Get file extension
+  $iconext = pathinfo($icon, PATHINFO_EXTENSION);
+
+  // If icon exists and is an svg
+  if( $icon && $iconext === 'svg' ) {
+    // Append site url and inline svg
+    $icon = file_get_contents( get_site_url() . $icon);
+  } elseif( $icon && $iconext === 'png' || $iconext === 'jpg') {
+    $icon = '<img src="'. $icon .'" />';
+  }
+
+  return $icon;
+}

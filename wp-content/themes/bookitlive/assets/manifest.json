@@ -2,6 +2,8 @@
   "dependencies": {
     "main.js": {
       "files": [
+        "scripts/modules/tabs.js",
+        "scripts/modules/collapsible.js",
         "scripts/main.js"
       ],
       "main": true

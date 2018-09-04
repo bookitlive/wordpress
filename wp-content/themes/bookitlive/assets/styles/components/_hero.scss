@@ -21,7 +21,6 @@
     justify-content: center;
     align-items: center;
     text-align: center;
-    min-height: 460px;
 
     .hero--left-aligned & {
       text-align: left;
@@ -33,17 +32,24 @@
     .hero--has-full-image & {
       background: none;
     }
+
+    @media (min-width: $phablet-handheld) {
+      min-height: 460px;
+    }
   }
 
   &__content {
-    width: span(8 of 12);
-    margin: 0 auto;
     font-size: 18px;
     line-height: 1.77;
 
-    .hero--left-aligned & {
-      width: span(5 of 12);
-      margin-left: span(1 wide);
+    @media (min-width: $phablet-handheld) {
+      width: span(8 of 12);
+      margin: 0 auto;
+
+      .hero--left-aligned & {
+        width: span(5 of 12);
+        margin-left: span(1 wide);
+      }
     }
   }
 
@@ -55,13 +61,24 @@
   }
 
   &__main-heading {
-    font-size: 48px;
+    font-size: 20px;
     font-weight: 300;
-    line-height: 64px;
+    line-height: 32px;
 
-    .hero--left-aligned & {
-      font-size: 32px;
-      line-height: 48px;
+    @media (max-width: $phablet-handheld) {
+      br {
+        display: none;
+      }
+    }
+
+    @media (min-width: $phablet-handheld) {
+      font-size: 48px;
+      line-height: 64px;
+
+      .hero--left-aligned & {
+        font-size: 32px;
+        line-height: 48px;
+      }
     }
   }
 
@@ -71,6 +88,10 @@
 
   & + .intro-block {
     margin-top: -70px;
+
+    .page-template-industries & {
+      margin-top: 0;
+    }
   }
 
   & + .intro-block--has-icon {

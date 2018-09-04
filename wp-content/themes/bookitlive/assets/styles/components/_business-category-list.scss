@@ -5,6 +5,10 @@
     padding-top: 75px;
     padding-bottom: 65px;
     text-align: center;
+
+    h3 {
+      @extend .lead--lg;
+    }
   }
 
   &__content {
@@ -19,15 +23,58 @@
 
     li {
       display: inline-block;
+      vertical-align: middle;
+      margin: 0 10px;
+
+      a:not([aria-selected="true"]) {
+        svg {
+          .gov-cls-3,
+          .uni-cls-4,
+          .cls-4,
+          .cls-6,
+          .tour-cls-3,
+          .tour-cls-4,
+          .tour-cls-5,
+          .tour-cls-6,
+          .tour-cls-7,
+          path[fill="url(#d)"],
+          path[fill="url(#g)"],
+          #Group-10 path {
+            fill: #c8c8c8;
+          }
+        }
+      }
+    }
+
+    @media (min-width: $phablet-handheld) {
+      margin-top: -40px;
     }
   }
 
   .category-lists {
     overflow: hidden;
-
+    display: flex;
   }
 
   .category-list {
+    flex: 0 1 span(3 of 12);
+    border-top: 1px solid #ebebeb;
+    font-size: 14px;
+    padding-top: 12px;
 
+    &:not(:first-child) {
+      margin-left: gutter();
+    }
+
+    a {
+      color: #9b9b9b;
+      display: block;
+      padding: 8px 0;
+    }
+  }
+
+  &__section-heading {
+    @include subhead;
+    text-align: center;
   }
 }

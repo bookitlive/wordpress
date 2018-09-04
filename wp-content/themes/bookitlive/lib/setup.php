@@ -93,6 +93,8 @@ function display_sidebar() {
     // @link https://codex.wordpress.org/Conditional_Tags
     is_home(),
     is_single(),
+    is_category(),
+    is_archive(),
   ]);
 
   return apply_filters('sage/display_sidebar', $display);
@@ -124,6 +126,8 @@ function container_page() {
   static $container_page;
   isset($container_page) || $container_page = in_array(true, [
     is_single(),
+    is_category(),
+    is_archive(),
   ]);
 
   return apply_filters('sage/container_page', $container_page);

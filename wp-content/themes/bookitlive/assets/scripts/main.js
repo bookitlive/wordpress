@@ -75,12 +75,16 @@
             var id = 'sub-menu-' + $this.index();
             var subMenuBtn = '<button class="sub-menu-toggle" aria-expanded="false" aria-controls="' + id + '"><span class="sr-only">toggle sub menu</span></button>';
 
-            if (!$('.sub-menu-toggle').length) {
+
+            if (!$this.children('button').length) {
               $this.prepend(subMenuBtn);
             }
             subMenu.attr({'id': id, 'aria-hidden': true});
 
-            $('.sub-menu-toggle').on('click', function () {
+            var button = $this.children('button');
+
+            button.on('click', function () {
+              console.log('yo');
               var state = $(this).attr('aria-expanded') === 'false' ? true : false;
               $(this).attr('aria-expanded', state);
               subMenu.attr('aria-hidden', !state);
@@ -119,7 +123,10 @@
          *  Category slider
          * ======================================================================== */
 
-        var heroTitle = $('.hero').data('title');
+        var heroTitles = [];
+        $('.hero').each(function() {
+          heroTitles.push($(this).data('title'));
+        });
 
         var hero = new Swiper('.hero-slider', {
           effect: 'fade',
@@ -127,7 +134,7 @@
             el: '.hero-pagination',
             clickable: true,
             renderBullet: function (index, className) {
-              return '<li class="' + className + '"><span>0' + (index + 1) + '</span>' + heroTitle + '</li>';
+              return '<li class="' + className + '"><span>0' + (index + 1) + '</span>' + heroTitles[index] + '</li>';
             },
           },
         });
@@ -165,17 +172,12 @@
     },
     'industries': {
       init: function () {
-        var businessSlider = new Swiper('.category-lists', {
-          slidesPerView: 4,
-          spaceBetween: 24,
-          pagination: {
-            el: '.swiper-pagination',
-            clickable: true,
-            renderBullet: function (index, className) {
-              return '<span class="' + className + '">' + (index + 1) + '</span>';
-            },
-          },
-        });
+        Tabs.init();
+      }
+    },
+    'frequently_asked_questions': {
+      init: function () {
+        Collapsible.init();
       }
     }
   };

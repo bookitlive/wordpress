@@ -10,24 +10,14 @@
     $heading = get_sub_field('intro_heading');
     $content = get_sub_field('intro_text');
     $icon = get_sub_field('intro_icon');
-
-    $svg = '';
-    // Get file extension
-    $iconext = pathinfo($icon, PATHINFO_EXTENSION);
-
-    // If icon exists and is an svg
-    if( $icon && $iconext === 'svg' ) {
-      // Append site url and inline svg
-      $svg = file_get_contents( get_site_url() . $icon);
-    }
 		?>
 
     <?php if ($heading || $content): ?>
-    <div class="intro-block<?php if($svg) echo ' intro-block--has-icon'; ?>">
+    <div class="intro-block<?php if($icon) echo ' intro-block--has-icon'; ?>">
       <div class="container">
-        <?php if($svg): ?>
+        <?php if($icon): ?>
         <div class="intro-block__icon">
-          <?php echo $svg; ?>
+          <?php echo inline_svg($icon); ?>
         </div>
         <?php endif; ?>
         <div class="intro-block__bd">

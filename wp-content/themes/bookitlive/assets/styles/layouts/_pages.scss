@@ -1,22 +1,101 @@
 // Blog
 // -------------------------------------------------------------
 .blog,
-.single {
+.single,
+.archive {
   .content {
-    margin-top: 90px;
-    margin-bottom: 90px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+
+    @media (min-width: $phablet-handheld) {
+      margin-top: 90px;
+      margin-bottom: 90px;
+    }
   }
 }
 
 // Standard page
 // -------------------------------------------------------------
 .page-template-standard-page {
-  .content-block {
-    width: span(6 of 12);
-    margin-left: span(3 of 12 wide);
+  .main-content .content-block {
     font-size: 12px;
     font-weight: 400;
     line-height: 24px;
+
+    @media (min-width: $phablet-handheld) {
+      width: span(6 of 12);
+      margin-left: span(3 of 12 wide);
+    }
+  }
+
+  .faqs {
+    margin-top: 20px;
+    margin-bottom: 20px;
+
+    @media (min-width: $phablet-handheld) {
+      margin-top: 70px;
+      margin-bottom: 70px;
+    }
+  }
+
+  .faqs__container {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 24px;
+  }
+
+  .faq {
+    padding: 20px 0;
+    border-bottom: 1px solid $gray-light;
+
+    &__heading {
+      @include subhead;
+      margin-bottom: 0;
+    }
+
+    &__answer {
+      padding: 15px 0 0;
+
+      > *:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    @media (min-width: $phablet-handheld) {
+      width: span(8 of 12);
+      margin-left: span(2 wide);
+    }
+  }
+
+  .faq-support {
+    background: #f1fdfd;
+    padding-top: 90px;
+    padding-bottom: 10px;
+
+    &__full {
+      text-align: center;
+      color: #656565;
+      font-weight: 300;
+
+      h2 {
+        color: $green;
+      }
+
+      @media (min-width: $phablet-handheld) {
+        width: span(6 of 12);
+        margin-left: span(3 wide);
+      }
+    }
+
+    .content-block {
+      margin-top: 50px;
+    }
+
+    .content-block__column {
+      border-top: 1px solid $primary-color;
+      padding-top: 24px;
+      font-weight: 400;
+    }
   }
 }
 
@@ -31,8 +110,10 @@
   }
 
   &__bd {
-    width: span(10 of 12);
-    margin-left: span(1 wide);
+    @media (min-width: $phablet-handheld) {
+      width: span(10 of 12);
+      margin-left: span(1 wide);
+    }
   }
 }
 
@@ -69,19 +150,29 @@
 
   &__bd {
     text-align: center;
-    width: span(10 of 12);
-    margin-left: span(1 wide);
     position: relative;
     z-index: 2;
   }
 
   .block-content-image-callout {
-    padding-left: gutter(10) / 2;
     margin-top: 32px;
+  }
+
+  @media (min-width: $phablet-handheld) {
+    &__bd {
+      width: span(10 of 12);
+      margin-left: span(1 wide);
+    }
+
+    .block-content-image-callout {
+      padding-left: gutter(10) / 2;
+    }
   }
 }
 
 .featured-specialised-features {
+  position: relative;
+  z-index: 2;
 
   h2 {
     @include subhead;
@@ -89,19 +180,24 @@
 
   &__bd {
     text-align: center;
-    width: span(10 of 12);
-    margin-left: span(1 wide);
-  }
 
-  &__articles {
+    @media (min-width: $phablet-handheld) {
+      width: span(8 of 12);
+      margin-left: span(2 wide);
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+}
+
+.article-summary-icon {
+  &__bd {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    margin: 48px 0 48px span(1 wide);
-    width: span(10 of 12);
+    margin: 48px auto;
 
     article {
-      flex: 0 1 span(3 of 10);
       text-align: center;
       font-size: 14px;
       line-height: 24px;
@@ -109,6 +205,7 @@
       display: flex;
       flex-direction: column;
       color: $text-dark;
+      flex: 1 1 100%;
 
       & > *:last-child {
         margin-bottom: 0;
@@ -127,6 +224,15 @@
         }
       }
     }
+
+    @media (min-width: $phablet-handheld) {
+      margin: 48px 0 48px span(1 wide);
+      width: span(10 of 12);
+
+      article {
+        flex: 0 1 span(3 of 10);
+      }
+    }
   }
 
   &__icon {
@@ -139,6 +245,7 @@
   }
 }
 
+
 // Pricing
 // -------------------------------------------------------------
 .pricing-plan-features {
@@ -150,11 +257,13 @@
   }
 
   &__bd {
-    width: span(10 of 12);
-    margin-left: span(1 wide);
-
     > *:last-child {
       margin-bottom: 0;
+    }
+
+    @media (min-width: $phablet-handheld) {
+      width: span(10 of 12);
+      margin-left: span(1 wide);
     }
   }
 }
@@ -172,11 +281,7 @@
 
   .intro-block__bd {
     box-shadow: none;
-    width: span(6 of 12);
     padding: 0;
-    margin-left: span(3 wide of 12);
-    font-size: 16px;
-    line-height: 32px;
 
     h2,
     h3 {
@@ -185,6 +290,99 @@
       font-size: 24px;
       line-height: 40px;
       font-weight: 300;
+    }
+
+    @media (min-width: $phablet-handheld) {
+      width: span(6 of 12);
+      margin-left: span(3 wide of 12);
+      font-size: 16px;
+      line-height: 32px;
+    }
+  }
+}
+
+// Industry sub
+// -------------------------------------------------------------
+
+.industry-features {
+  position: relative;
+  z-index: 1;
+  margin: 70px 0 170px;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    margin-left: -720px;
+    width: 1440px;
+    height: 430px;
+    background: url('../images/flourish-rectangle.svg') no-repeat 0 0;
+  }
+
+  &::before {
+    background-position: right 0;
+    bottom: -50px;
+    margin-left: -757px;
+  }
+
+  &::after {
+    bottom: -60px;
+    margin-left: -680px;
+  }
+
+  &__bd {
+    position: relative;
+    z-index: 2;
+  }
+
+  @media (min-width: $phablet-handheld) {
+    &__bd {
+      width: span(8 of 12);
+      margin-left: span(2 wide);
+    }
+  }
+}
+
+.page-template-industries {
+  .layout-content-full {
+    font-size: 14px;
+    line-height: 24px;
+    font-weight: 400;
+  }
+}
+
+// Our Mission
+// -------------------------------------------------------------
+.page-template-our-mission {
+  .icon-feature-list {
+    font-weight: 300;
+
+    h3 {
+      @include subhead;
+    }
+
+    &__icon {
+      top: 0;
+    }
+  }
+
+  @media (min-width: $phablet-handheld) {
+    .icon-feature-list--vertical {
+      li {
+        padding-left: 0;
+      }
+
+      .icon-feature-list__icon {
+        margin-left: span(2 wide);
+      }
+
+      h3,
+      p {
+        margin-left: span(3 wide);
+        margin-right: span(2 wide);
+      }
     }
   }
 }

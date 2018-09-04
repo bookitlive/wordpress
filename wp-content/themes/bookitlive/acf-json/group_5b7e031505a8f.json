@@ -18,6 +18,31 @@
             "layout": "block",
             "sub_fields": [
                 {
+                    "key": "field_5b886451aeb6a",
+                    "label": "Layout",
+                    "name": "icon_list_list_layout",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "vertical": "Vertical",
+                        "stacked": "Grid"
+                    },
+                    "default_value": [],
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "return_format": "value",
+                    "ajax": 0,
+                    "placeholder": ""
+                },
+                {
                     "key": "field_5b7e047825e19",
                     "label": "List item",
                     "name": "icon_list_list_item",
@@ -125,5 +150,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1534985411
+    "modified": 1535665695
 }

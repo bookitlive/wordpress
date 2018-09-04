@@ -1,0 +1,48 @@
+.js-collapsible {
+  [aria-hidden="true"] {
+    display: none;
+  }
+
+  &.js-expanded {
+    .js-collapsible-heading {
+      button > span {
+        background-image: url('../images/minus.svg');
+      }
+    }
+  }
+}
+
+.js-collapsible-heading {
+  margin-bottom: 0;
+
+  button {
+    border: none;
+    color: inherit;
+    padding: 0;
+    display: block;
+    text-transform: inherit;
+    font: inherit;
+    margin: 0;
+    width: 100%;
+    text-align: left;
+
+    > span {
+      background: url('../images/plus.svg') no-repeat 3px 5px;
+      display: block;
+      padding: 3px 3px 3px 30px;
+
+      &:focus {
+        outline: none;
+      }
+    }
+
+    &:focus {
+      outline: none;
+
+      > span {
+        background-color: tint($primary-color, 95%);
+      }
+    }
+
+  }
+}

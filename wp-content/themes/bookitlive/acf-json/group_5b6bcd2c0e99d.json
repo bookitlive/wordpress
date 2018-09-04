@@ -329,10 +329,25 @@
                 "param": "page_template",
                 "operator": "!=",
                 "value": "standard-page.php"
+            },
+            {
+                "param": "page_template",
+                "operator": "!=",
+                "value": "features-landing.php"
+            },
+            {
+                "param": "page_template",
+                "operator": "!=",
+                "value": "industries-landing.php"
+            },
+            {
+                "param": "page_template",
+                "operator": "!=",
+                "value": "pricing-landing.php"
             }
         ]
     ],
-    "menu_order": 0,
+    "menu_order": 2,
     "position": "normal",
     "style": "seamless",
     "label_placement": "top",
@@ -342,5 +357,5 @@
     ],
     "active": 1,
     "description": "",
-    "modified": 1534989257
+    "modified": 1536021939
 }

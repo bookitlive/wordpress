@@ -67,10 +67,6 @@ body.menu-open {
     > li {
       display: inline-block;
 
-      + li {
-        margin-left: 32px;
-      }
-
       &.active {
         > a {
           font-weight: 500;
@@ -95,6 +91,7 @@ body.menu-open {
     order: 3;
     padding-top: 100px;
     opacity: 0;
+    visibility: hidden;
     transition: max-height 0.5s ease-in, opacity 0.25s ease-out;
     text-align: left;
     margin: 0;
@@ -120,11 +117,11 @@ body.menu-open {
 
           &[aria-expanded="true"] {
             background-color: $primary-color;
-            
+
             &::after {
               content: none;
             }
-            
+
             &::before {
               background-color: #fff;
             }
@@ -154,10 +151,17 @@ body.menu-open {
     &[aria-hidden="false"] {
       transition: max-height 0.25s ease-in, opacity 0.5s linear;
       opacity: 1;
+      visibility: visible;
 
       .nav {
         margin-bottom: 20px;
       }
+    }
+  }
+
+  @media (min-width: $phablet-handheld) {
+    .nav > li + li {
+      margin-left: 32px;
     }
   }
 }

@@ -105,6 +105,10 @@ p {
   @include subhead;
 }
 
+@function tint($color, $percentage) {
+  @return mix(white, $color, $percentage);
+}
+
 .btn-to-top {
   position: absolute;
   right: 70px;
@@ -123,13 +127,27 @@ p {
 
 .lead {
   color: $green;
-  font-size: 20px;
-  line-height: 32px;
+  font-size: 16px;
+  line-height: 24px;
   font-weight: 300;
+
+  @media (min-width: $phablet-handheld) {
+    font-size: 20px;
+    line-height: 32px;
+  }
 }
 
 .lead--lg {
   @extend .lead;
-  font-size: 24px;
-  line-height: 40px;
+  font-size: 18px;
+  line-height: 32px;
+
+  @media (min-width: $phablet-handheld) {
+    font-size: 24px;
+    line-height: 40px;
+  }
+}
+
+[role="tabpanel"][aria-hidden="true"] {
+  display: none;
 }

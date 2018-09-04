@@ -5,11 +5,26 @@ $susy: (
   'container-spread': 'narrow',
 );
 
+@mixin container-bleed {
+  margin-left: -$container-mobile-pd;
+  margin-right: -$container-mobile-pd;
+
+  @media (min-width: $phablet-handheld) {
+    margin-left: -$container-pd;
+    margin-right: -$container-pd;
+  }
+}
+
 .container {
   max-width: 1440px;
   margin: 0 auto;
-  padding-left: 48px;
-  padding-right: 48px;
+  padding-left: $container-mobile-pd;
+  padding-right: $container-mobile-pd;
+
+  @media (min-width: $phablet-handheld) {
+    padding-left: $container-pd;
+    padding-right: $container-pd;
+  }
 }
 
 .main .container {
@@ -18,46 +33,52 @@ $susy: (
 
 .layout-third-twothird,
 .layout-twothird-third {
-  .layout-row {
-    width: span(10 of 12);
-    margin-left: span(1 wide);
-    display: flex;
-    align-items: center;
+  @media (min-width: $phablet-handheld) {
+    .layout-row {
+      width: span(10 of 12);
+      margin-left: span(1 wide);
+      display: flex;
+      align-items: center;
+    }
   }
 }
 
 .layout-third-twothird {
-  .layout-column {
-    float: left;
-    width: span(4 of 10);
-    margin-right: gutter();
-    flex: 0 1 span(4 of 10);
+  @media (min-width: $phablet-handheld) {
+    .layout-column {
+      float: left;
+      width: span(4 of 10);
+      margin-right: gutter();
+      flex: 0 1 span(4 of 10);
 
-    + .layout-column {
-      float: right;
-      width: span(5 of 10);
-      margin-right: 0;
-      flex: 0 1 span(5 of 10);
-      margin-left: auto;
+      + .layout-column {
+        float: right;
+        width: span(5 of 10);
+        margin-right: 0;
+        flex: 0 1 span(5 of 10);
+        margin-left: auto;
+      }
     }
   }
 }
 
 .layout-twothird-third {
-  .layout-column {
-    float: right;
-    width: span(4 of 10);
-    margin-right: 0;
-    flex: 0 1 span(4 of 10);
-    margin-left: auto;
-    order: 2;
+  @media (min-width: $phablet-handheld) {
+    .layout-column {
+      float: right;
+      width: span(4 of 10);
+      margin-right: 0;
+      flex: 0 1 span(4 of 10);
+      margin-left: auto;
+      order: 2;
 
-    + .layout-column {
-      float: left;
-      width: span(6 of 10);
-      margin-right: gutter();
-      flex: 0 1 span(6 of 10);
-      order: 1;
+      + .layout-column {
+        float: left;
+        width: span(6 of 10);
+        margin-right: gutter();
+        flex: 0 1 span(6 of 10);
+        order: 1;
+      }
     }
   }
 }
@@ -65,80 +86,92 @@ $susy: (
 .layout-diamond-first,
 .layout-diamond-last {
   .layout-row {
-    display: flex;
-    align-items: center;
+    @media (min-width: $phablet-handheld) {
+      display: flex;
+      align-items: center;
+    }
   }
 }
 
 .layout-diamond {
-  .layout-column {
-    width: span(5wide of 12);
-    flex: 0 1 span(5 wide of 12);
-    margin-right: gutter() * 2;
-    margin-left: -60px;
+  @media (min-width: $phablet-handheld) {
+    .layout-column {
+      width: span(5 wide of 12);
+      flex: 0 1 span(5 wide of 12);
+      margin-right: gutter() * 2;
+      margin-left: -60px;
 
-    & + .layout-column {
-      width: span(6 of 12);
-      flex: 0 1 span(6 of 12);
-      margin-right: 0;
-      margin-left: 0;
+      & + .layout-column {
+        width: span(6 of 12);
+        flex: 0 1 span(6 of 12);
+        margin-right: 0;
+        margin-left: 0;
+      }
     }
   }
 }
 
 .layout-diamond-last {
-  .layout-column {
-    order: 2;
-    margin-left: 0;
-    margin-right: 0;
+  @media (min-width: $phablet-handheld) {
+    .layout-column {
+      order: 2;
+      margin-left: 0;
+      margin-right: 0;
 
-    + .layout-column {
-      order: 1;
-      margin-right: gutter();
-      margin-left: span(1 wide);
-      width: span(5 of 12);
-      flex: 0 1 span(5 of 12);
+      + .layout-column {
+        order: 1;
+        margin-right: gutter();
+        margin-left: span(1 wide);
+        width: span(5 of 12);
+        flex: 0 1 span(5 of 12);
+      }
     }
   }
 }
 
 .layout-content-full {
   .layout-row {
-    width: span(8 of 12);
-    margin-left: span(2 wide);
+    @media (min-width: $phablet-handheld) {
+      width: span(8 of 12);
+      margin-left: span(2 wide);
+    }
   }
 }
 
 .layout-content-thirds {
-  .layout-row {
-    overflow: hidden;
-  }
+  @media (min-width: $phablet-handheld) {
+    .layout-row {
+      overflow: hidden;
+    }
 
-  .layout-column {
-    width: span(4);
-    float: left;
+    .layout-column {
+      width: span(4);
+      float: left;
 
-    &:not(:first-child) {
-      margin-left: gutter();
+      &:not(:first-child) {
+        margin-left: gutter();
+      }
     }
   }
 }
 
 .sidebar-primary {
-  .content.container {
-    max-width: 1440px;
-    overflow: hidden;
-  }
+  @media (min-width: $phablet-handheld) {
+    .content.container {
+      max-width: 1440px;
+      overflow: hidden;
+    }
 
-  .main {
-    margin-left: span(1 wide);
-    width: span(7 of 12);
-    margin-right: gutter();
-    float: left;
-  }
+    .main {
+      margin-left: span(1 wide);
+      width: span(7 of 12);
+      margin-right: gutter();
+      float: left;
+    }
 
-  .sidebar {
-    float: left;
-    width: span(3 of 12);
+    .sidebar {
+      float: left;
+      width: span(3 of 12);
+    }
   }
 }

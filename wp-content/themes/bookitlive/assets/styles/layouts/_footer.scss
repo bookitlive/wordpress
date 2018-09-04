@@ -25,12 +25,23 @@
       padding: 4px 0;
     }
   }
+
+  @media (max-width: $handheld) {
+    .container {
+      background: url('../images/logomark.svg') no-repeat top 20px right 50%;
+    }
+  }
 }
 
 .copyright {
-  width: span(10 of 12);
-  margin-left: span(1 of 12) + gutter();
-  margin-bottom: 45px;
+  margin-bottom: 25px;
+  margin-top: 25px;
+
+  @media (min-width: $phablet-handheld) {
+    width: span(10 of 12);
+    margin-left: span(1 of 12) + gutter();
+    margin-bottom: 45px;
+  }
 }
 
 .footer-menus {
@@ -39,6 +50,12 @@
   h4 {
     font-size: 14px;
     margin-top: 16px;
+  }
+
+  @media (max-width: $phablet-handheld) {
+    .sub-menu {
+      display: none;
+    }
   }
 }
 
@@ -68,34 +85,36 @@
 }
 
 .footer-menu {
-  &__top-level {
-    float: left;
-    width: span(2 of 12);
-    margin-left: span(1) + gutter();
-    margin-right: gutter();
-    @include gradient-border;
+  @media (min-width: $phablet-handheld) {
+    &__top-level {
+      float: left;
+      width: span(2 of 12);
+      margin-left: span(1) + gutter();
+      margin-right: gutter();
+      @include gradient-border;
 
-    .nav:first-of-type {
-      font-size: 14px;
-      margin-top: 10px;
+      .nav:first-of-type {
+        font-size: 14px;
+        margin-top: 10px;
 
-      a {
-        padding: 6px 0;
+        a {
+          padding: 6px 0;
+        }
       }
     }
-  }
 
-  &__features {
-    float: left;
-    width: span(4 of 12);
-    margin-right: gutter();
-    @include gradient-border;
-  }
+    &__features {
+      float: left;
+      width: span(4 of 12);
+      margin-right: gutter();
+      @include gradient-border;
+    }
 
-  &__industries {
-    float: left;
-    width: span(2 of 12);
-    @include gradient-border;
+    &__industries {
+      float: left;
+      width: span(2 of 12);
+      @include gradient-border;
+    }
   }
 }
 

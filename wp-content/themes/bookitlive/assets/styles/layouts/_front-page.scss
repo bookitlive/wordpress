@@ -195,16 +195,26 @@
 
   &__bd {
     background: url('../images/tailor.jpg') no-repeat center;
+    background-repeat: no-repeat;
+    background-position: center;
     background-size: cover;
-    min-height: 600px;
+    min-height: 250px;
+
+    @media (min-width: $phablet-handheld) {
+      min-height: 600px;
+    }
   }
 
   .case-study-content {
     background: #fff;
-    width: span(5 of 12);
-    padding: 80px 45px 45px;
-    margin-left: 65px;
+    padding: 24px;
     position: relative;
+
+    @media (min-width: $phablet-handheld) {
+      padding: 80px 45px 45px;
+      width: span(5 of 12);
+      margin-left: 65px;
+    }
   }
 
   .case-study-slider {

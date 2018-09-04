@@ -19,6 +19,10 @@ use Roots\Sage\Wrapper;
       get_template_part('templates/header');
     ?>
     <div class="wrap" role="document">
+      <?php if(is_category() || is_archive()) {
+       get_template_part('templates/page', 'header');
+      }
+      ?>
       <?php echo get_template_part('templates/blocks/hero-block'); ?>
       <div class="content container">
         <main class="main">
