@@ -37,7 +37,17 @@
   .container {
     @media (min-width: $phablet-handheld) {
       display: flex;
-      background: #f1fdfd url('../images/cta-computer.png') no-repeat right 10px;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        width: 754px;
+        height: 564px;
+        display: block;
+        background: url('../images/cta-computer.png') no-repeat right 10px;
+        right: -50px;
+      }
     }
   }
 

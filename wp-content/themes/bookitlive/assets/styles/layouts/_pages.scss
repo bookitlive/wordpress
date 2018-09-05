@@ -369,6 +369,31 @@
   }
 
   @media (min-width: $phablet-handheld) {
+    .mission-content {
+      margin: 70px 0 200px;
+
+      .container {
+        position: relative;
+
+        &::after,
+        &::before {
+          content: '';
+          position: absolute;
+          width: 430px;
+          height: 430px;
+          bottom: -470px;
+          right: 215px;
+          background: url(../images/flourish-rectangle.svg) no-repeat 0 0;
+        }
+
+        &::before {
+          bottom: auto;
+          top: -350px;
+          right: -170px;
+        }
+      }
+    }
+
     .icon-feature-list--vertical {
       li {
         padding-left: 0;

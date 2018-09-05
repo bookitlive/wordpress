@@ -7,7 +7,7 @@
       color: #767676;
       font-size: 18px;
       font-weight: 300;
-      border-bottom: 1px solid #d8d8d8;
+      border-bottom: 1px solid $gray-light;
       padding-bottom: 9px;
     }
 
@@ -15,6 +15,33 @@
       font-size: 12px;
       color: #18979B;
       font-weight: 800;
+    }
+  }
+
+  .bookitlive_widget_recent_entries {
+    time {
+      display: block;
+      @include subhead;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid $gray-light;
+    }
+
+    ul {
+      margin-top: 0;
+    }
+
+    li {
+      margin-bottom: 30px;
+    }
+
+    li > a {
+      color: #767676;
+      font-size: 18px;
+      line-height: 32px;
+      font-weight: 300;
+      display: block;
+      margin-bottom: 12px;
     }
   }
 }

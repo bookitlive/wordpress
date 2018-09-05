@@ -18,13 +18,49 @@
             "layout": "block",
             "sub_fields": [
                 {
+                    "key": "field_5b8e19c63cc15",
+                    "label": "Layout",
+                    "name": "intro_layout",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "with_icon": "Icon - with header icon",
+                        "simple": "Simple - header and text",
+                        "with_image": "Background Image - Simple with full bleed image"
+                    },
+                    "default_value": [
+                        "simple"
+                    ],
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "return_format": "value",
+                    "ajax": 0,
+                    "placeholder": ""
+                },
+                {
                     "key": "field_5b6bbc373b903",
                     "label": "Icon",
                     "name": "intro_icon",
                     "type": "image",
                     "instructions": "Optional icon that appears at top of box",
                     "required": 0,
-                    "conditional_logic": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_5b8e19c63cc15",
+                                "operator": "==",
+                                "value": "with_icon"
+                            }
+                        ]
+                    ],
                     "wrapper": {
                         "width": "",
                         "class": "",
@@ -78,6 +114,38 @@
                     "maxlength": "",
                     "rows": "",
                     "new_lines": "wpautop"
+                },
+                {
+                    "key": "field_5b8e1aa344f2c",
+                    "label": "Image",
+                    "name": "intro_image",
+                    "type": "image",
+                    "instructions": "Shows full bleed image under the section",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_5b8e19c63cc15",
+                                "operator": "==",
+                                "value": "with_image"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "preview_size": "thumbnail",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": ""
                 }
             ]
         }
@@ -124,5 +192,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1535594929
+    "modified": 1536039639
 }

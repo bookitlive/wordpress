@@ -6,4 +6,10 @@
   <div class="entry-summary">
     <?php the_excerpt(); ?>
   </div>
+
+  <?php if (has_post_thumbnail()): ?>
+  <div class="entry-feature">
+    <?php the_post_thumbnail('full-feature'); ?>
+  </div>
+  <?php endif; ?>
 </article>

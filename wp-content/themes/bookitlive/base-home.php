@@ -49,9 +49,9 @@ use Roots\Sage\Wrapper;
 
           if ($main_heading):
             ?>
-            <div class="hero<?php echo ' ' . join(' ', $variation_classes); ?>">
-              <div class="container" <?php if($bg_image) echo ' style="background-image: url(' . $bg_image['url'] . ')"'; ?>>
-                <div class="hero__bd">
+            <div class="hero<?php echo ' ' . join(' ', $variation_classes); ?>" <?php if($bg_image) echo ' style="background-image: url(' . $bg_image['sizes']['hero'] . ')"'; ?>>
+              <div class="hero__bd">
+                <div class="container">
                   <div class="hero__content">
                     <?php if($sub_heading): ?>
                       <div class="hero__subhead"><?php echo $sub_heading; ?></div>

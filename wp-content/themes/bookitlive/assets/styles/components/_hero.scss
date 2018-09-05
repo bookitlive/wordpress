@@ -88,6 +88,8 @@
 
   & + .intro-block {
     margin-top: -70px;
+    position: relative;
+    z-index: 20;
 
     .page-template-industries & {
       margin-top: 0;

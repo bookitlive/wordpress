@@ -10,10 +10,29 @@
     $heading = get_sub_field('intro_heading');
     $content = get_sub_field('intro_text');
     $icon = get_sub_field('intro_icon');
+    $intro_layout = get_sub_field('intro_layout');
+    $bg_image = get_sub_field('intro_image');
+
+    $intro_class = '';
+
+    switch ($intro_layout) {
+      case "with_icon":
+        $intro_class = 'intro-block--has-icon';
+        break;
+      case "simple":
+        $intro_class = 'intro-block--simple';
+        break;
+      case "with_image":
+        $intro_class = 'intro-block--has-image';
+        break;
+      default:
+        $intro_class = 'intro-block--simple';
+    }
+
 		?>
 
     <?php if ($heading || $content): ?>
-    <div class="intro-block<?php if($icon) echo ' intro-block--has-icon'; ?>">
+    <div class="intro-block<?php echo ' ' . $intro_class; ?>">
       <div class="container">
         <?php if($icon): ?>
         <div class="intro-block__icon">
@@ -28,6 +47,11 @@
           <?php echo $content; ?>
         </div>
       </div>
+      <?php if( $bg_image ): ?>
+        <div class="intro-block__image">
+          <div style="background-image: url(<?php echo $bg_image['url']; ?>);"></div>
+        </div>
+      <?php endif; ?>
     </div>
     <?php endif; ?>
 
