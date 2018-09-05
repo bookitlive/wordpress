@@ -140,6 +140,7 @@
       <?php
         $news_args = array(
           'post_type' => 'post',
+          'posts_per_page' => 3,
         );
 
         $news_query = new WP_Query( $news_args );
