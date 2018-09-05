@@ -109,7 +109,7 @@ function inline_svg( $icon ) {
 
   $site_url = get_site_url();
 
-  if (defined('WP_ENV') && 'staging' === WP_DEBUG) {
+  if (defined('WP_ENV') && 'staging' === WP_ENV) {
     $site_url = 'http://wordpress.alliancesoftware.com.au';
   }
 
