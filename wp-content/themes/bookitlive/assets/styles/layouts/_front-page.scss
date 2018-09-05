@@ -64,12 +64,21 @@
 
   ul {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
   }
 
   li {
-    flex: 1;
+    flex: 1 1 240px;
     text-align: center;
+  }
+
+  @supports (display: grid) {
+    ul {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: 2;
+    }
   }
 }
 
@@ -81,17 +90,17 @@
   &::before {
     content: '';
     position: absolute;
-    background: url('../images/devices.png') no-repeat 0 0;
+    background: url('../images/devices-v2.png') no-repeat 0 0;
     display: block;
     width: 1440px;
     left: 50%;
-    top: 0;
+    top: 100px;
     bottom: 0;
-    margin-left: -959px;
+    margin-left: -820px;
   }
 
   .container {
-    padding-top: 120px;
+    padding-top: 60px;
     padding-bottom: 120px;
     position: relative;
     overflow: hidden;
@@ -128,10 +137,11 @@
   &::before {
     content: '';
     display: block;
-    background: url('../images/barber-tools.jpg') no-repeat 0 0;
+    background: url('../images/car-alternative.jpg') no-repeat 0 0;
     position: absolute;
     z-index: 1;
-    width: span(7 of 12);
+    //width: span(7 of 12);
+    width: 100%;
     top: 0;
     bottom: 0;
     right: 0;
