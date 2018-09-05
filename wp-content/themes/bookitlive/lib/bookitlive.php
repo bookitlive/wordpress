@@ -107,10 +107,16 @@ function inline_svg( $icon ) {
   // Get file extension
   $iconext = pathinfo($icon, PATHINFO_EXTENSION);
 
+  $site_url = get_site_url();
+
+  if (defined('WP_ENV') && 'staging' === WP_DEBUG) {
+    $site_url = 'http://wordpress.alliancesoftware.com.au';
+  }
+
   // If icon exists and is an svg
   if( $icon && $iconext === 'svg' ) {
     // Append site url and inline svg
-    $icon = file_get_contents( get_site_url() . $icon);
+    $icon = file_get_contents( $site_url . $icon);
   } elseif( $icon && $iconext === 'png' || $iconext === 'jpg') {
     $icon = '<img src="'. $icon .'" />';
   }
