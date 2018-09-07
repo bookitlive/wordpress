@@ -170,12 +170,12 @@
         });
       }
     },
-    'industries': {
+    'industry': {
       init: function () {
         Tabs.init();
       }
     },
-    'frequently_asked_questions': {
+    'faq': {
       init: function () {
         Collapsible.init();
       }
