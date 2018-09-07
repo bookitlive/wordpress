@@ -228,6 +228,6 @@ add_action( 'widgets_init', 'bookitlive_register_custom_widgets' );
 // directly to the root domain where the main site is actually located
 function bookitlive_root_home_url($url)
 {
-        return $url === WP_HOME ? dirname($url) : $url;
+  return $url === WP_HOME ? dirname($url) : $url;
 }
 add_filter( 'home_url', 'bookitlive_root_home_url');
