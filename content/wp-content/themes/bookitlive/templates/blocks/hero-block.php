@@ -49,7 +49,7 @@
             <div class="container">
               <div class="hero__content">
                 <?php if($icon): ?>
-                  <div class="hero__icon"><?php echo inline_svg($icon['url']); ?></div>
+                  <div class="hero__icon"><?php echo inline_svg($icon); ?></div>
                 <?php endif; ?>
                 <?php if($sub_heading): ?>
                   <div class="hero__subhead"><?php echo $sub_heading; ?></div>
