@@ -105,18 +105,15 @@ if( function_exists('acf_add_options_page') ) {
  */
 function inline_svg( $icon ) {
   // Get file extension
-  $iconext = pathinfo($icon, PATHINFO_EXTENSION);
+  $iconext = pathinfo($icon['url'], PATHINFO_EXTENSION);
 
-  $site_url = get_site_url();
+  $id = $icon['id'];
+  $attachment = wp_get_attachment_image_src( $id, 'thumbnail' );
 
-  if (WP_ENV === 'staging') {
-    $site_url = 'http://wordpress.alliancesoftwaremedia.com';
-  }
-
-  // If icon exists and is an svg
+  //If icon exists and is an svg
   if( $icon && $iconext === 'svg' ) {
     // Append site url and inline svg
-    $icon = file_get_contents( $site_url . $icon);
+    $icon = file_get_contents( $attachment[0] );
   } elseif( $icon && $iconext === 'png' || $iconext === 'jpg') {
     $icon = '<img src="'. $icon .'" />';
   }
