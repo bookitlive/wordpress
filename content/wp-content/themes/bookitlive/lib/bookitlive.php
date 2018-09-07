@@ -112,15 +112,20 @@ function inline_svg( $icon ) {
 
   //If icon exists and is an svg
   if( $icon && $iconext === 'svg' ) {
-    // Append site url and inline svg
+    // Inline svg
     $icon = file_get_contents( $attachment[0] );
   } elseif( $icon && $iconext === 'png' || $iconext === 'jpg') {
-    $icon = '<img src="'. $icon .'" />';
+    // Otherwise output as a standard image
+    $icon = '<img src="'. $icon['url'] .'" />';
   }
 
   return $icon;
 }
 
+/**
+ * Deregister WP jquery
+ * Add our version
+ */
 function replace_core_jquery_version() {
   wp_deregister_script( 'jquery' );
   wp_register_script( 'jquery', "https://code.jquery.com/jquery-3.3.1.min.js", array(), '3.1.1' );
