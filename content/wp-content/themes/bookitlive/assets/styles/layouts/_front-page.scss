@@ -1,7 +1,7 @@
 .home {
   .hero__bd {
     min-height: 560px;
-    background-position: center -130px;
+    background-position: calc(50% + 60px) -160px;
   }
 }
 
@@ -15,6 +15,11 @@
     color: inherit;
     opacity: 1;
     border-radius: unset;
+
+    &:focus {
+      outline: none;
+      border-bottom-color: $primary-color;
+    }
   }
 
   ol {
@@ -36,24 +41,10 @@
       display: inline-block;
       margin-right: 16px;
     }
-    //&::before {
-    //  content: counter(hero-nav);
-    //  counter-increment: hero-nav;
-    //  display: inline-block;
-    //  margin-right: 16px;
-    //}
-    //
-    //&:nth-child(-n+9)::before {
-    //  content: '0'counter(hero-nav);
-    //}
 
     &.swiper-pagination-bullet-active {
       color: $primary-color;
       border-bottom-color: $primary-color;
-
-      //&::before {
-      //  color: $primary-color;
-      //}
     }
   }
 }

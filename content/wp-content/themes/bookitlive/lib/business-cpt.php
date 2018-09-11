@@ -84,3 +84,76 @@ function businesses_updated_messages( $messages ) {
   return $messages;
 }
 add_filter( 'post_updated_messages', 'businesses_updated_messages' );
+
+/**
+ * Registers the `business_type` taxonomy,
+ * for use with 'bussinesses'.
+ */
+function business_type_init() {
+  register_taxonomy( 'business_type', array( 'businesses' ), array(
+    'hierarchical'      => true,
+    'public'            => true,
+    'show_in_nav_menus' => true,
+    'show_ui'           => true,
+    'show_admin_column' => false,
+    'query_var'         => true,
+    'rewrite'           => true,
+    'capabilities'      => array(
+      'manage_terms'  => 'edit_posts',
+      'edit_terms'    => 'edit_posts',
+      'delete_terms'  => 'edit_posts',
+      'assign_terms'  => 'edit_posts',
+    ),
+    'labels'            => array(
+      'name'                       => __( 'Business Types', 'sage' ),
+      'singular_name'              => _x( 'Business Type', 'taxonomy general name', 'sage' ),
+      'search_items'               => __( 'Search Business Types', 'sage' ),
+      'popular_items'              => __( 'Popular Business Types', 'sage' ),
+      'all_items'                  => __( 'All Business Types', 'sage' ),
+      'parent_item'                => __( 'Parent Business Type', 'sage' ),
+      'parent_item_colon'          => __( 'Parent Business Type:', 'sage' ),
+      'edit_item'                  => __( 'Edit Business Type', 'sage' ),
+      'update_item'                => __( 'Update Business Type', 'sage' ),
+      'view_item'                  => __( 'View Business Type', 'sage' ),
+      'add_new_item'               => __( 'New Business Type', 'sage' ),
+      'new_item_name'              => __( 'New Business Type', 'sage' ),
+      'separate_items_with_commas' => __( 'Separate Business Types with commas', 'sage' ),
+      'add_or_remove_items'        => __( 'Add or remove Business Types', 'sage' ),
+      'choose_from_most_used'      => __( 'Choose from the most used Business Types', 'sage' ),
+      'not_found'                  => __( 'No Business Types found.', 'sage' ),
+      'no_terms'                   => __( 'No Business Types', 'sage' ),
+      'menu_name'                  => __( 'Business Types', 'sage' ),
+      'items_list_navigation'      => __( 'Business Types list navigation', 'sage' ),
+      'items_list'                 => __( 'Business Types list', 'sage' ),
+      'most_used'                  => _x( 'Most Used', 'business_type', 'sage' ),
+      'back_to_items'              => __( '&larr; Back to Business Types', 'sage' ),
+    ),
+    'show_in_rest'      => true,
+    'rest_base'         => 'business_type',
+    'rest_controller_class' => 'WP_REST_Terms_Controller',
+  ) );
+
+}
+add_action( 'init', 'business_type_init' );
+
+/**
+ * Sets the post updated messages for the `business_type` taxonomy.
+ *
+ * @param  array $messages Post updated messages.
+ * @return array Messages for the `business_type` taxonomy.
+ */
+function business_type_updated_messages( $messages ) {
+
+  $messages['business_type'] = array(
+    0 => '', // Unused. Messages start at index 1.
+    1 => __( 'Business Type added.', 'sage' ),
+    2 => __( 'Business Type deleted.', 'sage' ),
+    3 => __( 'Business Type updated.', 'sage' ),
+    4 => __( 'Business Type not added.', 'sage' ),
+    5 => __( 'Business Type not updated.', 'sage' ),
+    6 => __( 'Business Types deleted.', 'sage' ),
+  );
+
+  return $messages;
+}
+add_filter( 'term_updated_messages', 'business_type_updated_messages' );

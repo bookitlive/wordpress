@@ -23,6 +23,7 @@
       </div>
     </section>
   <?php endif; ?>
+  <?php get_the_term_list( $post->ID, 'business_type' ) ?>
 
   <?php if( have_rows('business_landing_reviews') ): ?>
   <section class="business-reviews">

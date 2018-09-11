@@ -45,10 +45,9 @@
 
       a {
         color: $gray-medium;
-      }
 
-      &:first-child {
-        a {
+        &:hover ,
+        &:focus {
           color: $text;
         }
       }

@@ -1,12 +1,13 @@
 <svg id="icon-government" width="64" height="64" xmlns="http://www.w3.org/2000/svg"
      xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64">
   <defs>
-    <style>.gov-cls-1{filter:url(#a);}.gov-cls-2{fill:#fff;}.gov-cls-3{fill:url(#linear-gradient);}</style>
-    <filter id="a" x="-18.8" y="-18.8" width="137.5" height="137.5" name="a">
-      <feOffset result="shadowOffsetOuter1" in="SourceAlpha"/>
-      <feGaussianBlur result="shadowBlurOuter1" stdDeviation="4" in="shadowOffsetOuter1"/>
+    <style>.gov-cls-1{filter:url(#gov-a);}.gov-cls-2{fill:#fff;}.gov-cls-3{fill:url(#gov-linear-gradient);}</style>
+    <filter id="gov-a" width="137.5%" height="137.5%" x="-18.8%" y="-18.8%" filterUnits="objectBoundingBox">
+      <feOffset in="SourceAlpha" result="shadowOffsetOuter1"/>
+      <feGaussianBlur stdDeviation="4" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+      <feColorMatrix values="0 0 0 0 0.696641156 0 0 0 0 0.696641156 0 0 0 0 0.696641156 0 0 0 0.5 0" in="shadowBlurOuter1"/>
     </filter>
-    <linearGradient id="linear-gradient" x1="-625.09" y1="403.39" x2="-624.13" y2="402.39"
+    <linearGradient id="gov-linear-gradient" x1="-625.09" y1="403.39" x2="-624.13" y2="402.39"
                     gradientTransform="matrix(26, 0, 0, -25.97, 16269, 10497.52)" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#ef4123"/>
       <stop offset="1" stop-color="#da1c5c"/>
@@ -14,9 +15,9 @@
   </defs>
   <title>icon-government</title>
   <g class="gov-cls-1">
-    <path id="b" d="M0,32,32,0,64,32,32,64Z"/>
+    <path id="gov-b" d="M0,32,32,0,64,32,32,64Z"/>
   </g>
-  <path id="b-2" data-name="b" class="gov-cls-2" d="M0,32,32,0,64,32,32,64Z"/>
+  <path id="gov-b-2" data-name="gov-b-2" class="gov-cls-2" d="M0,32,32,0,64,32,32,64Z"/>
   <path class="gov-cls-3"
         d="M23.71,36.22v3.9H26.8v-3.9h1.5v3.9h3.12v-3.9h1.5v3.9H36v-3.9h1.5v3.9h3.09v-3.9h1.5v3.9h1.44v1.5H20.76v-1.5h1.42v-3.9h1.53ZM19,43.5V45H45V43.5Zm24.56-8.81H20.76V30.9l4-1.07V27c0-4,3-6.44,6.67-6.73V19h1.5v1.24c3.7.29,6.64,2.69,6.67,6.73v2.83l4,1.07v3.78ZM26.42,25.56H37.89a4.67,4.67,0,0,0-1.47-2.37,6.62,6.62,0,0,0-4.28-1.42,6.33,6.33,0,0,0-4.25,1.42,4.55,4.55,0,0,0-1.47,2.37Zm-.2,3.87,5.92-1.59,5.92,1.59V27.06H26.22ZM42,32.06,32.14,29.4l-9.88,2.66v1.13H42Z"/>
 </svg>

@@ -134,7 +134,7 @@
             el: '.hero-pagination',
             clickable: true,
             renderBullet: function (index, className) {
-              return '<li class="' + className + '"><span>0' + (index + 1) + '</span>' + heroTitles[index] + '</li>';
+              return '<li class="' + className + '">' + heroTitles[index] + '</li>';
             },
           },
         });

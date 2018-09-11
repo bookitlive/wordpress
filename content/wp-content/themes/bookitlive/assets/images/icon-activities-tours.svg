@@ -2,31 +2,32 @@
      viewBox="0 0 64 64">
   <defs>
     <style>
-      .tour-cls-1{filter:url(#a);}.tour-cls-2{fill:#fff;}.tour-cls-3{fill:url(#linear-gradient);}.tour-cls-4{fill:url(#linear-gradient-2);}.tour-cls-5{fill:url(#linear-gradient-3);}.tour-cls-6{fill:url(#linear-gradient-4);}.tour-cls-7{fill:url(#linear-gradient-5);}
+      .tour-cls-1{filter:url(#tour-a);}.tour-cls-2{fill:#fff;}.tour-cls-3{fill:url(#tour-linear-gradient);}.tour-cls-4{fill:url(#tour-linear-gradient-2);}.tour-cls-5{fill:url(#tour-linear-gradient-3);}.tour-cls-6{fill:url(#tour-linear-gradient-4);}.tour-cls-7{fill:url(#tour-linear-gradient-5);}
     </style>
-    <filter id="a" x="-18.8" y="-18.8" width="137.5" height="137.5" name="a">
-      <feOffset result="shadowOffsetOuter1" in="SourceAlpha"/>
-      <feGaussianBlur result="shadowBlurOuter1" stdDeviation="4" in="shadowOffsetOuter1"/>
+    <filter id="tour-a" width="137.5%" height="137.5%" x="-18.8%" y="-18.8%" filterUnits="objectBoundingBox">
+      <feOffset in="SourceAlpha" result="shadowOffsetOuter1"/>
+      <feGaussianBlur stdDeviation="4" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+      <feColorMatrix values="0 0 0 0 0.696641156 0 0 0 0 0.696641156 0 0 0 0 0.696641156 0 0 0 0.5 0" in="shadowBlurOuter1"/>
     </filter>
-    <linearGradient id="linear-gradient" x1="-624" y1="402.97" x2="-623.04" y2="401.97"
+    <linearGradient id="tour-linear-gradient" x1="-624" y1="402.97" x2="-623.04" y2="401.97"
                     gradientTransform="matrix(25.01, 0, 0, -25.01, 15625.02, 10090.35)" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#ef4123"/>
       <stop offset="1" stop-color="#da1c5c"/>
     </linearGradient>
-    <linearGradient id="linear-gradient-2" x1="-604.38" y1="402.97" x2="-603.42" y2="401.97"
-                    gradientTransform="matrix(14.25, 0, 0, -25.01, 8638.1, 10090.35)" xlink:href="#linear-gradient"/>
-    <linearGradient id="linear-gradient-3" x1="-586.98" y1="407.69" x2="-586.02" y2="406.69"
-                    gradientTransform="matrix(10.3, 0, 0, -38, 6074.09, 15508)" xlink:href="#linear-gradient"/>
-    <linearGradient id="linear-gradient-4" x1="-600.86" y1="142.63" x2="-599.9" y2="141.63"
-                    gradientTransform="matrix(13.23, 0, 0, -1.28, 7975.86, 225.51)" xlink:href="#linear-gradient"/>
-    <linearGradient id="linear-gradient-5" x1="-610.14" y1="382.99" x2="-609.18" y2="381.99"
-                    gradientTransform="matrix(16.33, 0, 0, -10.3, 9990.63, 3979.41)" xlink:href="#linear-gradient"/>
+    <linearGradient id="tour-linear-gradient-2" x1="-604.38" y1="402.97" x2="-603.42" y2="401.97"
+                    gradientTransform="matrix(14.25, 0, 0, -25.01, 8638.1, 10090.35)" xlink:href="#tour-linear-gradient"/>
+    <linearGradient id="tour-linear-gradient-3" x1="-586.98" y1="407.69" x2="-586.02" y2="406.69"
+                    gradientTransform="matrix(10.3, 0, 0, -38, 6074.09, 15508)" xlink:href="#tour-linear-gradient"/>
+    <linearGradient id="tour-linear-gradient-4" x1="-600.86" y1="142.63" x2="-599.9" y2="141.63"
+                    gradientTransform="matrix(13.23, 0, 0, -1.28, 7975.86, 225.51)" xlink:href="#tour-linear-gradient"/>
+    <linearGradient id="tour-linear-gradient-5" x1="-610.14" y1="382.99" x2="-609.18" y2="381.99"
+                    gradientTransform="matrix(16.33, 0, 0, -10.3, 9990.63, 3979.41)" xlink:href="#tour-linear-gradient"/>
   </defs>
   <title>icon-activities-tours</title>
   <g class="tour-cls-1">
-    <polygon id="b" points="0 32 32 0 64 32 32 64 0 32"/>
+    <polygon id="tour-b" points="0 32 32 0 64 32 32 64 0 32"/>
   </g>
-  <polygon id="b-2" data-name="b" class="tour-cls-2" points="0 32 32 0 64 32 32 64 0 32"/>
+  <polygon id="tour-b-2" data-name="tour-b" class="tour-cls-2" points="0 32 32 0 64 32 32 64 0 32"/>
   <path class="tour-cls-3"
         d="M32.54,38A12.5,12.5,0,1,1,45,25.5,12.52,12.52,0,0,1,32.54,38Zm0-23.73A11.22,11.22,0,1,0,43.76,25.5,11.24,11.24,0,0,0,32.54,14.28Z"/>
   <path class="tour-cls-4"
