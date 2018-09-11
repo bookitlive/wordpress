@@ -224,6 +224,7 @@ function bookitlive_register_custom_widgets() {
 }
 add_action( 'widgets_init', 'bookitlive_register_custom_widgets' );
 
+
 /**
  * Load a component into a template while supplying data.
  *
@@ -241,3 +242,11 @@ function get_component($slug, array $params = array(), $output = true) {
   require($template_file);
   if(!$output) return ob_get_clean();
 }
+
+// with wordpress under a sub-folder, change references to the homepage
+// directly to the root domain where the main site is actually located
+function bookitlive_root_home_url($url)
+{
+  return $url === WP_HOME ? dirname($url) : $url;
+}
+add_filter( 'home_url', 'bookitlive_root_home_url');
