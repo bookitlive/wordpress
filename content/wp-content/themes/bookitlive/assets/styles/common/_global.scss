@@ -6,9 +6,12 @@ html {
 
 .wrap {
   background: $page;
-  //max-width: 1440px;
   margin: 0 auto;
   overflow: hidden;
+}
+
+img {
+  border-radius: 0;
 }
 
 h1,

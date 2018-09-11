@@ -24,6 +24,6 @@
     }
   },
   "config": {
-    "devUrl": "http://bookitlive.test"
+    "devUrl": "http://bookitlive.test/content"
   }
 }

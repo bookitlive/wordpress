@@ -36,7 +36,7 @@
         ?>
         <?php echo $featured_bookings_copy; ?>
 
-        <?php get_template_part('templates/blocks/stacked-content-image'); ?>
+        <?php get_template_part('templates/blocks/content-stacked-image-content'); ?>
       <?php endwhile; ?>
       </div>
     </div>

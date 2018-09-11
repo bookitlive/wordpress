@@ -4,7 +4,7 @@
 <section class="industry-features">
   <div class="container">
     <div class="industry-features__bd">
-    <?php echo get_template_part('templates/blocks/stacked-content-image'); ?>
+    <?php echo get_template_part('templates/blocks/content-stacked-image-content'); ?>
     </div>
   </div>
 </section>

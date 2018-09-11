@@ -40,3 +40,66 @@
     color: $primary-color;
   }
 }
+
+// Businesses
+// -------------------------------------------------------------
+.business-reviews {
+  background-color: $gray-lightest;
+  padding-top: 70px;
+  padding-bottom: 70px;
+
+  &__bd {
+    h2 {
+      color: $green;
+      line-height: 1;
+    }
+  }
+
+  @media (min-width: $phablet-handheld) {
+    &__bd {
+      width: span(8 of 12);
+      margin-left: span(2 wide of 12);
+      overflow: hidden;
+
+      h2 {
+        width: span(2 of 8);
+        float: left;
+        margin-right: gutter(8);
+      }
+
+      .reviews {
+        width: span(6 of 8);
+        float: left;
+      }
+    }
+  }
+}
+
+.review {
+  font-size: 14px;
+
+  &__name {
+    font-weight: 300;
+    font-size: 16px;
+  }
+
+  &__date {
+    @include subhead;
+    display: block;
+    margin-bottom: 12px;
+  }
+}
+
+.business-half-blood-prince {
+  margin-bottom: 0;
+
+  .content-block__column:first-child {
+    font-size: 24px;
+    line-height: 40px;
+    color: $green;
+  }
+}
+
+.specialised-features {
+  padding-top: 80px;
+}

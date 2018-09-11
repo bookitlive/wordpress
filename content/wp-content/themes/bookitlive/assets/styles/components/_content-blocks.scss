@@ -19,8 +19,8 @@
 
   img {
     display: block;
-    //max-width: 100%;
-    width: 100%;
+    max-width: 100%;
+    //width: 100%;
     height: auto;
     box-shadow: 0 0 24px rgba(203, 203, 203, 0.7);
   }
@@ -76,6 +76,16 @@
           width: 430px;
           height: 430px;
           background: url('../images/flourish-rectangle.svg') no-repeat center;
+        }
+      }
+
+      &.layout-diamond-last {
+        .content-block__image {
+          &::before {
+            top: 70px;
+            left: auto;
+            right: -130px;
+          }
         }
       }
     }
@@ -318,7 +328,8 @@
       margin-bottom: 0;
     }
 
-    .page-template-industries & {
+    .page-template-industries &,
+    .stacked-content-image & {
       background: none;
       padding: 0;
       text-align: center;
@@ -331,7 +342,8 @@
     margin-bottom: 13px;
     font-weight: 300;
 
-    .page-template-industries & {
+    .page-template-industries &,
+    .stacked-content-image & {
       @include subhead;
     }
   }
@@ -346,7 +358,8 @@
       min-height: 220px;
       margin-bottom: -30px;
 
-      .page-template-industries & {
+      .page-template-industries &,
+      .stacked-content-image & {
         position: relative;
         top: 0;
         left: 0;
@@ -359,7 +372,6 @@
 }
 
 // Industry pages
-
 .page-template-industries {
   .content-block {
     @media (min-width: $phablet-handheld) {
@@ -396,6 +408,90 @@
       h2 {
         color: #fff;
       }
+    }
+  }
+}
+
+.single-businesses,
+.page-template-about {
+  .hero + .intro-block {
+    margin-top: 50px;
+  }
+
+  .intro-block__bd {
+    box-shadow: none;
+    padding: 0;
+
+    @media (min-width: $phablet-handheld) {
+      font-size: 16px;
+      line-height: 32px;
+    }
+  }
+}
+
+.single-businesses {
+  .hero + .intro-block {
+    margin-top: 0;
+  }
+
+  .intro-block {
+    background-color: $gray-lightest;
+    padding: 70px 0;
+    margin: 0 0 70px;
+  }
+
+  .intro-block__bd {
+    color: $green;
+    background-color: transparent;
+
+    @media (min-width: $phablet-handheld) {
+      font-size: 24px;
+      line-height: 40px;
+      width: span(8 of 12);
+      margin-left: span(2 wide of 12);
+    }
+  }
+}
+
+.page-template-about {
+  .intro-block {
+    margin: 70px 0;
+  }
+
+  .intro-block__bd {
+    h2,
+    h3 {
+      text-transform: none;
+      color: $green;
+      font-size: 24px;
+      line-height: 40px;
+      font-weight: 300;
+    }
+
+    @media (min-width: $phablet-handheld) {
+      width: span(6 of 12);
+      margin-left: span(3 wide of 12);
+    }
+  }
+}
+
+.stacked-content-image {
+  @media (min-width: $phablet-handheld) {
+    &__bd {
+      width: span(8 of 12);
+      margin-left: span(2 wide);
+    }
+
+    .content-image-callout + .content-image-callout {
+      margin-left: gutter(8);
+    }
+  }
+}
+
+.layout-half-blood {
+  .content-block__image {
+    img {
+      box-shadow: none;
     }
   }
 }

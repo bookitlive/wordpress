@@ -92,9 +92,9 @@ function display_sidebar() {
     // The sidebar will be displayed if ANY of the following return true.
     // @link https://codex.wordpress.org/Conditional_Tags
     is_home(),
-    is_single(),
+    is_singular('post'),
     is_category(),
-    is_archive(),
+    is_post_type_archive('post'),
   ]);
 
   return apply_filters('sage/display_sidebar', $display);
@@ -108,7 +108,7 @@ function display_global_cta() {
 
   isset($display) || $display = !in_array(true, [
     is_home(),
-    is_single(),
+    is_singular('post'),
     is_page_template('standard-page.php'),
     is_page_template('industries-landing.php'),
   ]);
@@ -125,9 +125,9 @@ function display_global_cta() {
 function container_page() {
   static $container_page;
   isset($container_page) || $container_page = in_array(true, [
-    is_single(),
+    is_singular('post'),
     is_category(),
-    is_archive(),
+    is_post_type_archive('post'),
   ]);
 
   return apply_filters('sage/container_page', $container_page);

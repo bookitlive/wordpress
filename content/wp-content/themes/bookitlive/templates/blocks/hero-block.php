@@ -30,6 +30,16 @@
 
       $variation_classes = array();
 
+      if (isset($layout)) {
+        $variation = $layout;
+      }
+
+      if (isset($trial_btn)) {
+        $has_cta = true;
+        $button_text = 'Free Trial';
+        $button_link = array('url' => '#');
+      }
+
       if ($variation === 'left') {
         $variation_classes[] = 'hero--left-aligned';
       }

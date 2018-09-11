@@ -13,6 +13,7 @@ $sage_includes = [
   'lib/assets.php',    // Scripts and stylesheets
   'lib/extras.php',    // Custom functions
   'lib/bookitlive.php', // Bookitlive specific
+  'lib/business-cpt.php', // Business landing pages
   'lib/setup.php',     // Theme setup
   'lib/titles.php',    // Page titles
   'lib/wrapper.php',   // Theme wrapper class
