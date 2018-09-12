@@ -315,6 +315,19 @@
   }
 }
 
+.industry-businesses {
+  background: $gray-lightest;
+  padding-top: 50px;
+  padding-bottom: 50px;
+  margin-top: 70px;
+
+  &__hd {
+    text-align: center;
+    margin-top: -82px;
+    margin-bottom: 40px;
+  }
+}
+
 .page-template-industries {
   .layout-content-full {
     font-size: 14px;
@@ -406,5 +419,35 @@
         right: -170px;
       }
     }
+
+    &__bd {
+      width: span(10 of 12);
+      margin-left: span(1 wide);
+    }
+  }
+}
+
+.watch-video {
+  margin-top: 90px;
+
+  img {
+    display: block;
+  }
+
+  button {
+    background: none;
+    display: block;
+    padding: 0;
+    border: none;
+  }
+
+  [aria-hidden="true"],
+  [aria-expanded="true"] {
+    display: none;
+  }
+
+  @media (min-width: $phablet-handheld) {
+    width: span(8 of 10);
+    margin-left: span(1 wide of 10);
   }
 }

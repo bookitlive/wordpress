@@ -179,6 +179,25 @@
       init: function () {
         Collapsible.init();
       }
+    },
+    'what_is_bookitlive': {
+      init: function () {
+        $('.watch-video').each(function() {
+          var $this = $(this);
+          var id = 'video-' + $this.index();
+          var vid_button = '<button class="video-trigger" aria-expanded="false" aria-controls="' + id + '" />';
+          $this.children('.embed-container').wrapAll('<div id="' + id + '" aria-hidden="true">');
+
+          $('.video-img').wrapInner(vid_button);
+
+          $this.find('button').on('click', function() {
+            var state = $(this).attr('aria-expanded') === 'false' ? true : false;
+            $(this).attr('aria-expanded', state);
+            $this.find('.embed-container').parent().attr('aria-hidden', !state);
+          });
+        });
+
+      }
     }
   };
 
