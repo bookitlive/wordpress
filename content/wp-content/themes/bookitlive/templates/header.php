@@ -9,7 +9,7 @@
     </nav>
     <a class="brand" href="<?= esc_url(home_url('/')); ?>"><?php bloginfo('name'); ?></a>
     <div class="banner__actions">
-      <a class="btn btn-primary" href="#">Free trial</a><a class="btn btn-primary" href="#">Login</a>
+      <a class="btn btn-primary" href="<?php the_permalink(71) ?>">Free trial</a><a class="btn btn-primary" href="/login">Login</a>
     </div>
   </div>
 </header>
