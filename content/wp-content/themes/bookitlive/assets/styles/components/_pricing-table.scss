@@ -48,9 +48,15 @@
     }
   }
 
-  &:last-child {
+  &:nth-last-child(2) {
     .bk-pricing-header {
       background: #d9235c;
+    }
+  }
+
+  &:last-child {
+    .bk-pricing-header {
+      background: #841e3e;
     }
   }
 
