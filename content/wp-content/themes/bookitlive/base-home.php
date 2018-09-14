@@ -74,7 +74,7 @@ use Roots\Sage\Wrapper;
         <?php endwhile; ?>
       <?php endif; ?>
       <div class="content container">
-        <main class="main">
+        <main id="main" class="main">
           <?php include Wrapper\template_path(); ?>
         </main><!-- /.main -->
         <?php if (Setup\display_sidebar()) : ?>

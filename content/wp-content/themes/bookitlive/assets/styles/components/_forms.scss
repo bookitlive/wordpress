@@ -22,7 +22,7 @@ textarea {
     }
   }
 
-  @media (max-width: $phablet-handheld) {
+  @media (max-width: $phablet-handheld-max) {
     width: 100%;
   }
 }

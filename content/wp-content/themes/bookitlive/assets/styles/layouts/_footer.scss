@@ -37,7 +37,7 @@
   margin-bottom: 25px;
   margin-top: 25px;
 
-  @media (min-width: $phablet-handheld) {
+  @media (min-width: $phablet) {
     width: span(10 of 12);
     margin-left: span(1 of 12) + gutter();
     margin-bottom: 45px;
@@ -52,7 +52,7 @@
     margin-top: 16px;
   }
 
-  @media (max-width: $phablet-handheld) {
+  @media (max-width: $phablet-handheld-max) {
     .sub-menu {
       display: none;
     }
@@ -89,7 +89,6 @@
     &__top-level {
       float: left;
       width: span(2 of 12);
-      margin-left: span(1) + gutter();
       margin-right: gutter();
       @include gradient-border;
 
@@ -114,6 +113,12 @@
       float: left;
       width: span(2 of 12);
       @include gradient-border;
+    }
+  }
+
+  @media (min-width: $phablet) {
+    &__top-level {
+      margin-left: span(1) + gutter();
     }
   }
 }

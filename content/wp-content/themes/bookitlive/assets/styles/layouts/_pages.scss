@@ -110,7 +110,7 @@
   }
 
   &__bd {
-    @media (min-width: $phablet-handheld) {
+    @media (min-width: $phablet) {
       width: span(10 of 12);
       margin-left: span(1 wide);
     }
@@ -158,7 +158,7 @@
     margin-top: 32px;
   }
 
-  @media (min-width: $phablet-handheld) {
+  @media (min-width: $phablet) {
     &__bd {
       width: span(10 of 12);
       margin-left: span(1 wide);
@@ -181,7 +181,7 @@
   &__bd {
     text-align: center;
 
-    @media (min-width: $phablet-handheld) {
+    @media (min-width: $phablet) {
       width: span(8 of 12);
       margin-left: span(2 wide);
       padding-left: 20px;
@@ -226,6 +226,14 @@
     }
 
     @media (min-width: $phablet-handheld) {
+      margin: 48px 0;
+
+      article {
+        flex: 0 1 span(5 of 10);
+      }
+    }
+
+    @media (min-width: $phablet) {
       margin: 48px 0 48px span(1 wide);
       width: span(10 of 12);
 

@@ -1,6 +1,6 @@
 .home {
   .hero__bd {
-    @media (max-width: $phablet-handheld) {
+    @media (max-width: $phablet-handheld-max) {
       padding-top: 40px;
       padding-bottom: 40px;
     }
@@ -66,7 +66,7 @@
     flex-wrap: wrap;
   }
 
-  @media (max-width: $phablet-handheld) {
+  @media (max-width: $phablet-handheld-max) {
     margin: 3px 0;
 
     ul {
@@ -115,7 +115,7 @@
     top: 30px;
     margin-left: 30px;
 
-    @media (max-width: $phablet-handheld) {
+    @media (max-width: $phablet-handheld-max) {
       height: 70vw;
       background-size: contain;
     }

@@ -7,7 +7,7 @@
     background-position: right 0;
     background-repeat: no-repeat;
 
-    @media (max-width: $phablet-handheld) {
+    @media (max-width: $phablet-handheld-max) {
       padding-top: 200px;
       background-size: 200%;
       background-position: right 0;
@@ -40,7 +40,7 @@
     }
 
     .hero--has-bg-image & {
-      @media (max-width: $phablet-handheld) {
+      @media (max-width: $phablet-handheld-max) {
         background-position: 36% 0;
       }
     }
@@ -82,20 +82,20 @@
     font-weight: 300;
     line-height: 32px;
 
-    @media (max-width: $phablet-handheld) {
+    @media (max-width: $phablet - 1) {
       br {
         display: none;
       }
     }
 
     @media (min-width: $phablet-handheld) {
+      font-size: 30px;
+      line-height: 40px;
+    }
+
+    @media (min-width: $phablet) {
       font-size: 48px;
       line-height: 64px;
-
-      //.hero--left-aligned & {
-      //  font-size: 32px;
-      //  line-height: 48px;
-      //}
     }
   }
 

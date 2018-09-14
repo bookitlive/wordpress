@@ -29,13 +29,13 @@
     background-image: linear-gradient(to bottom right, #ef4123 0%, #da1c5c 100%);
     display: block;
 
-    @media (min-width: $phablet-handheld) {
+    @media (min-width: $phablet) {
       right: 50%;
     }
   }
 
   .container {
-    @media (min-width: $phablet-handheld) {
+    @media (min-width: $phablet) {
       display: flex;
       position: relative;
 
@@ -59,14 +59,11 @@
     text-align: center;
     font-size: 14px;
 
-    //form {
-    //  text-align: left;
-    //  font-size: 14px;
-    //  margin-top: 50px;
-    //}
-
     @media (min-width: $phablet-handheld) {
       font-size: 18px;
+    }
+
+    @media (min-width: $phablet) {
       flex: 0 1 span(4 of 12);
       margin-left: span(1 wide);
     }

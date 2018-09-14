@@ -56,6 +56,21 @@ p {
  @include sr-only;
 }
 
+.skip-links {
+  @include sr-only;
+
+  &:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: unset;
+    display: block;
+    padding: 10px;
+    background: $primary-color;
+    color: #fff;
+  }
+}
+
 .tick-list {
   margin-bottom: 24px;
   text-align: left;

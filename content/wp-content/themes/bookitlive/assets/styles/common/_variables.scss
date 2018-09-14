@@ -17,3 +17,6 @@ $input-background-color-hover:        #fff;
 
 $container-pd:                        48px;
 $container-mobile-pd:                 24px;
+
+$phablet-handheld:                    768px;
+$phablet-handheld-max:                ($phablet-handheld - 1);

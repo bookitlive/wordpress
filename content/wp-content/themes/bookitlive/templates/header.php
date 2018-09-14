@@ -1,4 +1,5 @@
 <header class="banner">
+  <a class="skip-links" href="#main">Skip to main content</a>
   <div class="container">
     <nav id="nav-primary" class="nav-primary">
       <?php

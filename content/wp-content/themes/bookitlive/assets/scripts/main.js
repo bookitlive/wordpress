@@ -73,7 +73,7 @@
             var $this = $(this);
             var subMenu = $this.children('.mega-wrap');
             var id = 'sub-menu-' + $this.index();
-            var subMenuBtn = '<button class="sub-menu-toggle" aria-expanded="false" aria-controls="' + id + '"><span class="sr-only">toggle sub menu</span></button>';
+            var subMenuBtn = '<button class="sub-menu-toggle" aria-expanded="false" aria-controls="' + id + '"><span><span class="sr-only">toggle sub menu</span></span></button>';
 
 
             if (!$this.children('button').length) {
@@ -98,7 +98,7 @@
         $(window).on('resize', function() {
           clearTimeout(resizeTimer);
           resizeTimer = setTimeout(function() {
-            if (window.matchMedia("(max-width: 680px)").matches) {
+            if (window.matchMedia("(max-width: 666px)").matches) {
               mobileToggle();
               subMenuToggle();
             } else {
