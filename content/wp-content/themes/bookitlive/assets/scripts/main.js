@@ -146,6 +146,24 @@
             el: '.category-swiper-pagination',
             clickable: true,
           },
+          breakpoints: {
+            1200: {
+              slidesPerView: 4,
+              spaceBetween: 24,
+            },
+            1024: {
+              slidesPerView: 3,
+              spaceBetween: 24,
+            },
+            640: {
+              slidesPerView: 2,
+              spaceBetween: 24,
+            },
+            420: {
+              slidesPerView: 1,
+              spaceBetween: 24,
+            }
+          }
         });
 
         var caseSlider = new Swiper('.case-study-slider', {

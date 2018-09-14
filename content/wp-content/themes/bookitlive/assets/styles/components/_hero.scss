@@ -6,6 +6,12 @@
     background-size: cover;
     background-position: right 0;
     background-repeat: no-repeat;
+
+    @media (max-width: $phablet-handheld) {
+      padding-top: 200px;
+      background-size: 200%;
+      background-position: right 0;
+    }
   }
 
   .container {
@@ -31,6 +37,12 @@
 
     .hero--has-full-image & {
       background: none;
+    }
+
+    .hero--has-bg-image & {
+      @media (max-width: $phablet-handheld) {
+        background-position: 36% 0;
+      }
     }
 
     @media (min-width: $phablet-handheld) {

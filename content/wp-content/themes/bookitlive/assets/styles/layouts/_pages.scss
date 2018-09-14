@@ -432,6 +432,7 @@
 
   img {
     display: block;
+    max-width: 100%;
   }
 
   button {
@@ -449,5 +450,65 @@
   @media (min-width: $phablet-handheld) {
     width: span(8 of 10);
     margin-left: span(1 wide of 10);
+  }
+}
+
+.sign-up {
+  .layout-content-full .content-block__column {
+    box-shadow: 0 0 16px rgba(178, 178, 178, 0.5);
+    padding: 60px span(1 wide of 8);
+
+    input:not([type="submit"]),
+    select {
+      display: block;
+      width: 100%;
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .gfield_label,
+    label {
+      @include sr-only;
+    }
+
+    .gform_fields {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .gfield {
+      flex: 0 1 100%;
+      margin-bottom: 30px;
+    }
+
+    .gfield:not([id="field_2_3"]):not([id="field_2_8"]) {
+      flex-basis: calc(50% - 12px);
+    }
+
+    .gfield:not([id="field_2_8"]) {
+      &:nth-child(2),
+      &:nth-child(2n + 5) {
+        margin-left: 24px;
+      }
+    }
+
+    .ginput_complex {
+      display: flex;
+      flex-wrap: wrap;
+
+      > span {
+        display: block;
+        margin-bottom: 30px;
+        flex-basis: 100%;
+
+        &:not(:first-child):not(:nth-child(5)) {
+          flex-basis: calc(33% - 16px);
+
+          &:not(:nth-child(2)) {
+            margin-left: 24px;
+          }
+        }
+      }
+    }
   }
 }

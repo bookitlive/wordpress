@@ -184,13 +184,14 @@
   margin: 90px 0 56px;
 
   &__bd {
-    @include container-bleed;
-    display: flex;
-    flex-wrap: wrap;
+    @media (min-width: $phablet-handheld) {
+      @include container-bleed;
+      display: flex;
+      flex-wrap: wrap;
+    }
   }
 
   &__content {
-    padding: 34px;
     font-size: 14px;
     color: #171717;
     line-height: 24px;
@@ -213,15 +214,21 @@
         @extend .btn-primary;
       }
     }
+
+    @media (min-width: $phablet-handheld) {
+      padding: 34px;
+    }
   }
 
   article {
-    flex: 0 1 33%;
-    display: flex;
-    flex-direction: column;
-
     img {
       max-width: 100%;
+    }
+
+    @media (min-width: $phablet-handheld) {
+      flex: 0 1 33%;
+      display: flex;
+      flex-direction: column;
     }
   }
 }

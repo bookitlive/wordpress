@@ -12,9 +12,9 @@
               <div class="bk-price">
                 <?php if ( get_sub_field('pricing_cost') ): ?>
                   <span class="bk-currency">$</span>
+                  <span class="bk-value"><?php the_sub_field('pricing_cost'); ?></span>
+                  <span class="bk-duration"><?php the_sub_field('pricing_duration'); ?></span>
                 <?php endif; ?>
-                <span class="bk-value"><?php the_sub_field('pricing_cost'); ?></span>
-                <span class="<?php if ( !get_sub_field('pricing_cost') ): echo 'bk-no-value'; endif; ?> bk-duration"><?php the_sub_field('pricing_duration'); ?></span>
               </div>
 
               <a class="bk-select btn solid green" href="<?php the_sub_field('pricing_button_link'); ?>"><?php the_sub_field('pricing_button_text'); ?></a>

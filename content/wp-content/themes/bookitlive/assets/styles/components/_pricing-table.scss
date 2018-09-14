@@ -1,5 +1,5 @@
 .bk-pricing-bd {
-  @media only screen and (min-width: $phablet-handheld) {
+  @media only screen and (min-width: $laptop) {
     width: span(11 of 12);
     margin-left: span(0.5);
   }
@@ -71,6 +71,10 @@
   &:nth-child(3) .bk-pricing-header::before {
     background-image: url('../images/icon-premium.svg');
   }
+
+  &:nth-child(4) .bk-pricing-header::before {
+    background-image: url('../images/icon-premium-reversed.svg');
+  }
 }
 
 @media only screen and (min-width: $phablet-handheld) {
@@ -140,6 +144,7 @@
 
 .bk-price {
   margin-bottom: 5px;
+  min-height: 78px;
 }
 
 .bk-currency,
@@ -153,7 +158,7 @@
     height: auto;
     padding: 50px 35px 25px;
     pointer-events: auto;
-    min-height: 140px;
+    min-height: 280px;
   }
 
   .bk-pricing-header h2 {

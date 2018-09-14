@@ -297,6 +297,31 @@
                             "max_height": "",
                             "max_size": "",
                             "mime_types": ""
+                        },
+                        {
+                            "key": "field_5b9af7e0aca22",
+                            "label": "Image type",
+                            "name": "full_image_type",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "content_constrained": "Content Constrained",
+                                "full_bleed": "Full Bleed"
+                            },
+                            "default_value": [],
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0,
+                            "return_format": "value",
+                            "ajax": 0,
+                            "placeholder": ""
                         }
                     ],
                     "min": "",
@@ -393,5 +418,5 @@
     ],
     "active": 1,
     "description": "",
-    "modified": 1536297209
+    "modified": 1536882713
 }
