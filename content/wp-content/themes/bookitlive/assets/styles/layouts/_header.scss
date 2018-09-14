@@ -146,7 +146,7 @@ body.menu-open {
 
         a {
           display: block;
-          padding: 15px 50px;
+          padding: 15px 50px 15px 70px;
           color: #fff;
           background: rgba(#d9235c, 0.7);
           font-size: 14px;
@@ -265,7 +265,7 @@ body.menu-open {
       margin: 0;
 
       > li > a {
-        padding: 15px 50px;
+        padding: 15px 50px 15px 70px;
         color: #fff;
         font-size: 12px;
         font-weight: 800;
@@ -328,7 +328,7 @@ body.menu-open {
   flex-direction: column;
   border: none;
   position: relative;
-  width: 50px;
+  width: 70px;
   padding: 0;
   outline: none;
 
@@ -340,7 +340,7 @@ body.menu-open {
     border-radius: 50%;
     position: relative;
     top: 17px;
-    left: 15px;
+    left: 28px;
     align-self: start;
 
     &::before,
