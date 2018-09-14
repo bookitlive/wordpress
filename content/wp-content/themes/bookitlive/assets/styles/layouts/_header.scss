@@ -162,6 +162,7 @@ body.menu-open {
       transition: max-height 0.25s ease-in, opacity 0.5s linear;
       opacity: 1;
       visibility: visible;
+      position: fixed;
 
       .nav {
         margin-bottom: 20px;
