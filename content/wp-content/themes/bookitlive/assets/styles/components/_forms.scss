@@ -78,8 +78,6 @@ textarea {
   }
 
   @media (min-width: $phablet-handheld) {
-    width: span(8 wider of 12);
-    margin-left: span(2 of 12);
     padding: 70px 138px;
 
     .gform_wrapper .top_label input.medium,
@@ -97,6 +95,11 @@ textarea {
     #field_1_1 {
       margin-right: 24px;
     }
+  }
+
+  @media (min-width: $phablet) {
+    width: span(8 wider of 12);
+    margin-left: span(2 of 12);
   }
 }
 

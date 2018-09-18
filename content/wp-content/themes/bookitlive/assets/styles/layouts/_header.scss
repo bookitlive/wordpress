@@ -177,13 +177,34 @@ body.menu-open {
   }
 
   @media (min-width: $handheld) {
+    .nav > li {
+
+      &.menu-item-has-children {
+        padding-left: 30px;
+
+        .sub-menu-toggle {
+          width: auto;
+          height: auto;
+          float: left;
+          display: inline-block;
+          margin-left: -30px;
+          margin-top: 18px;
+
+          > span {
+            left: 0;
+            top: 0;
+          }
+        }
+      }
+    }
+
     .nav > li + li {
       margin-left: 32px;
     }
   }
 }
 
-.nav-primary li:hover > .mega-wrap {
+.nav-primary li [aria-expanded="true"] ~ .mega-wrap {
   visibility: visible;
 }
 
@@ -360,7 +381,7 @@ body.menu-open {
     }
   }
 
-  @media (min-width: 680px) {
-    display: none;
-  }
+  //@media (min-width: 680px) {
+  //  display: none;
+  //}
 }

@@ -84,7 +84,6 @@
             var button = $this.children('button');
 
             button.on('click', function () {
-              console.log('yo');
               var state = $(this).attr('aria-expanded') === 'false' ? true : false;
               $(this).attr('aria-expanded', state);
               subMenu.attr('aria-hidden', !state);
@@ -100,11 +99,10 @@
           resizeTimer = setTimeout(function() {
             if (window.matchMedia("(max-width: 666px)").matches) {
               mobileToggle();
-              subMenuToggle();
             } else {
               if ($('#menu-toggle').length || $('.sub-menu-toggle').length) {
                 $('#menu-toggle').unbind().remove();
-                $('.sub-menu-toggle').unbind().remove();
+                //$('.sub-menu-toggle').unbind().remove();
               }
             }
           }, 250);

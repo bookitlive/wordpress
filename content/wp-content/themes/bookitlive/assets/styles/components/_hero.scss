@@ -43,6 +43,10 @@
       @media (max-width: $phablet-handheld-max) {
         background-position: 36% 0;
       }
+
+      @media (min-width: $phablet-handheld) and (max-width: $tablet - 1) {
+        background-position: center 0;
+      }
     }
 
     @media (min-width: $phablet-handheld) {
@@ -65,6 +69,12 @@
 
       .hero--left-aligned & {
         width: span(5 of 12);
+        margin-left: 0;
+      }
+    }
+
+    @media (min-width: $phablet) {
+      .hero--left-aligned & {
         margin-left: span(1 wide);
       }
     }

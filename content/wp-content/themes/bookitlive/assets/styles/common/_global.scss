@@ -37,6 +37,11 @@ p {
   margin-bottom: 1.5rem;
 }
 
+ol > li {
+  list-style: unset;
+  margin-left: 1em;
+}
+
 .bold, b, strong {
   font-weight: 800;
 }
