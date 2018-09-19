@@ -43,3 +43,9 @@
     }
   }
 }
+
+.main a:not(.btn) {
+  &:focus {
+    text-decoration: underline;
+  }
+}

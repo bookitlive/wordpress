@@ -188,7 +188,7 @@ body.menu-open {
           float: left;
           display: inline-block;
           margin-left: -30px;
-          margin-top: 18px;
+          margin-top: 14px;
 
           > span {
             left: 0;
@@ -200,6 +200,10 @@ body.menu-open {
 
     .nav > li + li {
       margin-left: 32px;
+
+      &.menu-item-has-children {
+        margin-left: 20px;
+      }
     }
   }
 }
@@ -256,7 +260,7 @@ body.menu-open {
     z-index: 20;
     visibility: hidden;
     padding-top: 32px;
-    top: 55px;
+    top: 92px;
     left: 0;
     right: 0;
 
@@ -293,6 +297,10 @@ body.menu-open {
         background: none;
       }
     }
+  }
+
+  @media (min-width: $tablet) {
+    top: 55px;
   }
 }
 
@@ -349,9 +357,11 @@ body.menu-open {
   flex-direction: column;
   border: none;
   position: relative;
+  z-index: 21;
   width: 70px;
   padding: 0;
   outline: none;
+  cursor: pointer;
 
   > span {
     display: block;
@@ -379,9 +389,41 @@ body.menu-open {
     &::after {
       transform: rotate(90deg);
     }
+
+    @media (min-width: 680px) {
+      width: 28px;
+      height: 28px;
+
+      &::before,
+      &::after {
+        width: 6px;
+        left: 11px;
+        top: 13px;
+      }
+
+      &::before {
+        transform: rotate(45deg);
+        left: 10px;
+      }
+
+      &::after {
+        transform: rotate(-45deg);
+        left: 13px;
+      }
+
+      &:focus {
+        outline: none;
+      }
+    }
   }
 
-  //@media (min-width: 680px) {
-  //  display: none;
-  //}
+  @media (min-width: 680px) {
+    &:focus {
+      outline: none;
+
+      > span {
+        outline: 1px solid $primary-color;
+      }
+    }
+  }
 }

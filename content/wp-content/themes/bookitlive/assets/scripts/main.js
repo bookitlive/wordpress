@@ -73,7 +73,7 @@
             var $this = $(this);
             var subMenu = $this.children('.mega-wrap');
             var id = 'sub-menu-' + $this.index();
-            var subMenuBtn = '<button class="sub-menu-toggle" aria-expanded="false" aria-controls="' + id + '"><span><span class="sr-only">toggle sub menu</span></span></button>';
+            var subMenuBtn = '<button class="sub-menu-toggle" aria-expanded="false" aria-controls="' + id + '"><span tabindex="-1"><span class="sr-only">toggle sub menu</span></span></button>';
 
 
             if (!$this.children('button').length) {
@@ -87,6 +87,11 @@
               var state = $(this).attr('aria-expanded') === 'false' ? true : false;
               $(this).attr('aria-expanded', state);
               subMenu.attr('aria-hidden', !state);
+
+              // Reset others
+              $this.siblings().find('button').attr('aria-expanded', false);
+              $this.siblings().find('.mega-wrap').attr('aria-hidden', true);
+
             });
 
           });
@@ -102,7 +107,6 @@
             } else {
               if ($('#menu-toggle').length || $('.sub-menu-toggle').length) {
                 $('#menu-toggle').unbind().remove();
-                //$('.sub-menu-toggle').unbind().remove();
               }
             }
           }, 250);
