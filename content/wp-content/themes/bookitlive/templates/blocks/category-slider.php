@@ -8,96 +8,51 @@
   <!-- Additional required wrapper -->
   <div class="swiper-wrapper">
     <!-- Slides -->
-    <div class="swiper-slide">
-      <div class="card">
-        <header class="card__hd">
-          <span class="card__icon"><?php echo file_get_contents(get_template_directory_uri() . '/dist/images/icon-health.svg'); ?></span>
-          <h4 class="card__heading">Health</h4>
-        </header>
-        <div class="card__bd">
-          <ul>
-            <li><a href="#">Personal trainers</a></li>
-            <li><a href="#">Gyms</a></li>
-            <li><a href="#">Fitness classes</a></li>
-            <li><a href="#">Yoga classes</a></li>
-            <li><a href="#">Golf classes</a></li>
-            <li><a href="#">Sports equipment hire</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="swiper-slide">
-      <div class="card">
-        <header class="card__hd">
-          <span class="card__icon"><?php echo file_get_contents(get_template_directory_uri() . '/dist/images/icon-government.svg'); ?></span>
-          <h4 class="card__heading">Government</h4>
-        </header>
-        <div class="card__bd">
-          <ul>
-            <li><a href="#">Personal trainers</a></li>
-            <li><a href="#">Gyms</a></li>
-            <li><a href="#">Fitness classes</a></li>
-            <li><a href="#">Yoga classes</a></li>
-            <li><a href="#">Golf classes</a></li>
-            <li><a href="#">Sports equipment hire</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="swiper-slide">
-      <div class="card">
-        <header class="card__hd">
-          <span class="card__icon"><?php echo file_get_contents(get_template_directory_uri() . '/dist/images/icon-university.svg'); ?></span>
-          <h4 class="card__heading">Education &amp; Training</h4>
-        </header>
-        <div class="card__bd">
-          <ul>
-            <li><a href="#">Personal trainers</a></li>
-            <li><a href="#">Gyms</a></li>
-            <li><a href="#">Fitness classes</a></li>
-            <li><a href="#">Yoga classes</a></li>
-            <li><a href="#">Golf classes</a></li>
-            <li><a href="#">Sports equipment hire</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="swiper-slide">
-      <div class="card">
-        <header class="card__hd">
-          <span class="card__icon"><?php echo file_get_contents(get_template_directory_uri() . '/dist/images/icon-activities-tours.svg'); ?></span>
-          <h4 class="card__heading">Activities &amp; Tours</h4>
-        </header>
-        <div class="card__bd">
-          <ul>
-            <li><a href="#">Personal trainers</a></li>
-            <li><a href="#">Gyms</a></li>
-            <li><a href="#">Fitness classes</a></li>
-            <li><a href="#">Yoga classes</a></li>
-            <li><a href="#">Golf classes</a></li>
-            <li><a href="#">Sports equipment hire</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="swiper-slide">
-      <div class="card">
-        <header class="card__hd">
-          <span class="card__icon"><?php echo file_get_contents(get_template_directory_uri() . '/dist/images/icon-maintenance-repairs.svg'); ?></span>
-          <h4 class="card__heading">Maintenance &amp; Repairs</h4>
-        </header>
-        <div class="card__bd">
-          <ul>
-            <li><a href="#">Personal trainers</a></li>
-            <li><a href="#">Gyms</a></li>
-            <li><a href="#">Fitness classes</a></li>
-            <li><a href="#">Yoga classes</a></li>
-            <li><a href="#">Golf classes</a></li>
-            <li><a href="#">Sports equipment hire</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
+    <?php
+      /**
+       * Display all business type categories as slider
+       * List first 6 links in each category.
+       */
+      $custom_terms = get_terms('business_type'); ?>
+
+      <?php foreach($custom_terms as $custom_term) {
+        wp_reset_query();
+        $args = array(
+          'post_type' => 'businesses',
+          'posts_per_page' => 6,
+          'tax_query' => array(
+            array(
+              'taxonomy' => 'business_type',
+              'field'    => 'slug',
+              'terms'    => $custom_term->slug,
+            ),
+          ),
+        );
+
+        $loop = new WP_Query($args);
+        if ($loop->have_posts()) {
+          $cat_icon = get_field('business_category_icon', $custom_term); ?>
+          <div class="swiper-slide">
+            <div class="card">
+              <header class="card__hd">
+                <span class="card__icon">
+                  <?php echo inline_svg($cat_icon); ?>
+                </span>
+                <h4 class="card__heading"><?php echo $custom_term->name; ?></h4>
+              </header>
+              <div class="card__bd">
+                <ul>
+                <?php while( $loop->have_posts()) : $loop->the_post(); ?>
+                  <li><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></li>
+                <?php endwhile; ?>
+                </ul>
+              </div>
+            </div>
+          </div>
+        <?php
+        }
+      }
+      ?>
   </div>
   <div class="category-swiper-pagination swiper-pagination"></div>
 </div>
