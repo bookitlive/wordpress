@@ -66,7 +66,9 @@
     margin-top: 16px;
     padding-top: 0;
   }
+}
 
+#menu-footer-third {
   .sub-menu {
     margin-top: 0;
     column-count: 2;
@@ -88,7 +90,7 @@
   @media (min-width: $phablet-handheld) {
     &__top-level {
       float: left;
-      width: span(2 of 12);
+      width: span(3 of 12);
       margin-right: gutter();
       @include gradient-border;
 
@@ -104,21 +106,30 @@
 
     &__features {
       float: left;
-      width: span(4 of 12);
+      width: span(6 of 12);
       margin-right: gutter();
       @include gradient-border;
     }
 
     &__industries {
       float: left;
-      width: span(2 of 12);
+      width: span(3 of 12);
       @include gradient-border;
     }
   }
 
   @media (min-width: $phablet) {
     &__top-level {
+      width: span(2 of 12);
       margin-left: span(1) + gutter();
+    }
+
+    &__features {
+      width: span(4 of 12);
+    }
+
+    &__industries {
+      width: span(2 of 12);
     }
   }
 }

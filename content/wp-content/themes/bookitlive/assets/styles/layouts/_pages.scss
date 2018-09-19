@@ -23,6 +23,11 @@
     line-height: 24px;
 
     @media (min-width: $phablet-handheld) {
+      width: span(8 of 12);
+      margin-left: span(2 of 12 wide);
+    }
+
+    @media (min-width: $tablet) {
       width: span(6 of 12);
       margin-left: span(3 of 12 wide);
     }
