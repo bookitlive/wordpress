@@ -141,4 +141,21 @@
   li {
     display: inline-block;
   }
+  
+  a {
+    text-indent: -9999px;
+    width: 24px;
+    height: 24px;
+    display: block;
+
+    &[href*="facebook.com"] {
+      background: url('../images/icon-facebook.png') no-repeat 0 0;
+      background-size: 100%;
+    }
+
+    &[href*="twitter.com"] {
+      background: url('../images/icon-twitter.png') no-repeat 0 0;
+      background-size: 100%;
+    }
+  }
 }
