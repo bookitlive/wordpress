@@ -111,6 +111,7 @@ function display_global_cta() {
     is_singular('post'),
     is_page_template('standard-page.php'),
     is_page_template('industries-landing.php'),
+    is_page(815),
   ]);
 
   return apply_filters('sage/display_global_cta', $display);
