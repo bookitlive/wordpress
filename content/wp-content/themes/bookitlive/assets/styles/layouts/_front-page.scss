@@ -37,12 +37,13 @@
   }
 
   li {
-    font-size: 18px;
+    font-size: 16px;
     color: #bfbfbf;
     font-weight: 300;
     padding: 20px 0;
-    flex-basis: span(3.5 of 12);
+    flex-basis: span(4 of 12);
     border-bottom: 3px solid #d8d8d8;
+    margin-left: 0;
 
     > span {
       display: inline-block;
@@ -52,6 +53,12 @@
     &.swiper-pagination-bullet-active {
       color: $primary-color;
       border-bottom-color: $primary-color;
+    }
+  }
+
+  @media (min-width: $phablet) {
+    li {
+      font-size: 18px;
     }
   }
 }
@@ -94,8 +101,25 @@
     @supports (display: grid) {
       ul {
         display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-gap: 30px;
+        height: 160px;
+        overflow: hidden;
+      }
+    }
+  }
+
+  @media (min-width: $phablet) {
+    li {
+      flex: 1 1 240px;
+    }
+
+    @supports (display: grid) {
+      ul {
         grid-template-columns: repeat(5, 1fr);
         grid-template-rows: 2;
+        grid-gap: 0;
+        height: auto;
       }
     }
   }
@@ -126,6 +150,10 @@
       left: 50%;
       top: 100px;
       bottom: 0;
+      margin-left: -920px;
+    }
+
+    @media (min-width: $phablet) {
       margin-left: -820px;
     }
   }
@@ -139,12 +167,16 @@
     &::after {
       content: '';
       position: absolute;
-      bottom: -180px;
+      bottom: -280px;
       left: 280px;
       display: block;
       width: 430px;
       height: 430px;
       background: url('../images/flourish-rectangle.svg') no-repeat 0 0;
+
+      @media (min-width: $phablet) {
+        bottom: -180px;
+      }
     }
   }
 
@@ -159,13 +191,18 @@
     }
 
     @media (min-width: $phablet-handheld) {
-      width: span(5 of 12);
-      margin-left: span(6 wide);
+      width: span(7 of 12);
+      margin-left: span(4 wide);
 
       h2 {
         font-size: 40px;
         line-height: 48px;
       }
+    }
+
+    @media (min-width: $phablet) {
+      width: span(5 of 12);
+      margin-left: span(6 wide);
     }
   }
 }
@@ -283,8 +320,13 @@
 
     @media (min-width: $phablet-handheld) {
       padding: 80px 45px 45px;
-      width: span(5 of 12);
+      width: span(6 of 12);
+      margin-left: 25px;
+    }
+
+    @media (min-width: $phablet) {
       margin-left: 65px;
+      width: span(5 of 12);
     }
   }
 
