@@ -66,11 +66,14 @@
     margin-top: 16px;
     padding-top: 0;
   }
+
+  .sub-menu {
+    margin-top: 0;
+  }
 }
 
 #menu-footer-third {
   .sub-menu {
-    margin-top: 0;
     column-count: 2;
   }
 }
