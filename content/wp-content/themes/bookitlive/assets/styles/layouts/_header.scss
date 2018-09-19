@@ -174,11 +174,12 @@ body.menu-open {
   @media (min-width: $handheld) and (max-width: $tablet - 1) {
     flex-basis: 100%;
     order: 2;
+    margin-top: 15px;
+    margin-bottom: -15px;
   }
 
   @media (min-width: $handheld) {
     .nav > li {
-
       &.menu-item-has-children {
         padding-left: 30px;
 
@@ -257,7 +258,7 @@ body.menu-open {
 
   @media (min-width: 680px) {
     position: absolute;
-    z-index: 20;
+    z-index: 50;
     visibility: hidden;
     padding-top: 32px;
     top: 92px;
@@ -418,6 +419,12 @@ body.menu-open {
   }
 
   @media (min-width: 680px) {
+    &[aria-expanded="true"] {
+      > span {
+        transform: rotate(-180deg);
+      }
+    }
+
     &:focus {
       outline: none;
 

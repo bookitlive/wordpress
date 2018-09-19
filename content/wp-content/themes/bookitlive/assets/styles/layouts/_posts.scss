@@ -35,9 +35,18 @@
 
 .single {
   .entry-title {
-    font-size: 32px;
-    line-height: 48px;
+    font-size: 24px;
+    line-height: 32px;
     color: $primary-color;
+
+    @media (min-width: $phablet-handheld) {
+      margin-top: -3px;
+    }
+
+    @media (min-width: $phablet) {
+      font-size: 32px;
+      line-height: 48px;
+    }
   }
 }
 
@@ -57,20 +66,34 @@
 
   @media (min-width: $phablet-handheld) {
     &__bd {
-      width: span(8 of 12);
-      margin-left: span(2 wide of 12);
       overflow: hidden;
 
       h2 {
-        width: span(2 of 8);
+        width: span(3);
         float: left;
-        margin-right: gutter(8);
+        margin-right: gutter();
       }
 
       .reviews {
-        width: span(6 of 8);
+        width: span(9);
         float: left;
       }
+    }
+  }
+
+  @media (min-width: $phablet) {
+    &__bd {
+      width: span(8 of 12);
+      margin-left: span(2 wide of 12);
+    }
+
+    h2 {
+      width: span(2 of 8);
+      margin-right: gutter(8);
+    }
+
+    .reviews {
+      width: span(6 of 8);
     }
   }
 }
@@ -93,11 +116,11 @@
 .business-half-blood-prince {
   margin-bottom: 0;
 
-  .content-block__column:first-child {
-    font-size: 24px;
-    line-height: 40px;
-    color: $green;
-  }
+  //.content-block__column:first-child {
+  //  font-size: 24px;
+  //  line-height: 40px;
+  //  color: $green;
+  //}
 }
 
 .specialised-features {

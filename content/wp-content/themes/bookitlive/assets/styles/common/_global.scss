@@ -156,7 +156,7 @@ ol > li {
   line-height: 24px;
   font-weight: 300;
 
-  @media (min-width: $phablet-handheld) {
+  @media (min-width: $phablet) {
     font-size: 20px;
     line-height: 32px;
   }
@@ -167,7 +167,7 @@ ol > li {
   font-size: 18px;
   line-height: 32px;
 
-  @media (min-width: $phablet-handheld) {
+  @media (min-width: $phablet) {
     font-size: 24px;
     line-height: 40px;
   }

@@ -7,7 +7,7 @@
     margin-top: 20px;
     margin-bottom: 20px;
 
-    @media (min-width: $phablet-handheld) {
+    @media (min-width: $phablet) {
       margin-top: 90px;
       margin-bottom: 90px;
     }
@@ -23,8 +23,8 @@
     line-height: 24px;
 
     @media (min-width: $phablet-handheld) {
-      width: span(8 of 12);
-      margin-left: span(2 of 12 wide);
+      width: span(10 of 12);
+      margin-left: span(1 of 12 wide);
     }
 
     @media (min-width: $tablet) {
@@ -274,7 +274,7 @@
       margin-bottom: 0;
     }
 
-    @media (min-width: $phablet-handheld) {
+    @media (min-width: $phablet) {
       width: span(10 of 12);
       margin-left: span(1 wide);
     }
@@ -320,7 +320,7 @@
     z-index: 2;
   }
 
-  @media (min-width: $phablet-handheld) {
+  @media (min-width: $phablet) {
     &__bd {
       width: span(8 of 12);
       margin-left: span(2 wide);
@@ -395,6 +395,16 @@
         padding-left: 0;
       }
 
+      h3,
+      p {
+        margin-left: span(2 wide);
+        margin-right: span(2 wide);
+      }
+    }
+  }
+
+  @media (min-width: $phablet) {
+    .icon-feature-list--vertical {
       .icon-feature-list__icon {
         margin-left: span(2 wide);
       }
@@ -402,7 +412,6 @@
       h3,
       p {
         margin-left: span(3 wide);
-        margin-right: span(2 wide);
       }
     }
   }
@@ -432,7 +441,11 @@
         right: -170px;
       }
     }
+  }
+}
 
+@media (min-width: $phablet) {
+  .what-is-content {
     &__bd {
       width: span(10 of 12);
       margin-left: span(1 wide);

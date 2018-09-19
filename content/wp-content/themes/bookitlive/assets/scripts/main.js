@@ -95,6 +95,15 @@
             });
 
           });
+
+          $(document).mouseup(function (e) {
+            var container = $(".nav-primary");
+
+            if (!container.is(e.target) && container.has(e.target).length === 0) {
+              subMenuParent.find('.sub-menu-toggle').attr('aria-expanded', false);
+              subMenuParent.find('.mega-wrap').attr('aria-hidden', true);
+            }
+          });
         }
 
         var resizeTimer;

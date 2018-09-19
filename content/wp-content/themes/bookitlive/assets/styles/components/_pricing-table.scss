@@ -90,6 +90,12 @@
   }
 }
 
+@media (min-width: $phablet-handheld) and (max-width: $phablet - 1) {
+  .bk-pricing-list {
+    flex-wrap: wrap;
+  }
+}
+
 @media only screen and (min-width: $tablet) {
   .bk-pricing-list {
     margin: 3em 0 0;

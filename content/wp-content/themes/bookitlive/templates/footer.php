@@ -19,8 +19,8 @@ endif
         ?>
 
         <ul class="social">
-          <li><a href="#">Social</a></li>
-          <li><a href="#">Social</a></li>
+          <li><a href="https://www.facebook.com/pages/bookitlive/103528713021412">Facebook</a></li>
+          <li><a href="https://twitter.com/bookitlive">Twitter</a></li>
           <li><a href="#">Social</a></li>
         </ul>
 

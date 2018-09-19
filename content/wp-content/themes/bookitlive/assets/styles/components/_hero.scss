@@ -50,6 +50,15 @@
     }
 
     @media (min-width: $phablet-handheld) {
+      min-height: 260px;
+
+      .single-businesses & {
+        min-height: 360px;
+        background-position: calc(50% - 50px) -150px;
+      }
+    }
+
+    @media (min-width: $phablet) {
       min-height: 460px;
 
       .single-businesses & {

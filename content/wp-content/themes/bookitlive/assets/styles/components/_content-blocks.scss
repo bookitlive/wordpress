@@ -71,21 +71,35 @@
           content: '';
           position: absolute;
           z-index: 1;
-          left: -141px;
-          top: -83px;
-          width: 430px;
-          height: 430px;
+          left: -70px;
+          top: -41px;
+          width: 230px;
+          height: 230px;
           background: url('../images/flourish-rectangle.svg') no-repeat center;
+          background-size: 100%;
         }
       }
 
       &.layout-diamond-last {
         .content-block__image {
           &::before {
-            top: 70px;
+            top: 50px;
             left: auto;
             right: -130px;
           }
+        }
+      }
+    }
+  }
+
+  @media (min-width: $phablet) {
+    &--diamond {
+      .content-block__image {
+        &::before {
+          left: -141px;
+          top: -83px;
+          width: 430px;
+          height: 430px;
         }
       }
     }
@@ -173,6 +187,7 @@
       .intro-block__bd {
         position: absolute;
         top: -70px;
+        left: 0;
       }
     }
   }
@@ -383,6 +398,7 @@
         right: auto;
         margin-bottom: 30px;
         min-height: 0;
+        flex: 1;
       }
     }
   }
@@ -412,6 +428,16 @@
           margin-top: -50px;
           margin-bottom: -70px;
 
+          &::before {
+            top: 29px;
+          }
+        }
+      }
+    }
+
+    @media (min-width: $phablet) {
+      &--diamond {
+        .content-block__image {
           &::before {
             top: 127px;
           }
