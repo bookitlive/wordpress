@@ -17,7 +17,7 @@
             },
             "collapsed": "field_5b8870091829d",
             "min": 0,
-            "max": 6,
+            "max": 9,
             "layout": "table",
             "button_label": "Add Article Summary",
             "sub_fields": [
@@ -123,5 +123,5 @@
     "hide_on_screen": "",
     "active": 0,
     "description": "",
-    "modified": 1536538629
+    "modified": 1537400900
 }
