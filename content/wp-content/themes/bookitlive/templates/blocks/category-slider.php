@@ -13,7 +13,10 @@
        * Display all business type categories as slider
        * List first 6 links in each category.
        */
-      $custom_terms = get_terms('business_type'); ?>
+      $custom_terms = get_terms('business_type');
+      usort($custom_terms, function($a, $b) {
+        return get_field('business_category_sort_order', $a) - get_field('business_category_sort_order', $b);
+      }); ?>
 
       <?php foreach($custom_terms as $custom_term) {
         wp_reset_query();

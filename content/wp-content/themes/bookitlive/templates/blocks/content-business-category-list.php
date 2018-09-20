@@ -11,6 +11,10 @@
       <?php
       $custom_terms = get_terms('business_type');
 
+      usort($custom_terms, function($a, $b) {
+        return get_field('business_category_sort_order', $a) - get_field('business_category_sort_order', $b);
+      });
+
       echo '<ul class="category-nav tab-nav">';
         foreach($custom_terms as $custom_term) {
           wp_reset_query();
@@ -51,7 +55,7 @@
           );
 
           $loopTabs = new WP_Query($tabs_args);
-          $count = 0;
+          $count = 1;
           if ($loopTabs->have_posts()) { ?>
             <section id="<?php echo sanitize_title($custom_term->name); ?>">
             <h4 class="business-category-lists__section-heading"><?php echo $custom_term->name; ?></h4>
@@ -60,10 +64,10 @@
                   <?php
                   while( $loopTabs->have_posts()) : $loopTabs->the_post();
                     echo '<li><a href="'. get_the_permalink() .'">'. get_the_title() .'</a></li>';
-                    $count++;
-                    if($count % 6 === 0) {
+                    if($count % 3 === 0 && $count !== $loopTabs->found_posts) {
                       echo '</ul><ul class="category-list">';
                     }
+                    $count++;
                   endwhile;
                   ?>
                 </ul>

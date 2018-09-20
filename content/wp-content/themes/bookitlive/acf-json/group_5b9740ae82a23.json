@@ -25,6 +25,27 @@
             "max_height": "",
             "max_size": "",
             "mime_types": ""
+        },
+        {
+            "key": "field_5ba330d266cb8",
+            "label": "Sort order",
+            "name": "business_category_sort_order",
+            "type": "number",
+            "instructions": "Numeric value to sort order of categories. Lower number will appear first, larger number last.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "min": "",
+            "max": "",
+            "step": 10
         }
     ],
     "location": [
@@ -44,5 +65,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1536639187
+    "modified": 1537421588
 }

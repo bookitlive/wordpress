@@ -20,6 +20,7 @@ $industry_type = get_field('industry_type');
 
 $business_args = array(
   'post_type' => 'businesses',
+  'posts_per_page' => -1,
   'tax_query' => array(
     array(
       'taxonomy' => 'business_type',
@@ -30,6 +31,7 @@ $business_args = array(
 );
 
 $business_loop = new WP_Query($business_args);
+$count = 1;
 ?>
 
 <?php if ($business_loop->have_posts()) {
@@ -42,11 +44,22 @@ $business_loop = new WP_Query($business_args);
         <h2 class="subhead"><?php echo $industry_type->name; ?> businesses</h2>
       </div>
       <div class="industry-businesses__bd">
-        <ul class="category-list">
-        <?php while($business_loop->have_posts()) : $business_loop->the_post(); ?>
-          <li><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></li>
-        <?php endwhile; ?>
-        </ul>
+        <div class="category-lists">
+          <ul class="category-list">
+          <?php
+          $posts_to_show = 3;
+          if ($business_loop->found_posts > 12) {
+            $posts_to_show = 5;
+          }
+          while($business_loop->have_posts()) : $business_loop->the_post(); ?>
+            <li><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></li>
+            <?php if($count % $posts_to_show === 0 && $count !== $business_loop->found_posts) {
+            echo '</ul><ul class="category-list">';
+            }
+            $count++; ?>
+          <?php endwhile; ?>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
