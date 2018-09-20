@@ -321,6 +321,12 @@
     color: $text-dark;
   }
 
+  @media (max-width: $phablet-handheld-max) {
+    .content-image-callout {
+      margin-bottom: 40px;
+    }
+  }
+
   @media (min-width: $phablet-handheld) {
     display: flex;
 
@@ -377,6 +383,12 @@
     .page-template-industries &,
     .stacked-content-image & {
       @include subhead;
+    }
+  }
+
+  @media (max-width: $phablet-handheld-max) {
+    &__copy {
+      margin-bottom: 20px;
     }
   }
 
