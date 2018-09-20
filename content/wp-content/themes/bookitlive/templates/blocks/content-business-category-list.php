@@ -56,6 +56,10 @@
 
           $loopTabs = new WP_Query($tabs_args);
           $count = 1;
+          $posts_to_show = 3;
+          if ($loopTabs->found_posts > 12) {
+            $posts_to_show = 5;
+          }
           if ($loopTabs->have_posts()) { ?>
             <section id="<?php echo sanitize_title($custom_term->name); ?>">
             <h4 class="business-category-lists__section-heading"><?php echo $custom_term->name; ?></h4>
@@ -64,7 +68,7 @@
                   <?php
                   while( $loopTabs->have_posts()) : $loopTabs->the_post();
                     echo '<li><a href="'. get_the_permalink() .'">'. get_the_title() .'</a></li>';
-                    if($count % 3 === 0 && $count !== $loopTabs->found_posts) {
+                    if($count % $posts_to_show === 0 && $count !== $loopTabs->found_posts) {
                       echo '</ul><ul class="category-list">';
                     }
                     $count++;
