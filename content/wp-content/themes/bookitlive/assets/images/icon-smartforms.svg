@@ -1,0 +1,40 @@
+<svg width="64px" height="64px" viewBox="0 0 64 64" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 51.2 (57519) - http://www.bohemiancoding.com/sketch -->
+    <title>Smart Forms</title>
+    <defs>
+        <polygon id="path-1" points="0 32 32 0 64 32 32 64"></polygon>
+      <filter id="filter-2" width="137.5%" height="137.5%" x="-18.8%" y="-18.8%" filterUnits="objectBoundingBox">
+        <feOffset in="SourceAlpha" result="shadowOffsetOuter1"/>
+        <feGaussianBlur stdDeviation="4" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+        <feColorMatrix values="0 0 0 0 0.696641156 0 0 0 0 0.696641156 0 0 0 0 0.696641156 0 0 0 0.5 0" in="shadowBlurOuter1"/>
+      </filter>
+      <linearGradient id="linearGradient-3" x1="0%" x2="95.958%" y1="0%" y2="100%">
+        <stop stop-color="#EF4123" offset="0%"/>
+        <stop stop-color="#DA1C5C" offset="100%"/>
+      </linearGradient>
+    </defs>
+    <g id="Assets-/-Icons-/-Features-/-9" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Assets-/-Icons-/-Bg">
+            <g id="Path-3">
+                <use fill="black" fill-opacity="1" filter="url(#filter-2)" xlink:href="#path-1"></use>
+                <use fill="#FFFFFF" fill-rule="evenodd" xlink:href="#path-1"></use>
+            </g>
+        </g>
+        <g id="noun_1423850_cc" transform="translate(23.000000, 19.000000)" fill="url(#linearGradient-3)" fill-rule="nonzero">
+            <polygon id="Shape" points="0.594059406 0.6 16.039604 0.6 16.039604 0.9 16.6336634 0.9 16.6336634 0 0 0 0 22.8 0.891089109 22.8 0.891089109 22.2 0.594059406 22.2"></polygon>
+            <rect id="Rectangle-path" x="2.97029703" y="3.6" width="6.53465347" height="1"></rect>
+            <rect id="Rectangle-path" x="2.97029703" y="4.8" width="6.53465347" height="1"></rect>
+            <rect id="Rectangle-path" x="5.94059406" y="7.8" width="10.0990099" height="1"></rect>
+            <path d="M2.97029703,9 L5.34653465,9 L5.34653465,6.6 L2.97029703,6.6 L2.97029703,9 Z M3.56435644,7.2 L4.75247525,7.2 L4.75247525,8.4 L3.56435644,8.4 L3.56435644,7.2 Z" id="Shape"></path>
+            <path d="M2.97029703,12.6 L5.34653465,12.6 L5.34653465,10.2 L2.97029703,10.2 L2.97029703,12.6 Z M3.56435644,10.8 L4.75247525,10.8 L4.75247525,12 L3.56435644,12 L3.56435644,10.8 Z" id="Shape"></path>
+            <path d="M2.97029703,16.2 L5.34653465,16.2 L5.34653465,13.8 L2.97029703,13.8 L2.97029703,16.2 Z M3.56435644,14.4 L4.75247525,14.4 L4.75247525,15.6 L3.56435644,15.6 L3.56435644,14.4 Z" id="Shape"></path>
+            <rect id="Rectangle-path" x="2.97029703" y="18" width="13.0693069" height="1"></rect>
+            <rect id="Rectangle-path" x="2.97029703" y="19.8" width="8.31683168" height="1"></rect>
+            <rect id="Rectangle-path" x="5.94059406" y="15" width="5.66257426" height="1"></rect>
+            <polygon id="Shape" points="16.039604 15 15.7211881 15 15.1271287 15.6 16.039604 15.6"></polygon>
+            <polygon id="Shape" points="15.0867327 11.4 5.94059406 11.4 5.94059406 12 14.490297 12"></polygon>
+            <polygon id="Shape" points="17.2277228 23.4 1.78217822 23.4 1.78217822 1.8 17.2277228 1.8 17.2277228 9.2376 17.8217822 8.6376 17.8217822 1.2 1.18811881 1.2 1.18811881 24 17.8217822 24 17.8217822 12.8784 17.2277228 13.4784"></polygon>
+            <path d="M23.4154455,5.1096 C22.9514853,4.64114167 22.1994058,4.64114167 21.7354455,5.1096 L12.4942574,14.4432 L11.900198,15.0432 L11.900198,16.74 L13.580198,16.74 L14.1742574,16.14 L17.5342574,12.7464 L17.9548515,12.3216 L23.420198,6.8016 C23.8795477,6.33223623 23.8774245,5.57632394 23.4154455,5.1096 Z M13.3330693,16.1496 L12.4942574,16.1496 L12.4942574,15.2904 L16.2748515,11.472 L17.1089109,12.3216 L13.3330693,16.1496 Z M22.9948515,6.3912 L17.529505,11.9112 L16.6930693,11.04 L22.1584158,5.52 C22.3086796,5.36823358 22.5276939,5.30896204 22.732958,5.36451241 C22.9382222,5.42006277 23.0985517,5.58199562 23.1535521,5.78931241 C23.2085524,5.9966292 23.1498677,6.21783358 22.999604,6.3696 L22.9948515,6.3912 Z" id="Shape"></path>
+        </g>
+    </g>
+</svg>
