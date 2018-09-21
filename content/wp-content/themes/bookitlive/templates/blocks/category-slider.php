@@ -23,6 +23,8 @@
         $args = array(
           'post_type' => 'businesses',
           'posts_per_page' => 6,
+          'order' => 'ASC',
+          'orderby' => 'title',
           'tax_query' => array(
             array(
               'taxonomy' => 'business_type',

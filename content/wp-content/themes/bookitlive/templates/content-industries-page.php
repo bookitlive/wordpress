@@ -21,6 +21,8 @@ $industry_type = get_field('industry_type');
 $business_args = array(
   'post_type' => 'businesses',
   'posts_per_page' => -1,
+  'order' => 'ASC',
+  'orderby' => 'title',
   'tax_query' => array(
     array(
       'taxonomy' => 'business_type',
