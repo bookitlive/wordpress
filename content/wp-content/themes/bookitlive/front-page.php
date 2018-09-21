@@ -1,8 +1,6 @@
 <?php while (have_posts()) : the_post(); ?>
   <?php if( have_rows('home_hero') ): ?>
-    <?php while( have_rows('home_hero') ): the_row();
-      $bg_image = get_sub_field('hero_image');
-    ?>
+    <?php while( have_rows('home_hero') ): the_row(); ?>
         <div class="swiper-container hero-slider">
           <!-- Additional required wrapper -->
           <div class="swiper-wrapper">
@@ -15,6 +13,7 @@
                 $has_cta = get_sub_field('hero_call_to_action');
                 $button_text = get_sub_field('hero_button_text');
                 $button_link = get_sub_field('hero_button_link');
+                $bg_image = get_sub_field('hero_image');
 
                 if ($main_heading):
                   ?>
