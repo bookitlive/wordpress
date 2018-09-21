@@ -18,6 +18,7 @@ content/wp-content/cache/*
 content/wp-content/cache/supercache/*
 content/wp-content/plugins/*
 content/wp-content/mu-plugins/*
+content/wp-content/db.php
 
 
 # wp core (as of 4.9.5)
