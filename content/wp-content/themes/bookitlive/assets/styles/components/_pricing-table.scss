@@ -120,7 +120,6 @@
   position: relative;
   z-index: 1;
   padding: 2.5em 1em;
-  pointer-events: none;
   font-size: 14px;
   line-height: 24px;
   color: #fff;
@@ -163,7 +162,6 @@
   .bk-pricing-header {
     height: auto;
     padding: 50px 35px 25px;
-    pointer-events: auto;
     min-height: 280px;
   }
 
