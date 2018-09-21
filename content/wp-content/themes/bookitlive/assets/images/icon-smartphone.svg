@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="b" d="M0 32L32 0l32 32-32 32z"/><filter id="a" width="137.5%" height="137.5%" x="-18.8%" y="-18.8%" filterUnits="objectBoundingBox"><feOffset in="SourceAlpha" result="shadowOffsetOuter1"/><feGaussianBlur stdDeviation="4" in="shadowOffsetOuter1" result="shadowBlurOuter1"/><feColorMatrix values="0 0 0 0 0.696641156 0 0 0 0 0.696641156 0 0 0 0 0.696641156 0 0 0 0.5 0" in="shadowBlurOuter1"/></filter><linearGradient id="c" x1="0%" x2="95.958%" y1="0%" y2="100%"><stop stop-color="#EF4123" offset="0%"/><stop stop-color="#DA1C5C" offset="100%"/></linearGradient></defs><g fill="none" fill-rule="evenodd"><use fill="#000" filter="url(#a)" xlink:href="#b"/><use fill="#FFF" xlink:href="#b"/><g fill="url(#c)" fill-rule="nonzero" transform="translate(24 19)"><path d="M6 4a1 1 0 0 0 1 1h2a1 1 0 1 0 0-2H7a1 1 0 0 0-1 1z"/><path d="M19.349 12.84L15.556 9V2.25c0-1.238-1.001-2.25-2.223-2.25H2.223C1 0 0 1.012 0 2.25V22.5c0 1.237 1 2.25 2.222 2.25h5.556V22.5H2.222V2.25h11.111v17.868L10.81 16.47a1.653 1.653 0 0 0-2.321-.415 1.701 1.701 0 0 0-.41 2.35L14.023 27H20V14.432c0-.621-.248-1.183-.651-1.591z"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <polygon id="b" points="0 32 32 0 64 32 32 64"/>
+    <filter id="a" width="137.5%" height="137.5%" x="-18.8%" y="-18.8%" filterUnits="objectBoundingBox">
+      <feOffset in="SourceAlpha" result="shadowOffsetOuter1"/>
+      <feGaussianBlur stdDeviation="4" in="shadowOffsetOuter1" result="shadowBlurOuter1"/>
+      <feColorMatrix values="0 0 0 0 0.696641156 0 0 0 0 0.696641156 0 0 0 0 0.696641156 0 0 0 0.5 0" in="shadowBlurOuter1"/>
+    </filter>
+    <linearGradient id="c" x1="0%" x2="95.958%" y1="0%" y2="100%">
+      <stop stop-color="#EF4123" offset="0%"/>
+      <stop stop-color="#DA1C5C" offset="100%"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" fill-rule="evenodd">
+    <use fill="black" filter="url(#a)" xlink:href="#b"/>
+    <use fill="#FFFFFF" xlink:href="#b"/>
+    <g fill="url(#c)" fill-rule="nonzero" transform="translate(24 19)">
+      <path d="M6,3.99985001 C6,4.55272236 6.44701118,5 6.999925,5 L9.000075,5 C9.55268882,5 10,4.55272236 10,3.99985001 C10,3.44727764 9.55268882,3 9.000075,3 L6.999925,3 C6.44701118,3 6,3.44727764 6,3.99985001 Z"/>
+      <path d="M19.349,12.8408625 L15.5556667,9.0001125 L15.5556667,2.2501125 C15.5556667,1.011825 14.555,0 13.3333333,0 L2.22233333,0 C1.00033333,0 0,1.011825 0,2.2501125 L0,22.5001125 C0,23.73705 1.00033333,24.7498875 2.22233333,24.7498875 L7.77766667,24.7498875 L7.77766667,22.5001125 L2.22233333,22.5001125 L2.22233333,2.2501125 L13.3333333,2.2501125 L13.3333333,20.118375 L10.8096667,16.4696625 C10.2823333,15.7059 9.24266667,15.520275 8.48866667,16.0552125 C7.73433333,16.5904875 7.552,17.6418 8.07933333,18.405225 L14.0233333,27 L20,27 L20,14.4318375 C20,13.8108375 19.7516667,13.2485625 19.349,12.8408625 Z"/>
+    </g>
+  </g>
+</svg>

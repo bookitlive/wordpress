@@ -19,6 +19,8 @@ var runSequence  = require('run-sequence');
 var sass         = require('gulp-sass');
 var sourcemaps   = require('gulp-sourcemaps');
 var uglify       = require('gulp-uglify');
+var svgmin       = require('gulp-svgmin');
+var pth = require('path');
 
 // See https://github.com/austinpray/asset-builder
 var manifest = require('asset-builder')('./assets/manifest.json');
@@ -230,6 +232,25 @@ gulp.task('images', function() {
     ]))
     .pipe(gulp.dest(path.dist + 'images'))
     .pipe(browserSync.stream());
+});
+
+gulp.task('svg', function() {
+  return gulp.src(path.source + 'images/*.svg')
+    .pipe(svgmin(function getOptions (file) {
+      var prefix = pth.basename(file.relative, pth.extname(file.relative));
+
+      return {
+        plugins: [{
+          removeViewBox: false
+        },{
+          cleanupIDs: {
+            prefix: prefix + '-',
+            minify: true
+          }
+        }]
+      }
+    }))
+    .pipe(gulp.dest(path.dist + 'images'));
 });
 
 // ### JSHint

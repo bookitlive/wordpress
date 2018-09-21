@@ -56,6 +56,7 @@
     "wiredep": "^4.0.0"
   },
   "dependencies": {
+    "gulp-svgmin": "^2.1.0",
     "susy": "^3.0.5",
     "vital-css": "^2.2.1"
   }

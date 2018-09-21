@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="50" height="57"><defs><linearGradient id="a" x1="50%" x2="50%" y1="0%" y2="100%"><stop stop-color="#EF4123" offset="0%"/><stop stop-color="#DA1C5C" offset="100%"/></linearGradient></defs><path fill="url(#a)" fill-rule="evenodd" d="M1333.8 49.113h8.8v17.6H1325v-8.8h8.8v-8.8zm26.4 8.8h8.8v35.2h-35.2v-17.6h8.8v8.8h17.6v-17.6h-8.8v-8.8h8.8z" style="mix-blend-mode:multiply" transform="rotate(45 741.527 -1547.682)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="50" height="57" viewBox="0 0 50 57">
+  <defs>
+    <linearGradient id="a" x1="50%" x2="50%" y1="0%" y2="100%">
+      <stop stop-color="#EF4123" offset="0%"/>
+      <stop stop-color="#DA1C5C" offset="100%"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#a)" fill-rule="evenodd" d="M1333.8,49.1126984 L1342.6,49.1126984 L1342.6,57.9129547 L1342.6,66.7126984 L1333.8,66.7126984 L1325,66.7126984 L1325,57.9129547 L1333.8,57.9129547 L1333.8,49.1126984 Z M1360.19987,57.9126984 L1369,57.9126984 L1369,93.1126984 L1360.19987,93.1126984 L1351.39974,93.1126984 L1342.60013,93.1126984 L1333.8,93.1126984 L1333.8,84.3129547 L1333.8,75.5126984 L1342.60013,75.5126984 L1342.60013,84.3129547 L1351.39974,84.3129547 L1360.19987,84.3129547 L1360.19987,75.5126984 L1360.19987,66.7129547 L1351.39974,66.7129547 L1351.39974,57.9126984 L1360.19987,57.9126984 Z" style="mix-blend-mode:multiply" transform="rotate(45 741.527 -1547.682)"/>
+</svg>
