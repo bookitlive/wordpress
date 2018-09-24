@@ -557,3 +557,29 @@
     }
   }
 }
+
+.in-content-cta {
+  //background: $primary-color linear-gradient(to right, #ee4995 0%, #d9235c 95%);
+  background: linear-gradient(to right, #ee4995 0%, #d9235c 100%);
+  margin-top: 90px;
+  margin-bottom: 90px;
+
+  .container {
+    background: transparent url('../images/logomark-lg-blend.svg') no-repeat right 200px bottom -160px;
+    background-size: 450px;
+  }
+
+  &__bd {
+    padding-top: 90px;
+    padding-bottom: 90px;
+    text-align: center;
+    color: #fff;
+
+    @media (min-width: $phablet-handheld) {
+      width: span(8 of 12);
+      margin-left: span(2 wide);
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+  }
+}
