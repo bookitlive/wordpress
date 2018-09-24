@@ -29,6 +29,9 @@
   @media (max-width: $handheld) {
     .container {
       background: url('../images/logomark.svg') no-repeat top 20px right 50%;
+      display: flex;
+      flex-direction: column;
+      padding-top: 100px;
     }
   }
 }
@@ -36,6 +39,18 @@
 .copyright {
   margin-bottom: 25px;
   margin-top: 25px;
+
+  @media (max-width: $handheld) {
+    order: 2;
+
+    ~ .btn-to-top {
+      display: none;
+    }
+
+    border-top: 1px solid $gray-light;
+    text-align: center;
+    padding-top: 20px;
+  }
 
   @media (min-width: $phablet) {
     width: span(10 of 12);
@@ -90,6 +105,37 @@
 }
 
 .footer-menu {
+  @media (max-width: $phablet-handheld-max) {
+    &__top-level {
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+
+      .social {
+        margin: 20px 0;
+
+        li {
+          margin: 0 10px;
+        }
+      }
+
+      [id="menu-footer-first"] {
+        order: 2;
+        margin: 0;
+      }
+
+      [id="menu-footer-second"] {
+        order: 3;
+        margin: 0;
+      }
+    }
+
+    &__features,
+    &__industries {
+      display: none;
+    }
+  }
+
   @media (min-width: $phablet-handheld) {
     &__top-level {
       float: left;
@@ -155,6 +201,11 @@
 
     &[href*="twitter.com"] {
       background: url('../images/icon-twitter.png') no-repeat 0 0;
+      background-size: 100%;
+    }
+
+    &[href*="linkedin.com"] {
+      background: url('../images/icon-linkedin.png') no-repeat 0 0;
       background-size: 100%;
     }
   }

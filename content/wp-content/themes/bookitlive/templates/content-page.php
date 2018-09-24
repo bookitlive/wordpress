@@ -11,7 +11,9 @@
 <div class="form-wrap">
   <div class="container">
     <div class="form-wrap__bd">
-    <h2 class="subhead">Send us a Message</h2>
+      <?php if( is_page(139) ): // Contact page ?>
+      <h2 class="subhead">Send us a Message</h2>
+      <?php endif; ?>
     <?php echo do_shortcode('[gravityform id="'. (int)get_field('form_id') .'" title="false" description="false"]'); ?>
     </div>
   </div>
