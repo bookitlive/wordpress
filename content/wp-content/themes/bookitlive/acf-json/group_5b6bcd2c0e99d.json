@@ -405,6 +405,11 @@
                 "param": "page_template",
                 "operator": "!=",
                 "value": "who-uses-bookitlive.php"
+            },
+            {
+                "param": "page_template",
+                "operator": "!=",
+                "value": "forms.php"
             }
         ]
     ],
@@ -418,5 +423,5 @@
     ],
     "active": 1,
     "description": "",
-    "modified": 1536882713
+    "modified": 1537747184
 }

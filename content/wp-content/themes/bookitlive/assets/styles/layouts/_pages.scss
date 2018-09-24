@@ -281,8 +281,22 @@
   }
 }
 
-// About
+// Forms pages
 // -------------------------------------------------------------
+
+.page-template-forms {
+  h2 {
+    @include subhead;
+  }
+
+  .main-content {
+    margin: 50px 0;
+  }
+
+  .form-wrap {
+    margin-top: 50px;
+  }
+}
 
 // Industry sub
 // -------------------------------------------------------------
@@ -484,8 +498,9 @@
     box-shadow: 0 0 16px rgba(178, 178, 178, 0.5);
     padding: 60px span(1 wide of 8);
 
-    input:not([type="submit"]),
-    select {
+    input:not([type="submit"]):not([type="checkbox"]),
+    select,
+    textarea {
       display: block;
       width: 100%;
       font-size: 14px;
@@ -493,13 +508,29 @@
     }
 
     .gfield_label,
-    label {
+    .ginput_complex label {
       @include sr-only;
     }
 
     .gform_fields {
-      display: flex;
-      flex-wrap: wrap;
+      @supports (display: grid) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-gap: 0 24px;
+      }
+
+      [id="field_2_3"],
+      [id="field_2_8"],
+      [id="field_2_12"],
+      [id="field_2_16"],
+      [id="field_2_18"],
+      [id="field_2_11"] {
+        grid-column: 1/-1;
+      }
+
+      .gform_hidden {
+        display: none;
+      }
     }
 
     .gfield {
@@ -507,18 +538,21 @@
       margin-bottom: 30px;
     }
 
-    .gfield:not([id="field_2_3"]):not([id="field_2_8"]) {
-      flex-basis: calc(50% - 12px);
-    }
+    [id="field_2_12"] .ginput_complex {
+      display: flex;
+      flex-wrap: wrap;
 
-    .gfield:not([id="field_2_8"]) {
-      &:nth-child(2),
-      &:nth-child(2n + 5) {
-        margin-left: 24px;
+      > span {
+        display: block;
+        flex: 1;
+
+        & + span {
+          margin-left: 24px;
+        }
       }
     }
 
-    .ginput_complex {
+    [id="field_2_8"] .ginput_complex {
       display: flex;
       flex-wrap: wrap;
 
@@ -533,6 +567,14 @@
           &:not(:nth-child(2)) {
             margin-left: 24px;
           }
+        }
+
+        &:nth-child(5) {
+          flex-basis: 50%;
+        }
+
+        &:nth-child(6) {
+          flex: 1;
         }
       }
     }

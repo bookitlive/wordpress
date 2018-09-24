@@ -181,6 +181,11 @@
                 "param": "page",
                 "operator": "!=",
                 "value": "189"
+            },
+            {
+                "param": "page_template",
+                "operator": "!=",
+                "value": "forms.php"
             }
         ]
     ],
@@ -192,5 +197,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1536212684
+    "modified": 1537747166
 }
