@@ -43,7 +43,7 @@
                 <span class="card__icon">
                   <?php echo inline_svg($cat_icon); ?>
                 </span>
-                <h4 class="card__heading"><?php echo $custom_term->name; ?></h4>
+                <h3 class="card__heading"><?php echo $custom_term->name; ?></h3>
               </header>
               <div class="card__bd">
                 <ul>
