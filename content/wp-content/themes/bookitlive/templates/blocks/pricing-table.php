@@ -17,7 +17,7 @@
                 <?php endif; ?>
               </div>
 
-              <a class="bk-select btn solid green" href="<?php the_sub_field('pricing_button_link'); ?>"><?php the_sub_field('pricing_button_text'); ?></a>
+              <a class="bk-select btn solid green" href="<?php echo get_sub_field('pricing_button_link')['url']; ?>"><?php the_sub_field('pricing_button_text'); ?></a>
             </header> <!-- .bk-pricing-header -->
 
             <div class="bk-pricing-body">
