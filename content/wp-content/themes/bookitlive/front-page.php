@@ -53,7 +53,7 @@
   $brand_images = get_field('brands');
 
   if ($brand_images): ?>
-  <section class="brand-logos">
+  <div class="brand-logos">
     <div class="container">
       <ul>
         <?php foreach ($brand_images as $image): ?>
@@ -67,7 +67,7 @@
         <?php endforeach; ?>
       </ul>
     </div>
-  </section>
+  </div>
   <?php endif; ?>
 
   <?php if( have_rows('home_features') ): ?>

@@ -199,3 +199,6 @@ ol > li {
   height: 100%;
 }
 
+a[href="#"] {
+  outline: 5px solid yellow;
+}
