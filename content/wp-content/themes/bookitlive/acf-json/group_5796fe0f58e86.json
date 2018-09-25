@@ -191,17 +191,16 @@
                     "key": "field_5797efe467d60",
                     "label": "Button link",
                     "name": "pricing_button_link",
-                    "type": "url",
+                    "type": "link",
                     "instructions": "",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": 50,
+                        "width": "50",
                         "class": "",
                         "id": ""
                     },
-                    "default_value": "",
-                    "placeholder": ""
+                    "return_format": "array"
                 }
             ]
         }
@@ -223,5 +222,5 @@
     "hide_on_screen": "",
     "active": 1,
     "description": "",
-    "modified": 1534809129
+    "modified": 1537841133
 }
