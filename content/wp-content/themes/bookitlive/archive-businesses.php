@@ -20,11 +20,16 @@
     <div class="business-archive-list">
     <?php
     $custom_terms = get_terms('business_type');
+    usort($custom_terms, function($a, $b) {
+      return get_field('business_category_sort_order', $a) - get_field('business_category_sort_order', $b);
+    });
     foreach($custom_terms as $custom_term) {
       wp_reset_query();
       $tabs_args = array(
         'post_type' => 'businesses',
         'posts_per_page' => -1,
+        'order' => 'ASC',
+        'orderby' => 'title',
         'tax_query' => array(
           array(
             'taxonomy' => 'business_type',
