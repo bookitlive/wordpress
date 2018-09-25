@@ -37,7 +37,7 @@
       if (isset($trial_btn)) {
         $has_cta = true;
         $button_text = 'Free Trial';
-        $button_link = array('url' => '#');
+        $button_link = array('url' => get_permalink(71) );
       }
 
       if ($variation === 'left') {
