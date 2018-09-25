@@ -19,8 +19,8 @@
 
           <article>
             <div class="article-summary__img">
-              <a href="<?php echo $article_block_link['url']; ?>" title="Learn more about <?php echo $article_block_title; ?>">
-                <img src="<?php echo $article_block_image['url']; ?>" alt="<?php echo $article_block_image['alt']; ?>">
+              <a href="<?php echo $article_block_link['url']; ?>">
+                <img src="<?php echo $article_block_image['url']; ?>" alt="<?php echo $article_block_image['alt']; ?> Learn more about <?php echo $article_block_title; ?>">
               </a>
             </div>
             <div class="article-summary__content">
