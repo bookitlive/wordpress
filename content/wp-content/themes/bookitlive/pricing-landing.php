@@ -6,6 +6,11 @@
 
 <?php while (have_posts()) : the_post(); ?>
   <?php get_template_part('templates/content', 'page'); ?>
+
+  <div class="country-selector">
+    <?php echo do_shortcode('[gravityform id="5" title="false" description="false"]'); ?>
+  </div>
+
   <?php get_template_part('templates/blocks/pricing', 'table'); ?>
 
   <?php if( have_rows('support_features') ): ?>

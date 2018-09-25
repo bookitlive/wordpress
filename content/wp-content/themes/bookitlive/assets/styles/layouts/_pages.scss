@@ -281,6 +281,26 @@
   }
 }
 
+.country-selector {
+  text-align: right;
+
+  label {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 24px;
+  }
+  
+  .ginput_container_select {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  @media (min-width: $phablet) {
+    width: span(10 of 12);
+    margin-left: span(1 wide);
+  }
+}
+
 // Forms pages
 // -------------------------------------------------------------
 
