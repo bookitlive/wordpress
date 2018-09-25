@@ -2,7 +2,7 @@
 // -------------------------------------------------------------
 .blog,
 .single-post,
-.archive {
+.archive:not(.post-type-archive) {
   .content {
     margin-top: 20px;
     margin-bottom: 20px;
@@ -599,4 +599,12 @@
       }
     }
   }
+}
+
+.business-archive-list {
+  margin-top: 90px;
+  margin-bottom: 90px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-gap: 90px 24px;
 }
