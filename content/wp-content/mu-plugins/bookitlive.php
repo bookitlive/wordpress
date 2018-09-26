@@ -443,6 +443,8 @@ function bookitlive_dropdown_options( $form )
 				'value' => null,
 			]];
 			foreach ($data as $industry) {
+				if (!$industry->name) continue;
+
 				$options[] = [
 					'text' => $industry->name,
 					'value' => $industry->id,
@@ -475,7 +477,7 @@ function bookitlive_dropdown_options( $form )
 
 // --- Yoast SEO Hooks ====== ======
 
-//
+// add generated provider sitemap links
 add_filter( 'wpseo_sitemap_index', 'bookitlive_provider_sitemap_xml_ref' );
 
 function bookitlive_provider_sitemap_xml_ref()
