@@ -92,6 +92,14 @@ function bookitlive_swap_field_name($content, $field, $value, $lead_id, $form_id
 {
 	if (!defined('WP_PROXYURL')) return $content;
 
+	// get form. do name replacement if targetting codeigniter
+	static $form_target_app_cache = [];
+	if (!array_key_exists($form_id, $form_target_app_cache)) {
+		$form = GFAPI::get_form($form_id);
+		$form_target_app_cache[$form_id] = preg_match('#target-app#i', $form['cssClass']);
+	}
+	if (!$form_target_app_cache[$form_id]) return $content;
+
 	// if field has a "Parameter Name" value set, swap field name
 	$hasInputName = (!empty($field->inputName)
 		|| $field instanceof GF_Field_CreditCard
@@ -172,11 +180,130 @@ function bookitlive_swap_field_name($content, $field, $value, $lead_id, $form_id
 }
 
 
+// country selector on pricing page to change locale and update on-page price options
+add_action( 'gform_register_init_scripts', 'bookitlive_pricing_update' );
+function bookitlive_pricing_update( $form )
+{
+	if (!defined('WP_PROXYURL')) return;
+	if (!preg_match('#pricing-app#i', $form['cssClass'])) return;
+
+	// add on change event against country selector
+	foreach ($form['fields'] as $field) {
+		if (!($field instanceof GF_Field_Select)) continue;
+		if ($field->inputName != 'country') continue;
+
+		$field_id = sprintf('input_%d_%d', $form['id'], $field->id);
+
+		$script = '
+(function($){
+  $.getJSON("' . WP_PROXYURL . '/api/pricing").done(function(json){
+    if (!json.country || !json.price) return;
+
+	var $sel = $("#' . $field_id . '");
+    $sel.on("change keyup", function(){
+      var val = $(this).val();
+      var meta = json.country[val];
+      if (!val || !meta || !json.price[meta.currency]) return;
+      
+      $.ajax("' . WP_PROXYURL . '/switchlocale", {
+        type: "POST",
+        data: { current_locale: val }
+      });
+
+      $(".bk-currency").html(meta.currency + meta.symbol);
+
+      $.each(["lite", "regular", "premium"], function(i, type) {
+        var cost = json.price[meta.currency][type].split(meta.separator);
+        var $planCol = $(".bk-pricing-list > li:nth-child(" + ++i + ")");
+        $(".bk-value", $planCol).html(cost.shift());
+        //$("sup", $planCol).html(cost.pop());
+      });
+    })
+    $sel.val($sel.val() || json.locale);
+    $sel.change();
+  });
+})(jQuery);
+';
+		GFFormDisplay::add_init_script( $form['id'], 'update_pricing', GFFormDisplay::ON_PAGE_RENDER, $script );
+		break;	// only add it once
+	}
+}
+
+
+// country selector on signup page to limit timezone options
+add_action( 'gform_register_init_scripts', 'bookitlive_timezone_limiter' );
+function bookitlive_timezone_limiter( $form )
+{
+	if (!defined('WP_PROXYURL')) return;
+	if (!preg_match('#target-app#i', $form['cssClass'])) return;
+
+	// gather on-page field id's for timezone + country drop-downs
+	$timezone_field_id = $country_field_id = null;
+	foreach ($form['fields'] as $field) {
+
+		if ($field instanceof GF_Field_Select) {
+			if ($field->inputName == 'timezone') {
+				$timezone_field_id = sprintf('input_%d_%d', $form['id'], $field->id);
+
+			} elseif ($field->inputName == 'country') {
+				$country_field_id = sprintf('input_%d_%d', $form['id'], $field->id);
+			}
+
+			// country may be in compound address field
+		} elseif ($field instanceof GF_Field_Address) {
+			foreach ($field->inputs as $input) {
+				if ($input['name'] == 'country') {
+					$country_field_id = sprintf('input_%d_%s', $form['id'], str_replace('.', '_', $input['id']));
+				}
+			}
+		}
+	}
+	if (!$timezone_field_id
+		|| !$country_field_id)
+	{
+		return;
+	}
+
+	$script = '
+(function($){
+  $.getJSON("' . WP_PROXYURL . '/api/pricing").done(function(json){
+    if (!json.country || !json.price) return;
+
+    var $cty = $("#' . $country_field_id . '");
+    var $tmz = $("#' . $timezone_field_id . '");
+
+    $cty.on("change keyup", function(){
+      var val = $(this).val();
+      var meta = json.country[val];
+      if (!val || !meta || !json.price[meta.currency]) return;
+
+      var tmz = $tmz.val();
+      $("option", $tmz).each(function(){
+        var $opt = $(this);
+        var tz = $opt.attr("value");
+        var disabled = (tz && $.inArray(tz, meta.timezone) < 0);
+
+        $opt.prop("disabled", disabled)
+          .attr("style", disabled ? "display: none" : "");
+        if (disabled) tmz = "";
+      });
+      $tmz.val(tmz);
+    });
+    $cty.val($cty.val() || json.locale)
+    $cty.change();
+  });
+})(jQuery);
+';
+	GFFormDisplay::add_init_script( $form['id'], 'update_pricing', GFFormDisplay::ON_PAGE_RENDER, $script );
+}
+
+
 // inject validation errors submitted via codeigniter
 add_filter( 'gform_field_validation', 'bookitlive_codeigniter_validation', 10, 4 );
 function bookitlive_codeigniter_validation( $result, $value, $form, $field )
 {
 	if (!defined('WP_PROXYURL')) return $result;
+	if (!preg_match('#target-app#i', $form['cssClass'])) return $result;
 
 	// if no errors submitted for field, clear validation. errors _only_ from bookitlive
 	$message = [];
@@ -209,6 +336,7 @@ add_filter( 'gform_pre_render', 'bookitlive_prefill_submitted', 20, 4 );
 function bookitlive_prefill_submitted( $form )
 {
 	if (!defined('WP_PROXYURL')) return $form;
+	if (!preg_match('#target-app#i', $form['cssClass'])) return $form;
 
 	// don't override anything if form hasn't been submitted
 	if (!array_key_exists('gform_unique_id', $_POST)) return $form;
@@ -300,20 +428,20 @@ add_filter( 'gform_pre_render', 'bookitlive_dropdown_options', 10, 4 );
 function bookitlive_dropdown_options( $form )
 {
 	if (!defined('WP_PROXYURL')) return $form;
+	if (!preg_match('#target-app#i', $form['cssClass'])) return $form;
 
 	// swap in options for country, industry, and timezones
 	foreach ($form['fields'] as $field) {
-		if ($field->type != 'select'
-			|| !in_array($field->inputName, ['industryid', 'timezone']))
-		{
-			continue;
-		}
+		if ($field->type != 'select') continue;
 
 		if ($field->inputName == 'industryid') {
 			// grab list of industries from bookitlive endpoint
 			$data = bookitlive_api('/industry');
 
-			$options = [];
+			$options = [[
+				'text' => 'Please select Industry...',
+				'value' => null,
+			]];
 			foreach ($data as $industry) {
 				$options[] = [
 					'text' => $industry->name,
