@@ -304,6 +304,8 @@
   @media (min-width: $phablet-handheld) {
     li {
       flex: 0 1 span(5 of 10);
+      /* IE11 fix */
+      max-width: span(5 of 10);
 
       &:nth-child(2n-1) {
         margin-right: gutter();
@@ -410,7 +412,7 @@
         right: auto;
         margin-bottom: 30px;
         min-height: 0;
-        flex: 1;
+        flex: 1 0 auto;
       }
     }
   }
