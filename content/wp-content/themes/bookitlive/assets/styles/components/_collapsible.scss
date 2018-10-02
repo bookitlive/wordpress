@@ -25,6 +25,7 @@
     margin: 0;
     width: 100%;
     text-align: left;
+    background: none;
 
     > span {
       background: url('../images/plus.svg') no-repeat 3px 5px;
@@ -43,6 +44,5 @@
         background-color: tint($primary-color, 95%);
       }
     }
-
   }
 }

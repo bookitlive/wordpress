@@ -28,21 +28,20 @@
 
       a:not([aria-selected="true"]) {
         svg {
-          .gov-cls-3,
-          .acc-cls-4,
-          .acc-cls-6,
-          .uni-cls-4,
-          .cls-4,
-          .cls-6,
-          .tour-cls-3,
-          .tour-cls-4,
-          .tour-cls-5,
-          .tour-cls-6,
-          .tour-cls-7,
-          path[fill="url(#d)"],
-          path[fill="url(#g)"],
-          path[fill="url(#sport-d)"],
-          #Group-10 path {
+          [fill="url(#icon-activities-tours-a)"],
+          [fill="url(#icon-activities-tours-c)"],
+          [fill="url(#icon-activities-tours-d)"],
+          [fill="url(#icon-activities-tours-e)"],
+          [fill="url(#icon-activities-tours-f)"],
+          [fill="url(#uni-linear-gradient)"],
+          [fill="url(#icon-trainer-c)"],
+          [fill="url(#icon-maintenance-repairs-d)"],
+          [fill="url(#icon-maintenance-repairs-g)"],
+          [fill="url(#icon-maintenance-repairs-j)"],
+          [fill="url(#finance-linear-gradient)"],
+          [fill="url(#finance-linear-gradient-2)"],
+          [fill="url(#icon-health-d)"],
+          [fill="url(#icon-health-f)"] {
             fill: #c8c8c8;
           }
         }
