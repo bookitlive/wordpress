@@ -239,16 +239,16 @@ gulp.task('svg', function() {
     .pipe(svgmin(function getOptions (file) {
       var prefix = pth.basename(file.relative, pth.extname(file.relative));
 
-      return {
+      return ({
         plugins: [{
           removeViewBox: false
-        },{
+        }, {
           cleanupIDs: {
             prefix: prefix + '-',
             minify: true
           }
         }]
-      }
+      });
     }))
     .pipe(gulp.dest(path.dist + 'images'));
 });

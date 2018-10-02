@@ -115,6 +115,11 @@
     @media (min-width: $phablet) {
       font-size: 48px;
       line-height: 64px;
+
+      .home & {
+        font-size: 42px;
+        line-height: 56px;
+      }
     }
   }
 

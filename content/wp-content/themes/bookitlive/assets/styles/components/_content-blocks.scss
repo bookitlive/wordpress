@@ -222,7 +222,7 @@
     line-height: 24px;
     display: flex;
     flex-direction: column;
-    flex: 1;
+    flex: 1 1 auto;
 
     h3 {
       color: $primary-color;

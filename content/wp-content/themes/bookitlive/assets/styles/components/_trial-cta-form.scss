@@ -1,23 +1,6 @@
 .trial-cta-form {
   position: relative;
-  background: #f1fdfd;
-
-  //::-webkit-input-placeholder { /* Chrome/Opera/Safari */
-  //  color: white;
-  //  opacity: 1;
-  //}
-  //::-moz-placeholder { /* Firefox 19+ */
-  //  color: white;
-  //  opacity: 1;
-  //}
-  //:-ms-input-placeholder { /* IE 10+ */
-  //  color: white;
-  //  opacity: 1;
-  //}
-  //:-moz-placeholder { /* Firefox 18- */
-  //  color: white;
-  //  opacity: 1;
-  //}
+  background: #da1c5c linear-gradient(to right, #da1c5c 50%, #f1fdfd 50%, #f1fdfd 100%);
 
   &::before {
     content: '';
@@ -26,7 +9,7 @@
     top: 0;
     bottom: 0;
     right: 0;
-    background-image: linear-gradient(to bottom right, #ef4123 0%, #da1c5c 100%);
+    background-image: linear-gradient(to bottom right, #ef4123 0, #da1c5c);
     display: block;
 
     @media (min-width: $phablet) {
@@ -38,14 +21,18 @@
     @media (min-width: $phablet) {
       display: flex;
       position: relative;
+      align-items: center;
 
       &::after {
         content: '';
-        position: absolute;
-        width: 754px;
-        height: 564px;
+        position: relative;
+        flex: 0 1 span(6 of 12);
+        margin-left: span(1 wide);
+        height: 40vw;
+        max-height: 564px;
         display: block;
         background: url('../images/cta-computer.png') no-repeat right 10px;
+        background-size: contain;
         right: -50px;
       }
     }
@@ -74,33 +61,11 @@
     font-size: 18px;
     line-height: 24px;
 
-    //br {
-    //  display: none;
-    //}
-
     @media (min-width: $phablet-handheld) {
       font-size: 32px;
       line-height: 48px;
-
-      br {
-        display: inherit;
-      }
     }
   }
-
-  //input,
-  //select,
-  //textarea {
-  //  border-color: #fff;
-  //  color: #fff;
-  //
-  //  &:hover,
-  //  &:focus {
-  //    background-color: transparent;
-  //    border-color: #fff;
-  //    outline: none;
-  //  }
-  //}
 
   .btn.white {
     max-width: 120px;
