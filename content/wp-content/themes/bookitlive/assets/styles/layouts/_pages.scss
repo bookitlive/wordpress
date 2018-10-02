@@ -677,6 +677,11 @@
 
   thead td {
     font-size: 18px;
+    padding: 14px 5px;
+  }
+
+  tbody td {
     padding: 10px 5px;
+    border-bottom: 1px solid $gray-light;
   }
 }
