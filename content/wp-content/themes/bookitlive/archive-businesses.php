@@ -44,7 +44,7 @@
       if ($businessLoop->have_posts()) {
         $cat_icon = get_field('business_category_icon', $custom_term);
         ?>
-        <div class="card">
+        <div id="business-<?php echo sanitize_title($custom_term->name); ?>" class="card">
           <header class="card__hd">
             <span class="card__icon">
               <?php echo inline_svg($cat_icon); ?>

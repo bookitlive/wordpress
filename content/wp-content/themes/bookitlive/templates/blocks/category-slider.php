@@ -52,6 +52,9 @@
                 <?php endwhile; ?>
                 </ul>
               </div>
+              <div class="card__ft">
+                <a href="<?php echo get_post_type_archive_link('businesses'); ?>/#business-<?php echo sanitize_title($custom_term->name); ?>">View more</a>
+              </div>
             </div>
           </div>
         <?php

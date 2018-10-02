@@ -604,7 +604,18 @@
 .business-archive-list {
   margin-top: 90px;
   margin-bottom: 90px;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  grid-gap: 90px 24px;
+
+  .card {
+    margin-bottom: 90px;
+  }
+
+  @media (min-width: $phablet-handheld) {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-gap: 90px 24px;
+
+    .card {
+      margin-bottom: 0;
+    }
+  }
 }

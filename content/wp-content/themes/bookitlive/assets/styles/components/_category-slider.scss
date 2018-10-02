@@ -46,11 +46,17 @@
       a {
         color: $gray-medium;
 
-        &:hover ,
+        &:hover,
         &:focus {
           color: $text;
         }
       }
     }
+  }
+
+  &__ft {
+    font-size: 14px;
+    padding-top: 10px;
+    margin-bottom: -10px;
   }
 }
