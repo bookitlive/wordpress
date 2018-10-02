@@ -668,9 +668,15 @@
 #results {
   table {
     width: 100%;
+    font-size: 14px;
   }
 
   td {
     padding: 5px;
+  }
+
+  thead td {
+    font-size: 18px;
+    padding: 10px 5px;
   }
 }
