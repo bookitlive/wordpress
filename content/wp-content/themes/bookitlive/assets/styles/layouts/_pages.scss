@@ -619,3 +619,58 @@
     }
   }
 }
+
+
+// Search
+.search-app {
+  padding: 20px 40px;
+  box-shadow: 0 0 16px rgba(178, 178, 178, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+
+  .gfield {
+    display: flex;
+    align-items: center;
+  }
+
+  .ginput_container {
+    flex: 1;
+  }
+
+  .gfield_label {
+    display: inline-block;
+
+    & + div {
+      display: inline-block;
+      margin-left: 10px;
+      margin-right: 20px;
+
+      input {
+        min-height: 2.7em!important;
+        min-width: 200px;
+        width: 100%;
+      }
+    }
+  }
+
+  .gform_body {
+    flex: 1;
+  }
+
+  .gform_body,
+  .gform_footer {
+    display: inline-block;
+  }
+}
+
+#results {
+  table {
+    width: 100%;
+  }
+
+  td {
+    padding: 5px;
+  }
+}
