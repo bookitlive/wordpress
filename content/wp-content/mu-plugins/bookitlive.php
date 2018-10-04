@@ -285,7 +285,7 @@ function bookitlive_timezone_limiter( $form )
 
         $opt.prop("disabled", disabled)
           .attr("style", disabled ? "display: none" : "");
-        if (disabled) tmz = "";
+        if (disabled && tz == tmz) tmz = "";
       });
       $tmz.val(tmz);
     });
@@ -297,6 +297,69 @@ function bookitlive_timezone_limiter( $form )
 	GFFormDisplay::add_init_script( $form['id'], 'update_pricing', GFFormDisplay::ON_PAGE_RENDER, $script );
 }
 
+
+// search page ajax callback search
+add_action( 'gform_register_init_scripts', 'bookitlive_provider_search' );
+function bookitlive_provider_search( $form )
+{
+	if (!defined('WP_PROXYURL')) return;
+	if (!preg_match('#search-app#i', $form['cssClass'])) return;
+
+	// add on change event against country selector
+	foreach ($form['fields'] as $field) {
+		if (!($field instanceof GF_Field_Text)) continue;
+		if ($field->inputName != 'q') continue;
+		$field_id = sprintf('input_%d_%d', $form['id'], $field->id);
+
+		$script = '
+(function($){
+  var $result = $("#results");
+  function search(name, page)
+  {
+    if ($("table", $result).length == 0) {
+      $result.html("<div><table><thead></thead><tbody></tbody><tfoot></tfoot></table></div>");
+    }
+    $result.children("div").prepend("<span class=\"load\"></span>");
+    $.getJSON("' . WP_PROXYURL .'/api/business", { name: name, page: page || 1 })
+      .done(function(json){
+        window["gf_submitting_' . $form['id']. '"] = false;
+        $("thead, tbody, tfoot", $result).html("");
+
+        $("thead", $result).html("<tr><td>We found " + (json.total || 0) + " search results for &quot;" + json.name + "&quot;.</td></tr>");
+        if (!json.name || !json.results || !json.results.length) return;
+
+        var rows = [];
+        $.each(json.results, function(i, data){
+          var address = [data.address, data.address2, data.suburb + " " + data.postcode].filter(function(curr){ return curr || false; });
+          rows.push($("<tr></tr>")
+            .append($("<td></td>").append($("<a></a>").html(data.name).attr("href", "' . WP_PROXYURL . '")))
+            .append($("<td></td>").append($("<address></address>").html(address.join("<br />")).attr("href", "' . WP_PROXYURL . '")))
+            .append($("<td></td>").append($("<a></a>").html("book").attr("href", "' . WP_PROXYURL .'/book" + data.url_stem)))
+            .append($("<td></td>").append($("<a></a>").html("info").attr("href", "' . WP_PROXYURL .'/" + data.url_stem)))
+          );
+        });
+        $("tbody", $result).append(rows);
+
+        var pagination = [];
+        for (i = 1; (i - 1) * json.limit < json.total; ++i) {
+          pagination.push($("<a></a>").html(i).attr("href", "#results").data("name", json.name).data("page", i).click(function(){ search($(this).data("name"), $(this).data("page")); }));
+        }
+        $("tfoot", $result).append($("<tr></tr>").append($("<td></td>").append(pagination)));
+      }).always(function () { $(".load").hide(); });
+    return false;
+  };
+
+  var $fld = $("#'. $field_id .'");
+  $fld.parents("form").submit(function(){
+    return search($fld.val());
+  });
+  if ($fld.val()) search($fld.val());
+})(jQuery);
+';
+		GFFormDisplay::add_init_script( $form['id'], 'update_pricing', GFFormDisplay::ON_PAGE_RENDER, $script );
+		break;
+	}
+}
 
 // inject validation errors submitted via codeigniter
 add_filter( 'gform_field_validation', 'bookitlive_codeigniter_validation', 10, 4 );
@@ -310,10 +373,13 @@ function bookitlive_codeigniter_validation( $result, $value, $form, $field )
 
 	// compound fields. loop through sub-fields and set values
 	if ($field instanceof GF_Field_Name
-		|| $field instanceof GF_Field_Address)
+		|| $field instanceof GF_Field_Address
+		|| $field instanceof GF_Field_CreditCard)
 	{
 		foreach ($field->inputs as $input) {
-			$inputName = $input['name'];
+			$inputName = strcmp($input['label'], 'Card Number')
+				? $input['name']
+				: 'creditcard';
 
 			if (isset($_POST['bil_errors'], $_POST['bil_errors'][$inputName])) {
 				$message[] = $_POST['bil_errors'][$inputName];
@@ -356,31 +422,30 @@ function bookitlive_prefill_submitted( $form )
 		}
 
 		// pre-select option
-		if ($field instanceof GF_Field_Checkbox
-			|| $field instanceof GF_Field_Select)
-		{
-			$value = $_POST[$input['inputName']];
+		if ($field instanceof GF_Field_Checkbox) {
+			$value = $_POST[$field->inputName];
 			foreach ($field->choices as &$choice) {
 				$choice['isSelected'] = is_array($value)
 					? in_array($choice['value'], $value)
 					: ($value == $choice['value']);
 			}
+		} elseif ($field instanceof GF_Field_Select) {
 
 		// compound fields. loop through sub-fields and set values
 		} elseif ($field instanceof GF_Field_Name
 			|| $field instanceof GF_Field_Address)
 		{
-			foreach ($field->inputs as &$input) {
+			foreach ($field->inputs as $i => $input) {
 				$value = $_POST[$input['name']];
 
 				if (isset($input['choices'])) {
-					foreach ($input['choices'] as &$choice) {
-						$choice['isSelected'] = is_array($value)
+					foreach ($input['choices'] as $c => $choice) {
+						$field->inputs[$i]['choices'][$c]['isSelected'] = is_array($value)
 							? in_array($choice['value'], $value)
 							: ($value == $choice['value']);
 					}
 				} else {
-					$input['defaultValue'] = $value;
+					$field->inputs[$i]['defaultValue'] = $value;
 				}
 			}
 		// if value submitted for field, then override "default value"
