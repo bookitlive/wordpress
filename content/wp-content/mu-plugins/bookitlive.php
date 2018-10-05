@@ -354,7 +354,10 @@ function bookitlive_provider_search( $form )
   $fld.parents("form").submit(function(){
     return search($fld.val());
   });
-  if ($fld.val()) search($fld.val());
+  // only trigger auto-search if value also in address bar
+  var auto = $fld.val();
+  var rgx = new RegExp("q=" + auto + "(&.*)?$");
+  if (auto && rgx.test(window.location.search)) search($fld.val());
 })(jQuery);
 ';
 		GFFormDisplay::add_init_script( $form['id'], 'provider_search', GFFormDisplay::ON_PAGE_RENDER, $script );
