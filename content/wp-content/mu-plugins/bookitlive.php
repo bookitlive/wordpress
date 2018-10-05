@@ -325,7 +325,8 @@ function bookitlive_provider_search( $form )
         window["gf_submitting_' . $form['id']. '"] = false;
         $("thead, tbody, tfoot", $result).html("");
 
-        $("thead", $result).html("<tr><td colspan="4">We found " + (json.total || 0) + " search results for <strong>&quot;" + json.name + "&quot;</strong>.</td></tr>");
+        if (json.total == 1 && json.exact) window.location = "' . WP_PROXYURL .'/" + json.exact;
+        $("thead", $result).html("<tr><td colspan=\"4\">We found " + (json.total || 0) + " search results for <strong>&quot;" + json.name + "&quot;</strong>.</td></tr>");
         if (!json.name || !json.results || !json.results.length) return;
 
         var rows = [];
@@ -334,8 +335,8 @@ function bookitlive_provider_search( $form )
           rows.push($("<tr></tr>")
             .append($("<td></td>").append($("<a></a>").html(data.name).attr("href", "' . WP_PROXYURL . '/" + data.url_stem)))
             .append($("<td></td>").append($("<address></address>").html(address.join("<br />")).attr("href", "' . WP_PROXYURL . '")))
-            .append($("<td></td>").append($("<a></a>").html("info").attr("href", "' . WP_PROXYURL .'/" + data.url_stem)))
-            .append($("<td></td>").append($("<a class=\"btn small solid red\"></a>").html("book").attr("href", "' . WP_PROXYURL .'/book" + data.url_stem)))
+            .append($("<td></td>").append(data.service_count ? $("<a class=\"btn small solid red\"></a>").html("book").attr("href", "' . WP_PROXYURL .'/book/" + data.url_stem) : ""))
+            .append($("<td></td>").append(data.product_count ? $("<a class=\"btn small solid red\"></a>").html("buy").attr("href", "' . WP_PROXYURL .'/purchase/l/" + data.url_stem) : ""))
           );
         });
         $("tbody", $result).append(rows);
