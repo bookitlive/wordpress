@@ -719,6 +719,11 @@
     margin: 0 auto;
   }
 
+  tfoot td a {
+    display: inline-block;
+    padding: 5px;
+  }
+
   @media (max-width: $phablet-handheld-max) {
     tbody > tr {
       display: block;
@@ -733,7 +738,6 @@
       &:nth-child(3),
       &:nth-child(4) {
         display: inline-block;
-        width: 50%;
       }
     }
   }
