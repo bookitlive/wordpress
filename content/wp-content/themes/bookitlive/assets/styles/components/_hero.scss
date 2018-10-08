@@ -11,6 +11,11 @@
       padding-top: 200px;
       background-size: 200%;
       background-position: right 0;
+
+      .page-template-industries & {
+        padding-top: 280px;
+        background-size: auto 312px;
+      }
     }
   }
 
@@ -42,6 +47,11 @@
     .hero--has-bg-image & {
       @media (max-width: $phablet-handheld-max) {
         background-position: 36% 0;
+
+        .page-template-industries & {
+          padding-top: 0;
+          padding-bottom: 5px;
+        }
       }
 
       @media (min-width: $phablet-handheld) and (max-width: $tablet - 1) {
