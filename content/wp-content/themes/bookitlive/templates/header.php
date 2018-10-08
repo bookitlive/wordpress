@@ -10,7 +10,15 @@
     </nav>
     <a class="brand" href="<?= esc_url(home_url('/')); ?>"><?php bloginfo('name'); ?></a>
     <div class="banner__actions">
-      <a class="btn btn-primary" href="<?php the_permalink(71) ?>">Free trial</a><a class="btn btn-primary" href="/login">Login</a>
+      <a class="btn btn-primary" href="<?php the_permalink(71) ?>">Free trial</a>
+      <a class="btn btn-primary" href="/login">Login</a>
+      <a class="search-link" href="<?php the_permalink(1248); ?>">
+        <span class="sr-only">Search Businesses</span>
+        <?php
+          $icon = get_template_directory_uri() . '/dist/images/icon-search.svg';
+          echo inline_svg($icon);
+        ?>
+      </a>
     </div>
   </div>
 </header>

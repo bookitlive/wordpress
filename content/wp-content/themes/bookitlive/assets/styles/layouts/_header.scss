@@ -25,6 +25,22 @@ body.menu-open {
       margin-left: 16px;
     }
 
+    .search-link {
+      display: inline-block;
+      padding: 7px 15px;
+
+      > svg {
+        vertical-align: middle;
+      }
+
+      &:hover,
+      &:focus {
+        path {
+          fill: $primary-color;
+        }
+      }
+    }
+
     @media only screen and (max-width: 679px) {
       position: absolute;
       z-index: 110;

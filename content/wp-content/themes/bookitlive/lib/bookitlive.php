@@ -104,19 +104,29 @@ if( function_exists('acf_add_options_page') ) {
  * @return bool|string
  */
 function inline_svg( $icon ) {
-  // Get file extension
-  $iconext = pathinfo($icon['url'], PATHINFO_EXTENSION);
 
-  $id = $icon['id'];
-  $attachment = wp_get_attachment_image_src( $id, 'thumbnail' );
+  // If passing through array
+  // then assumed is WP attachment.
+  if ( is_array($icon) ) {
+    $iconurl = $icon['url'];
+    $id = $icon['id'];
+    $attachment = wp_get_attachment_image_src( $id, 'thumbnail' )[0];
+  } else {
+    // Otherwise assumed theme svg
+    $iconurl = $icon;
+    $attachment = $icon;
+  }
+
+  // Get file extension
+  $iconext = pathinfo($iconurl, PATHINFO_EXTENSION);
 
   //If icon exists and is an svg
   if( $icon && $iconext === 'svg' ) {
     // Inline svg
-    $icon = file_get_contents( $attachment[0] );
+    $icon = file_get_contents( $attachment );
   } elseif( $icon && $iconext === 'png' || $iconext === 'jpg') {
     // Otherwise output as a standard image
-    $icon = '<img src="'. $icon['url'] .'" />';
+    $icon = '<img src="'. $iconurl .'" />';
   }
 
   return $icon;
