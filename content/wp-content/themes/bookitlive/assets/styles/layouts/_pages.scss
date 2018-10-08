@@ -718,4 +718,23 @@
     display: block;
     margin: 0 auto;
   }
+
+  @media (max-width: $phablet-handheld-max) {
+    tbody > tr {
+      display: block;
+      border-bottom: 1px solid $gray-light;
+      padding-bottom: 10px;
+    }
+
+    tbody > td {
+      display: block;
+      border-bottom: none;
+
+      &:nth-child(3),
+      &:nth-child(4) {
+        display: inline-block;
+        width: 50%;
+      }
+    }
+  }
 }
