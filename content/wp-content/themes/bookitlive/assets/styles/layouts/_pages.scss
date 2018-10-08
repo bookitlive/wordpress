@@ -515,8 +515,10 @@
 
 .sign-up {
   .layout-content-full .content-block__column {
-    box-shadow: 0 0 16px rgba(178, 178, 178, 0.5);
-    padding: 60px span(1 wide of 8);
+    @media (min-width: $phablet-handheld) {
+      box-shadow: 0 0 16px rgba(178, 178, 178, 0.5);
+      padding: 60px span(1 wide of 8);
+    }
 
     input:not([type="submit"]):not([type="checkbox"]),
     select,
@@ -533,19 +535,21 @@
     }
 
     .gform_fields {
-      @supports (display: grid) {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        grid-gap: 0 24px;
-      }
+      @media (min-width: $phablet-handheld) {
+        @supports (display: grid) {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          grid-gap: 0 24px;
+        }
 
-      [id="field_2_3"],
-      [id="field_2_8"],
-      [id="field_2_12"],
-      [id="field_2_16"],
-      [id="field_2_18"],
-      [id="field_2_11"] {
-        grid-column: 1/-1;
+        [id="field_2_3"],
+        [id="field_2_8"],
+        [id="field_2_12"],
+        [id="field_2_16"],
+        [id="field_2_18"],
+        [id="field_2_11"] {
+          grid-column: 1/-1;
+        }
       }
 
       .gform_hidden {
@@ -559,42 +563,53 @@
     }
 
     [id="field_2_12"] .ginput_complex {
-      display: flex;
-      flex-wrap: wrap;
-
       > span {
         display: block;
-        flex: 1;
+        margin-bottom: 30px;
+      }
 
-        & + span {
-          margin-left: 24px;
+      @media (min-width: $phablet-handheld) {
+        display: flex;
+        flex-wrap: wrap;
+
+        > span {
+          flex: 1;
+
+          & + span {
+            margin-left: 24px;
+          }
         }
       }
     }
 
     [id="field_2_8"] .ginput_complex {
-      display: flex;
-      flex-wrap: wrap;
-
       > span {
         display: block;
         margin-bottom: 30px;
-        flex-basis: 100%;
+      }
 
-        &:not(:first-child):not(:nth-child(5)) {
-          flex-basis: calc(33% - 16px);
+      @media (min-width: $phablet-handheld) {
+        display: flex;
+        flex-wrap: wrap;
 
-          &:not(:nth-child(2)) {
-            margin-left: 24px;
+        > span {
+          flex-basis: 100%;
+
+          &:not(:first-child):not(:nth-child(5)) {
+            flex-basis: calc(33% - 16px);
+
+            &:not(:nth-child(2)) {
+              margin-left: 24px;
+            }
           }
-        }
 
-        &:nth-child(5) {
-          flex-basis: 50%;
-        }
+          &:nth-child(5) {
+            flex-basis: 50%;
+          }
 
-        &:nth-child(6) {
-          flex: 1;
+          &:nth-child(6) {
+            flex: 1;
+          }
         }
       }
     }
@@ -625,14 +640,19 @@
 .search-app {
   padding: 20px 40px;
   box-shadow: 0 0 16px rgba(178, 178, 178, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   margin-bottom: 30px;
 
-  .gfield {
+  @media (min-width: $phablet-handheld) {
     display: flex;
     align-items: center;
+    justify-content: center;
+  }
+
+  .gfield {
+    @media (min-width: $phablet-handheld) {
+      display: flex;
+      align-items: center;
+    }
   }
 
   .ginput_container {
@@ -643,14 +663,16 @@
     display: inline-block;
 
     & + div {
-      display: inline-block;
-      margin-left: 10px;
-      margin-right: 20px;
-
       input {
         min-height: 2.7em!important;
         min-width: 200px;
         width: 100%;
+      }
+
+      @media (min-width: $phablet-handheld) {
+        display: inline-block;
+        margin-left: 10px;
+        margin-right: 20px;
       }
     }
   }
@@ -661,7 +683,9 @@
 
   .gform_body,
   .gform_footer {
-    display: inline-block;
+    @media (min-width: $phablet-handheld) {
+      display: inline-block;
+    }
   }
 }
 

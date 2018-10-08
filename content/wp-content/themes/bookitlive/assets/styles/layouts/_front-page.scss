@@ -5,7 +5,7 @@
       padding-bottom: 40px;
     }
 
-    @media (min-width: $phablet-handheld) {
+    @media (min-width: $phablet) {
       min-height: 560px;
       background-position: calc(50% + 60px) -160px;
     }

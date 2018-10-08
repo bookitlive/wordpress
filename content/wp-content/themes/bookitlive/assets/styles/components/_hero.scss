@@ -151,3 +151,25 @@
     margin-top: -35px;
   }
 }
+
+
+.home {
+  .hero {
+      @media (max-width: $phablet - 1) {
+        &--has-bg-image {
+          padding-top: 200px;
+          background-size: 200%;
+          background-position: right 0;
+
+        }
+
+        &__bd {
+          background-position: 36% 0;
+        }
+
+        &__content {
+          width: 70%;
+        }
+      }
+  }
+}
