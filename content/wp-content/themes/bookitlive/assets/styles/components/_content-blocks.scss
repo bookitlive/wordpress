@@ -467,10 +467,16 @@
     &__bd {
       box-shadow: none;
       background-color: transparent;
-      padding: 110px 0;
+      padding: 40px 0;
 
       h2 {
         color: #fff;
+      }
+    }
+
+    @media (min-width: $phablet-handheld) {
+      &__bd {
+        padding: 110px 0;
       }
     }
   }
