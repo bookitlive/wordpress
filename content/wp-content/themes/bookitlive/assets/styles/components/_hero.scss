@@ -155,21 +155,30 @@
 
 .home {
   .hero {
-      @media (max-width: $phablet - 1) {
-        &--has-bg-image {
-          padding-top: 200px;
-          background-size: 200%;
-          background-position: right 0;
-
-        }
-
-        &__bd {
-          background-position: 36% 0;
-        }
-
-        &__content {
-          width: 70%;
-        }
+    @media (max-width: $phablet) {
+      &__content {
+        width: 70%;
       }
+    }
+
+    @media (max-width: $tablet - 1) {
+      &--has-bg-image {
+        padding-top: 200px;
+        background-size: 200%;
+        background-position: right 0;
+
+      }
+
+      &__bd {
+        background-position: 36% 0;
+        padding: 40px 0;
+      }
+    }
+
+    @media (min-width: $phablet) and (max-width: $tablet - 1) {
+      &__content {
+        width: 50%;
+      }
+    }
   }
 }
