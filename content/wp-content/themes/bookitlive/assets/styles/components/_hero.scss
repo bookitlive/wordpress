@@ -166,7 +166,6 @@
         padding-top: 200px;
         background-size: 200%;
         background-position: right 0;
-
       }
 
       &__bd {
@@ -176,6 +175,15 @@
     }
 
     @media (min-width: $phablet) and (max-width: $tablet - 1) {
+      &--has-bg-image {
+        padding-top: 240px;
+      }
+
+      &__bd {
+        min-height: 380px;
+        padding: 30px 0;
+      }
+
       &__content {
         width: 50%;
       }
