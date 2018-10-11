@@ -461,6 +461,17 @@ function bookitlive_prefill_submitted( $form )
 }
 
 
+// text below forgot password page submit button
+add_filter( 'gform_submit_button', 'bookitlive_forgotpassword_submit_extra_text', 10, 2 );
+function bookitlive_forgotpassword_submit_extra_text( $button, $form )
+{
+	if (!preg_match('#target-app#i', $form['cssClass'])) return $button;
+	if (!preg_match('#value=.+reset#i', $button)) return $button;
+
+	return $button . '<p class="bil-text"><br />If you do not receive your email within a few minutes check your Junk mail (outlook), bulk mail(yahoo) or spam (gmail) folders.</p>';
+}
+
+
 // swap out address country list for bookitlive list
 add_filter( 'gform_countries', 'bookitlive_country_options', 10, 4 );
 function bookitlive_country_options( $countries )
