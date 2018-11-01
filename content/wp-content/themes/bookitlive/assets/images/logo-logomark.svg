@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 33.13 34.08" class="svg-logomark">
+  <defs>
+    <mask id="21bb31ec-cc06-483b-ad8a-4763a35c415c" x="0" y="0" width="33.13" height="34.08" maskUnits="userSpaceOnUse">
+      <g transform="translate(-0.52 0.12)">
+        <g id="48be4d1b-ed0e-4ce4-b3d2-991a2f765f54" data-name="c">
+          <path id="dba4a23a-9ed8-44b2-8e82-c93a25b383b6" data-name="a"
+                d="M7.15-.12V6.7H.52v6.82H13.78V-.12ZM20.4,6.7v6.82H27V27.14H13.78V20.33H7.15V34h26.5V6.7Z"
+                style="fill:#fff"/>
+        </g>
+      </g>
+    </mask>
+    <linearGradient id="3a521f73-5353-4cf1-b437-0e43799417cc" x1="-641.68" y1="391.46" x2="-641.04" y2="390.79"
+                    gradientTransform="matrix(33.13, 0, 0, -34.08, 21271.24, 13351.28)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ef4123"/>
+      <stop offset="1" stop-color="#da1c5c"/>
+    </linearGradient>
+    <linearGradient id="57574c92-568b-4e1f-934f-d533aea890bb" x1="0.32" y1="16.8" x2="14.62" y2="1.89"
+                    gradientTransform="matrix(1, 0, 0, 1, 0, 0)" xlink:href="#3a521f73-5353-4cf1-b437-0e43799417cc"/>
+  </defs>
+  <title>logo-logomark</title>
+  <g id="347f6c05-a46e-4a04-8afc-2e2e9c6b9552" data-name="bottom">
+    <g style="mask:url(#21bb31ec-cc06-483b-ad8a-4763a35c415c)">
+      <path class="logomark-bottom" d="M20.4,6.7v6.82H27V27.14H13.78V20.33H7.15V34h26.5V6.7Z" transform="translate(-0.52 0.12)"
+            style="fill:url(#3a521f73-5353-4cf1-b437-0e43799417cc)"/>
+    </g>
+  </g>
+  <g id="9b02c209-f805-4ba7-8a96-968b9c2de978" data-name="top">
+    <polygon class="logomark-top" points="6.63 0 6.63 6.82 0 6.82 0 13.63 13.25 13.63 13.25 0 6.63 0"
+             style="fill:url(#57574c92-568b-4e1f-934f-d533aea890bb)"/>
+  </g>
+</svg>

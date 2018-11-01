@@ -2,6 +2,7 @@
   "dependencies": {
     "main.js": {
       "files": [
+        "scripts/modules/rotate-logo.js",
         "scripts/modules/tabs.js",
         "scripts/modules/collapsible.js",
         "scripts/main.js"

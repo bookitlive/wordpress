@@ -69,8 +69,76 @@ body.menu-open {
     text-align: center;
     width: 175px;
     height: 35px;
-    background: url('../images/logo.svg') no-repeat 0 0;
-    text-indent: -9999px;
+
+    .logo {
+      display: block;
+      width: 175px;
+      height: 35px;
+    }
+
+    .logomark,
+    .logotext {
+      display: inline-block;
+      height: 35px;
+      vertical-align: middle;
+    }
+
+    .logomark {
+      width: 33px;
+    }
+
+    .logotext {
+      width: 142px;
+      overflow: hidden;
+
+      svg {
+        margin-left: -40px;
+      }
+    }
+
+    .svg-logomark {
+      transform-origin: 26px 15px;
+
+      .step-one & {
+        transform: rotate(9deg);
+
+        .logomark-top {
+          transform: translate(2px, 2px);
+        }
+      }
+
+      .step-two & {
+        transform: rotate(18deg);
+
+        .logomark-top {
+          transform: translate(4px, 4px);
+        }
+      }
+
+      .step-three & {
+        transform: rotate(27deg);
+
+        .logomark-top {
+          transform: translate(5px, 5px);
+        }
+      }
+
+      .step-four & {
+        transform: rotate(36deg);
+
+        .logomark-top {
+          transform: translate(6px, 6px);
+        }
+      }
+
+      .step-five & {
+        transform: rotate(45deg);
+
+        .logomark-top {
+          transform: translate(7px, 7px);
+        }
+      }
+    }
   }
 }
 
