@@ -553,6 +553,25 @@ function bookitlive_dropdown_options( $form )
 }
 
 
+// prevent auto-fill on inputs
+add_action( 'gform_register_init_scripts', function( $form ) {
+  $script = 'setTimeout(function(){ document.querySelectorAll(\'#gform_' . $form['id'] . ' input[type=hidden][data-type-restore]\').forEach(function(i){ i.setAttribute(\'type\', i.getAttribute(\'data-type-restore\')); }); }, 300);';
+  GFFormDisplay::add_init_script( $form['id'], 'restore_type', GFFormDisplay::ON_PAGE_RENDER, $script );
+} );
+add_filter( 'gform_field_content', function( $field_tag, $field ) {
+  if ( preg_match( '#<input #i', $field_tag ) ) {
+    if ( strcmp($field->type, 'password') ) {
+      $field_tag = preg_replace(
+        '#\s+type=(\'|")([a-z]+)\1#i',
+        ' type=$1hidden$1 data-type-restore=$1$2$1',
+        $field_tag
+      );
+    }
+  }
+  return $field_tag;
+}, 11, 2 );
+
+
 
 // --- Yoast SEO Hooks ====== ======
 
