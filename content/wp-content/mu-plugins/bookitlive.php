@@ -230,74 +230,6 @@ function bookitlive_pricing_update( $form )
 }
 
 
-// country selector on signup page to limit timezone options
-add_action( 'gform_register_init_scripts', 'bookitlive_timezone_limiter' );
-function bookitlive_timezone_limiter( $form )
-{
-	if (!defined('WP_PROXYURL')) return;
-	if (!preg_match('#target-app#i', $form['cssClass'])) return;
-
-	// gather on-page field id's for timezone + country drop-downs
-	$timezone_field_id = $country_field_id = null;
-	foreach ($form['fields'] as $field) {
-
-		if ($field instanceof GF_Field_Select) {
-			if ($field->inputName == 'timezone') {
-				$timezone_field_id = sprintf('input_%d_%d', $form['id'], $field->id);
-
-			} elseif ($field->inputName == 'country') {
-				$country_field_id = sprintf('input_%d_%d', $form['id'], $field->id);
-			}
-
-			// country may be in compound address field
-		} elseif ($field instanceof GF_Field_Address) {
-			foreach ($field->inputs as $input) {
-				if ($input['name'] == 'country') {
-					$country_field_id = sprintf('input_%d_%s', $form['id'], str_replace('.', '_', $input['id']));
-				}
-			}
-		}
-	}
-	if (!$timezone_field_id
-		|| !$country_field_id)
-	{
-		return;
-	}
-
-	$script = '
-(function($){
-  $.getJSON("' . WP_PROXYURL . '/api/pricing").done(function(json){
-    if (!json.country || !json.price) return;
-
-    var $cty = $("#' . $country_field_id . '");
-    var $tmz = $("#' . $timezone_field_id . '");
-
-    $cty.on("change keyup", function(){
-      var val = $(this).val();
-      var meta = json.country[val];
-      if (!val || !meta || !json.price[meta.currency]) return;
-
-      var tmz = $tmz.val();
-      $("option", $tmz).each(function(){
-        var $opt = $(this);
-        var tz = $opt.attr("value");
-        var disabled = (tz && $.inArray(tz, meta.timezone) < 0);
-
-        $opt.prop("disabled", disabled)
-          .attr("style", disabled ? "display: none" : "");
-        if (disabled && tz == tmz) tmz = "";
-      });
-      $tmz.val(tmz);
-    });
-    $cty.val($cty.val() || json.locale)
-    $cty.change();
-  });
-})(jQuery);
-';
-	GFFormDisplay::add_init_script( $form['id'], 'update_pricing', GFFormDisplay::ON_PAGE_RENDER, $script );
-}
-
-
 // search page ajax callback search
 add_action( 'gform_register_init_scripts', 'bookitlive_provider_search' );
 function bookitlive_provider_search( $form )
@@ -533,20 +465,6 @@ function bookitlive_dropdown_options( $form )
 			$temp = array_pop($field->choices);
 			$field->choices += $options;
 			$field->choices[] = $temp;
-
-		} elseif ($field->inputName == 'timezone') {
-			// grab list of timezones from bookitlive endpoint
-			$data = bookitlive_api('/timezone');
-
-			$options = [];
-			foreach ($data as $timzone) {
-				$options[] = [
-					'text' => $timzone->name,
-					'value' => $timzone->code,
-				];
-			}
-
-			$field->choices += $options;
 		}
 	}
 	return $form;
@@ -555,7 +473,12 @@ function bookitlive_dropdown_options( $form )
 
 // prevent auto-fill on inputs
 add_action( 'gform_register_init_scripts', function( $form ) {
-  $script = 'setTimeout(function(){ document.querySelectorAll(\'#gform_' . $form['id'] . ' input[type=hidden][data-type-restore]\').forEach(function(i){ i.setAttribute(\'type\', i.getAttribute(\'data-type-restore\')); }); }, 300);';
+  $script = '
+setTimeout(function(){
+  document.querySelectorAll(\'#gform_' . $form['id'] . ' input[type=hidden][data-type-restore]\')
+    .forEach(function(i){ i.setAttribute(\'type\', i.getAttribute(\'data-type-restore\')); });
+},300);
+';
   GFFormDisplay::add_init_script( $form['id'], 'restore_type', GFFormDisplay::ON_PAGE_RENDER, $script );
 } );
 add_filter( 'gform_field_content', function( $field_tag, $field ) {
@@ -569,6 +492,65 @@ add_filter( 'gform_field_content', function( $field_tag, $field ) {
     }
   }
   return $field_tag;
+}, 11, 2 );
+
+
+// listen for auto-complete plugin place selection
+add_action( 'gform_register_init_scripts', function( $form ) {
+  $api_key = get_option('gfac_api_key');
+  if (!$api_key) return;
+  $nonce = wp_create_nonce('bil_timezonesearch');
+
+  $script = '
+jQuery(document).ready(function($){
+
+  function displayTimezoneIana()
+  {
+    var $addr = $(this);
+    var $form = $addr.parents(\'form[id^=gform_]\');
+    var timezone = $(\'input[type=hidden][name=timezone_iana]\', $form).val();
+
+    if ($addr.find(\'.address_timezone input\', this).length == 0) {
+      $(\'.address_country\', $addr).after(
+        $(\'<span></span>\')
+          .attr({ class: \'address_timezone\' })
+          .append($(\'<input />\').attr({
+            type: \'text\',
+            disabled: \'disabled\',
+            placeholder: \'Timezone: \'
+          }))
+      );
+    }
+    $(\'.address_timezone input\', $addr).val(\'Timezone: \' + timezone);
+  }
+
+  $(\'.gfac_autocomplete_addr\').on(\'bil.gfac.filled\', function(evt, place){
+    var point = [place.geometry.location.lat(), place.geometry.location.lng()].join(\',\');
+    var $form = $(this).parents(\'form[id^=gform_]\');
+
+    $.ajax(\'' . WP_PROXYURL . '/api/tzlookup\', {
+      dataType: \'json\',
+      data: {
+        city: $(\'.address_city input\', this).val(),
+        state: $(\'.address_state input\', this).val(),
+        zip: $(\'.address_zip input\', this).val(),
+        country: $(\'.address_country select\', this).val(),
+        location: point
+      }
+    }).done(function(json){
+      $(\'input[type=hidden][name=timezone]\', $form).val(json.data.timezone);
+      $(\'input[type=hidden][name=timezone_iana]\', $form).val(json.data.timezone_iana);
+      displayTimezoneIana.call(this);
+    });
+  }).each(displayTimezoneIana);
+});
+';
+  GFFormDisplay::add_init_script( $form['id'], 'google_autocomplete_timezone', GFFormDisplay::ON_PAGE_RENDER, $script );
+} );
+add_filter( 'gform_field_content', function( $field_tag, $field ) {
+  if (!($field instanceof GF_Field_Address)) return $field_tag;
+  $field_tag = preg_replace('#\sname=("|\')([a-zA-Z0-9\-_]+)\1#', ' name=$1$2$1 readonly="readonly"', $field_tag);
+  return preg_replace('#\sname=(.)address\1 readonly="readonly"#', ' name=$1address$1', $field_tag);
 }, 11, 2 );
 
 
