@@ -554,6 +554,42 @@ add_filter( 'gform_field_content', function( $field_tag, $field ) {
 }, 11, 2 );
 
 
+// listen for country change to swap pre-auth currency
+add_action( 'gform_register_init_scripts', function( $form ) {
+  $script = '
+jQuery(document).ready(function($){
+  var pricing;
+
+  function onCountryChange()
+  {
+    setPreAuthCurrency(pricing[$(this).val()]);
+  }
+  function setPreAuthCurrency(locale)
+  {
+    if (typeof(locale) != \'undefined\') {
+      var $ele = $(\'.preauth-currency\');
+      $ele.html(locale.currency + locale.symbol);
+    }
+  }
+
+  $(\'.gfac_autocomplete_addr\')
+    .on(\'change\', \'.address_country select\', onCountryChange)
+    .on(\'bil.gfac.filled\', function(evt, place){
+      var $ele = $(\'.address_country select\', this);
+      if ($ele.length) onCountryChange.call($ele[0]);
+    });
+
+  $.ajax(\'' . WP_PROXYURL . '/api/pricing\', { dataType: \'json\' })
+    .done(function(json){
+      pricing = json.country;
+      setPreAuthCurrency(pricing[json.locale]);
+    });
+});
+';
+  GFFormDisplay::add_init_script( $form['id'], 'bookitlive_preauth_currency', GFFormDisplay::ON_PAGE_RENDER, $script );
+}, 11, 2 );
+
+
 
 // --- Yoast SEO Hooks ====== ======
 
