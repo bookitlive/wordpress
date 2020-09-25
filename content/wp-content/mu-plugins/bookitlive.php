@@ -477,7 +477,7 @@ add_action( 'gform_register_init_scripts', function( $form ) {
 setTimeout(function(){
   document.querySelectorAll(\'#gform_' . $form['id'] . ' input[type=hidden][data-type-restore]\')
     .forEach(function(i){ i.setAttribute(\'type\', i.getAttribute(\'data-type-restore\')); });
-},300);
+},600);
 ';
   GFFormDisplay::add_init_script( $form['id'], 'restore_type', GFFormDisplay::ON_PAGE_RENDER, $script );
 } );
