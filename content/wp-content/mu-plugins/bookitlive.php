@@ -591,6 +591,19 @@ jQuery(document).ready(function($){
 }, 11, 2 );
 
 
+// prevent "enter" keypress auto-submitting form
+add_action( 'gform_register_init_scripts', function( $form ) {
+  if ( !preg_match('#target-app#i', $form['cssClass']) ) return;
+  $script = '
+jQuery(document).ready(function($){
+  $(\'#gform_' . $form['id'] . '\')
+    .on(\'keypress\', \'input,select\', function(evt){ return (13 != (evt.which || evt.keyCode)); });
+});
+';
+  GFFormDisplay::add_init_script( $form['id'], 'bookitlive_block_enter_submit', GFFormDisplay::ON_PAGE_RENDER, $script );
+}, 11, 2 );
+
+
 
 // --- Yoast SEO Hooks ====== ======
 
