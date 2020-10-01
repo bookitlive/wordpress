@@ -483,7 +483,7 @@ setTimeout(function(){
 } );
 add_filter( 'gform_field_content', function( $field_tag, $field ) {
   if ( preg_match( '#<input #i', $field_tag ) ) {
-    if ( strcmp($field->type, 'password') ) {
+    if ( !in_array($field->type, ['password', 'hidden']) ) {
       $field_tag = preg_replace(
         '#\s+type=(\'|")([a-z]+)\1#i',
         ' type=$1hidden$1 data-type-restore=$1$2$1',
@@ -527,6 +527,7 @@ jQuery(document).ready(function($){
   $(\'.gfac_autocomplete_addr\').on(\'bil.gfac.filled\', function(evt, place){
     var point = [place.geometry.location.lat(), place.geometry.location.lng()].join(\',\');
     var $form = $(this).parents(\'form[id^=gform_]\');
+    var me = this;
 
     $.ajax(\'' . WP_PROXYURL . '/api/tzlookup\', {
       dataType: \'json\',
@@ -540,7 +541,7 @@ jQuery(document).ready(function($){
     }).done(function(json){
       $(\'input[type=hidden][name=timezone]\', $form).val(json.data.timezone);
       $(\'input[type=hidden][name=timezone_iana]\', $form).val(json.data.timezone_iana);
-      displayTimezoneIana.call(this);
+      displayTimezoneIana.call(me);
     });
   }).each(displayTimezoneIana);
 });
