@@ -511,40 +511,65 @@ jQuery(document).ready(function($){
     var $form = $addr.parents(\'form[id^=gform_]\');
     var timezone = $(\'input[type=hidden][name=timezone_iana]\', $form).val();
 
-    if ($addr.find(\'.address_timezone input\', this).length == 0) {
+    if ($form.find(\'.bil-tz-display input\', this).length == 0) {
       $(\'.address_country\', $addr).after(
         $(\'<span></span>\')
-          .attr({ class: \'address_timezone\' })
+          .attr({ class: \'bil-tz-display\' })
           .append($(\'<input />\').attr({
             type: \'text\',
             disabled: \'disabled\',
             placeholder: \'Timezone: \'
           }))
       );
+    } else {
+      $(\'.bil-tz-display\', $form).toggleClass(\'gfield_visibility_hidden\', false);
     }
-    $(\'.address_timezone input\', $addr).val(\'Timezone: \' + timezone);
+    $(\'.bil-tz-display input\', $form)
+      .attr(\'disabled\', \'disabled\')
+      .val(timezone);
   }
 
-  $(\'.gfac_autocomplete_addr\').on(\'bil.gfac.filled\', function(evt, place){
-    var point = [place.geometry.location.lat(), place.geometry.location.lng()].join(\',\');
-    var $form = $(this).parents(\'form[id^=gform_]\');
-    var me = this;
+  function displayCountry()
+  {
+    var $form = $(this);
+    var $addr = $(\'.address_country\', $form);
+    var $fld = $(\'.bil-country-display\', $form);
 
-    $.ajax(\'' . WP_PROXYURL . '/api/tzlookup\', {
-      dataType: \'json\',
-      data: {
-        city: $(\'.address_city input\', this).val(),
-        state: $(\'.address_state input\', this).val(),
-        zip: $(\'.address_zip input\', this).val(),
-        country: $(\'.address_country select\', this).val(),
-        location: point
-      }
-    }).done(function(json){
-      $(\'input[type=hidden][name=timezone]\', $form).val(json.data.timezone);
-      $(\'input[type=hidden][name=timezone_iana]\', $form).val(json.data.timezone_iana);
-      displayTimezoneIana.call(me);
-    });
-  }).each(displayTimezoneIana);
+    if ($fld.length == 0) return;
+    $(\'input\', $fld)
+        .attr(\'disabled\', \'disabled\')
+        .val($(\'select\', $addr).val());
+    $fld.toggleClass(\'gfield_visibility_hidden\', false)
+    $addr.hide().parents(\'.gfac_autocomplete_addr\').css({ marginBottom: 0 });
+  }
+
+  $(\'.gfac_autocomplete_addr\')
+    .on(\'bil.gfac.filled\', function(evt, place){
+
+      var point = [place.geometry.location.lat(), place.geometry.location.lng()].join(\',\');
+      var $form = $(this).parents(\'form[id^=gform_]\');
+      var me = this;
+
+      displayCountry.call($form[0]);
+
+      $.ajax(\'' . WP_PROXYURL . '/api/tzlookup\', {
+        dataType: \'json\',
+        data: {
+          city: $(\'.address_city input\', this).val(),
+          state: $(\'.address_state input\', this).val(),
+          zip: $(\'.address_zip input\', this).val(),
+          country: $(\'.address_country select\', this).val(),
+          location: point
+        }
+      }).done(function(json){
+        $(\'input[type=hidden][name=timezone]\', $form).val(json.data.timezone);
+        $(\'input[type=hidden][name=timezone_iana]\', $form).val(json.data.timezone_iana);
+        displayTimezoneIana.call(me);
+      });
+    })
+    .each(displayTimezoneIana)
+    .parents(\'form[id^=gform]\')
+      .each(displayCountry);
 });
 ';
   GFFormDisplay::add_init_script( $form['id'], 'google_autocomplete_timezone', GFFormDisplay::ON_PAGE_RENDER, $script );
