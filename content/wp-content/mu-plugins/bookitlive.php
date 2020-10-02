@@ -365,6 +365,7 @@ function bookitlive_prefill_submitted( $form )
 				$choice['isSelected'] = is_array($value)
 					? in_array($choice['value'], $value)
 					: ($value == $choice['value']);
+				if ($choice['isSelected']) $field['defaultValue'] = $choice['value'];
 			}
 		// compound fields. loop through sub-fields and set values
 		} elseif ($field instanceof GF_Field_Name
