@@ -73,9 +73,8 @@ function bookitlive_swap_endpoint($form_tag, $form)
 	{
 		$form_tag = sprintf('<div class="success flash-msg">%s</div>%s',
 			implode(' ', [
-				'Your password has been reset and sent to your email.',
-				'If you do not receive your email within a few minutes,',
-				'please check your Junk mail (Outlook),',
+				'A password reset email has been sent to the address entered.',
+				'You may need to check your Junk mail (Outlook),',
 				'Bulk mail (Yahoo) or Spam (Gmail) folders.',
 			]),
 			$form_tag
