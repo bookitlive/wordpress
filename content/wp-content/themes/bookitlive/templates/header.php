@@ -23,6 +23,7 @@
     <div class="banner__actions">
       <a class="btn btn-primary" href="<?php the_permalink(71) ?>">Free trial</a>
       <a class="btn btn-primary" href="/login">Login</a>
+<?php if (0):{ // 2021-06-04 terry: switching of search ?>
       <a class="search-link" href="<?php the_permalink(1248); ?>">
         <span class="sr-only">Search Businesses</span>
         <?php
@@ -30,6 +31,7 @@
           echo inline_svg($icon);
         ?>
       </a>
+<?php }endif; ?>
     </div>
   </div>
 </header>

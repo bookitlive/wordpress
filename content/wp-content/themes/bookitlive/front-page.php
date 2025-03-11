@@ -21,7 +21,7 @@
                     <div class="hero__bd">
                       <div class="container">
                         <div class="hero__content">
-                          <h1 class="hero__main-heading"><?php echo $main_heading; ?></h1>
+                          <h2 class="hero__main-heading"><?php echo $main_heading; ?></h2>
 
                           <?php if($content): ?>
                             <p><?php echo $content; ?></p>
