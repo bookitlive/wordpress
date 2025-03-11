@@ -7,7 +7,7 @@ endif
 <footer class="content-info">
   <div class="container">
     <div class="copyright">
-      &copy; Copyright 2008 - <?php echo date('Y'); ?> bookitlive<sup>&trade;</sup> International Pty. Ltd. All Rights Reserved.
+      &copy; Copyright <?php echo date('Y'); ?> bookitlive<sup>&trade;</sup> International Pty. Ltd. All Rights Reserved.
     </div>
 
     <div class="footer-menus">
@@ -20,7 +20,6 @@ endif
 
         <ul class="social">
           <li><a href="https://www.facebook.com/pages/bookitlive/103528713021412">Facebook</a></li>
-          <li><a href="https://twitter.com/bookitlive">Twitter</a></li>
           <li><a href="https://www.linkedin.com/company/bookitlive/">LinkedIn</a></li>
         </ul>
 

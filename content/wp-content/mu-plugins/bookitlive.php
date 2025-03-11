@@ -482,6 +482,7 @@ setTimeout(function(){
   GFFormDisplay::add_init_script( $form['id'], 'restore_type', GFFormDisplay::ON_PAGE_RENDER, $script );
 } );
 add_filter( 'gform_field_content', function( $field_tag, $field ) {
+  return $field_tag;
   if ( preg_match( '#<input #i', $field_tag ) ) {
     if ( !in_array($field->type, ['password', 'hidden']) ) {
       $field_tag = preg_replace(
@@ -499,6 +500,7 @@ add_filter( 'gform_field_content', function( $field_tag, $field ) {
 add_action( 'gform_register_init_scripts', function( $form ) {
   $api_key = get_option('gfac_api_key');
   if (!$api_key) return;
+  if (!defined('WP_PROXYURL')) return;
   $nonce = wp_create_nonce('bil_timezonesearch');
 
   $script = '
@@ -582,6 +584,7 @@ add_filter( 'gform_field_content', function( $field_tag, $field ) {
 
 // listen for country change to swap pre-auth currency
 add_action( 'gform_register_init_scripts', function( $form ) {
+  if (!defined('WP_PROXYURL')) return;
   $script = '
 jQuery(document).ready(function($){
   var pricing;
