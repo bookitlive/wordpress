@@ -7,7 +7,7 @@ endif
 <footer class="content-info">
   <div class="container">
     <div class="copyright">
-      &copy; Copyright <?php echo date('Y'); ?> bookitlive<sup>&trade;</sup> International Pty. Ltd. All Rights Reserved.
+      &copy; Copyright <?php echo date('Y'); ?> bookitlive<sup>&trade;</sup>. All Rights Reserved.
     </div>
 
     <div class="footer-menus">
