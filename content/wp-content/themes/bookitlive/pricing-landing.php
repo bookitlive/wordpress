@@ -6,13 +6,13 @@
 
 <?php while (have_posts()) : the_post(); ?>
   <?php get_template_part('templates/content', 'page'); ?>
-
+  <?php if (0):{ // drop country selector due to just one billing currency now (AUD) ?>
   <div class="container">
     <div class="country-selector">
       <?php echo do_shortcode('[gravityform id="5" title="false" description="false"]'); ?>
     </div>
   </div>
-
+  <?php } endif; ?>
   <?php get_template_part('templates/blocks/pricing', 'table'); ?>
 
   <?php if( have_rows('support_features') ): ?>
