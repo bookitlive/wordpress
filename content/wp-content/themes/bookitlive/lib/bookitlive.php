@@ -123,7 +123,13 @@ function inline_svg( $icon ) {
   //If icon exists and is an svg
   if( $icon && $iconext === 'svg' ) {
     // Inline svg
-    $icon = file_get_contents( $attachment );
+    // Convert URL to filesystem path to avoid HTTP request
+    $file_path = str_replace(
+        content_url(),
+        WP_CONTENT_DIR,
+        $attachment
+    );
+    $icon = file_get_contents( $file_path );
   } elseif( $icon && $iconext === 'png' || $iconext === 'jpg') {
     // Otherwise output as a standard image
     $icon = '<img src="'. $iconurl .'" />';

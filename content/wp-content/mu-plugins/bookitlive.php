@@ -550,6 +550,23 @@ jQuery(document).ready(function($){
       var point = [place.geometry.location.lat(), place.geometry.location.lng()].join(\',\');
       var $form = $(this).parents(\'form[id^=gform_]\');
       var me = this;
+      var $country = $(\'.address_country select\', this);
+
+      if ($country.length && !$country.val()) {
+        $.each(place.address_components || [], function(i, component) {
+          if ($.inArray(\'country\', component.types) === -1) return;
+          var $option = $country.find(\'option\').filter(function() {
+            return this.value === component.short_name;
+          }).first();
+          if ($option.length) {
+            var name = $.trim($option.text());
+            $option.val(name);
+            $country.val(name);
+          }
+          return false;
+        });
+        if (!$country.val()) console.warn(\'Unable to match the selected address country.\');
+      }
 
       displayCountry.call($form[0]);
 
